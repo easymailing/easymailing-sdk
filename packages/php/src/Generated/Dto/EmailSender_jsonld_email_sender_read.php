@@ -15,6 +15,7 @@ final class EmailSender_jsonld_email_sender_read
         public readonly ?\Easymailing\Sdk\Generated\Enum\EmailSenderKind $kind = null,
         public readonly ?string $name = null,
         public readonly ?bool $owned = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\ConnectedAccountProvider $provider = null,
         /** @var list<array<string,mixed>>|null */
         public readonly ?array $signatures = null,
         public readonly ?string $uuid = null,
@@ -30,6 +31,7 @@ final class EmailSender_jsonld_email_sender_read
             kind: isset($data['kind']) ? \Easymailing\Sdk\Generated\Enum\EmailSenderKind::from($data['kind']) : null,
             name: $data['name'] ?? null,
             owned: $data['owned'] ?? null,
+            provider: isset($data['provider']) ? \Easymailing\Sdk\Generated\Enum\ConnectedAccountProvider::from($data['provider']) : null,
             signatures: $data['signatures'] ?? null,
             uuid: $data['uuid'] ?? null,
         );
@@ -44,6 +46,7 @@ final class EmailSender_jsonld_email_sender_read
             'kind' => $this->kind?->value,
             'name' => $this->name,
             'owned' => $this->owned,
+            'provider' => $this->provider?->value,
             'signatures' => $this->signatures,
             'uuid' => $this->uuid,
         ];
@@ -57,6 +60,7 @@ final class EmailSender_jsonld_email_sender_read
             kind: array_key_exists('kind', $fields) ? $fields['kind'] : $this->kind,
             name: array_key_exists('name', $fields) ? $fields['name'] : $this->name,
             owned: array_key_exists('owned', $fields) ? $fields['owned'] : $this->owned,
+            provider: array_key_exists('provider', $fields) ? $fields['provider'] : $this->provider,
             signatures: array_key_exists('signatures', $fields) ? $fields['signatures'] : $this->signatures,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
         );

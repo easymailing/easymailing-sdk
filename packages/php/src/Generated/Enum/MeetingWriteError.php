@@ -16,4 +16,5 @@ enum MeetingWriteError: string
     case ProviderVersionConflict = 'provider_version_conflict';
     case CalendarUnavailable = 'calendar_unavailable';
     case CalendarNotWritable = 'calendar_not_writable';
+    case SendUpdatesUnsupported = 'send_updates_unsupported';
 }
