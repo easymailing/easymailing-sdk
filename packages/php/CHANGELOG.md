@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0-alpha.0](https://github.com/easymailing/easymailing-sdk/compare/v0.8.0-alpha.0...v0.9.0-alpha.0) (2026-12-24)
+
+
+### Features
+
+* **sdk:** support typed contact attributes in external form submissions ([2efce43](https://github.com/easymailing/easymailing-sdk/commit/2efce43962624aaf1de009adfefd8da5bb693e97))
+
 ## [0.8.0-alpha.0](https://github.com/easymailing/easymailing-sdk/compare/v0.7.0-alpha.0...v0.8.0-alpha.0) (2026-12-24)
 
 
