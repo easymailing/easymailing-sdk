@@ -16,12 +16,12 @@ final class SupportTicket_jsonld_support_ticket_read
         public readonly ?int $id = null,
         public readonly ?string $iri = null,
         public readonly ?string $priority = null,
-        public readonly ?string $reference = null,
         public readonly ?string $status = null,
         public readonly ?string $subject = null,
         public readonly ?string $type = null,
         public readonly ?\DateTimeImmutable $updated_at = null,
         public readonly ?string $uuid = null,
+        public readonly ?string $reference = null,
     ) {
     }
 
@@ -34,12 +34,12 @@ final class SupportTicket_jsonld_support_ticket_read
             id: $data['id'] ?? null,
             iri: $data['iri'] ?? null,
             priority: $data['priority'] ?? null,
-            reference: $data['reference'] ?? null,
             status: $data['status'] ?? null,
             subject: $data['subject'] ?? null,
             type: $data['type'] ?? null,
             updated_at: isset($data['updated_at']) ? new \DateTimeImmutable($data['updated_at']) : null,
             uuid: $data['uuid'] ?? null,
+            reference: $data['reference'] ?? null,
         );
     }
 
@@ -52,12 +52,12 @@ final class SupportTicket_jsonld_support_ticket_read
             'id' => $this->id,
             'iri' => $this->iri,
             'priority' => $this->priority,
-            'reference' => $this->reference,
             'status' => $this->status,
             'subject' => $this->subject,
             'type' => $this->type,
             'updated_at' => $this->updated_at?->format(\DateTimeInterface::ATOM),
             'uuid' => $this->uuid,
+            'reference' => $this->reference,
         ];
     }
 
@@ -69,12 +69,12 @@ final class SupportTicket_jsonld_support_ticket_read
             id: array_key_exists('id', $fields) ? $fields['id'] : $this->id,
             iri: array_key_exists('iri', $fields) ? $fields['iri'] : $this->iri,
             priority: array_key_exists('priority', $fields) ? $fields['priority'] : $this->priority,
-            reference: array_key_exists('reference', $fields) ? $fields['reference'] : $this->reference,
             status: array_key_exists('status', $fields) ? $fields['status'] : $this->status,
             subject: array_key_exists('subject', $fields) ? $fields['subject'] : $this->subject,
             type: array_key_exists('type', $fields) ? $fields['type'] : $this->type,
             updated_at: array_key_exists('updated_at', $fields) ? $fields['updated_at'] : $this->updated_at,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            reference: array_key_exists('reference', $fields) ? $fields['reference'] : $this->reference,
         );
     }
 }

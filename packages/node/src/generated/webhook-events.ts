@@ -2,6 +2,16 @@
 // Regenerate with `pnpm --filter @easymailing/sdk generate:webhooks`.
 
 export type KnownEventType =
+  | "crm_company_created"
+  | "crm_company_deleted"
+  | "crm_company_updated"
+  | "crm_contact_created"
+  | "crm_contact_deleted"
+  | "crm_contact_updated"
+  | "crm_opportunity_created"
+  | "crm_opportunity_deleted"
+  | "crm_opportunity_stage_changed"
+  | "crm_opportunity_updated"
   | "custom_automation_step"
   | "member_added_to_group"
   | "member_automation_cancelled"
@@ -21,9 +31,21 @@ export type KnownEventType =
   | "member_sms_unsubscribed"
   | "member_subscribed"
   | "member_unsubscribed"
+  | "member_whatsapp_subscribed"
+  | "member_whatsapp_unsubscribed"
   ;
 
 export interface KnownEventTypeMap {
+  "crm_company_created": unknown;
+  "crm_company_deleted": unknown;
+  "crm_company_updated": unknown;
+  "crm_contact_created": unknown;
+  "crm_contact_deleted": unknown;
+  "crm_contact_updated": unknown;
+  "crm_opportunity_created": unknown;
+  "crm_opportunity_deleted": unknown;
+  "crm_opportunity_stage_changed": unknown;
+  "crm_opportunity_updated": unknown;
   "custom_automation_step": unknown;
   "member_added_to_group": unknown;
   "member_automation_cancelled": unknown;
@@ -43,6 +65,8 @@ export interface KnownEventTypeMap {
   "member_sms_unsubscribed": unknown;
   "member_subscribed": unknown;
   "member_unsubscribed": unknown;
+  "member_whatsapp_subscribed": unknown;
+  "member_whatsapp_unsubscribed": unknown;
 }
 
 /**

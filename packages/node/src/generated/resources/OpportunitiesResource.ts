@@ -109,7 +109,7 @@ export class OpportunitiesResource {
     return result.data;
   }
 
-  async getPipelineMovePreview(uuid: string, query?: NonNullable<operations["preview_opportunity_pipeline_move"]["parameters"]["query"]>): Promise<components["schemas"]["Opportunity.OpportunityMovePreviewOutput-opportunity_move_preview.read"]> {
+  async getPipelineMovePreview(uuid: string, query: NonNullable<operations["preview_opportunity_pipeline_move"]["parameters"]["query"]>): Promise<components["schemas"]["Opportunity.OpportunityMovePreviewOutput-opportunity_move_preview.read"]> {
     const result = await this.client.request<components["schemas"]["Opportunity.OpportunityMovePreviewOutput-opportunity_move_preview.read"]>({
       method: "GET",
       path: pathWithParams("/opportunities/{uuid}/pipeline_move_preview", { uuid: uuid }),

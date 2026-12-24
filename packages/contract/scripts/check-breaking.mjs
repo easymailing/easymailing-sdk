@@ -1,36 +1,14 @@
 #!/usr/bin/env node
-/**
- * Run oasdiff to detect breaking changes between the previous and current OpenAPI.
- *
- * Strategy:
- *   - Compare `openapi.previous.json` (last released contract) with `openapi.json` (current).
- *   - Use native `oasdiff` if installed, otherwise fall back to the Docker image `tufin/oasdiff`.
- *   - Exit 0 if no breaking change; exit 1 if any.
- *
- * The previous file is updated only on merge to main by the release workflow, not here.
- */
-
-import { existsSync } from "node:fs";
+/** Compare the released contract and the incoming contract as seen by SDK users. */
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { exit } from "node:process";
+import { forSdkComparison } from "./sdk-comparison.mjs";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, "..");
-const current = resolve(root, "openapi.json");
-const previous = resolve(root, "openapi.previous.json");
-
-if (!existsSync(current)) {
-  console.error(`Missing ${current}`);
-  exit(1);
-}
-if (!existsSync(previous)) {
-  console.log(
-    "No previous contract (openapi.previous.json) to compare against — skipping breaking-change check.",
-  );
-  exit(0);
-}
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const previous = "openapi.previous.json";
+const current = "openapi.json";
 
 function hasNativeOasdiff() {
   try {
@@ -41,39 +19,27 @@ function hasNativeOasdiff() {
   }
 }
 
-function runNative() {
-  try {
-    execFileSync(
-      "oasdiff",
-      ["breaking", "--fail-on", "ERR", previous, current],
-      { stdio: "inherit" },
-    );
-    return 0;
-  } catch (err) {
-    return err.status ?? 1;
+// Only the comparison copies are disposable. A missing baseline is an error.
+const dir = mkdtempSync(resolve(root, ".oasdiff-"));
+try {
+  for (const name of [previous, current]) {
+    const spec = JSON.parse(readFileSync(resolve(root, name), "utf8"));
+    writeFileSync(resolve(dir, name), JSON.stringify(forSdkComparison(spec)));
   }
-}
 
-function runDocker() {
-  const args = [
-    "run",
-    "--rm",
-    "-v",
-    `${root}:/specs:ro`,
-    "tufin/oasdiff:latest",
-    "breaking",
-    "--fail-on",
-    "ERR",
-    "/specs/openapi.previous.json",
-    "/specs/openapi.json",
-  ];
-  try {
-    execFileSync("docker", args, { stdio: "inherit" });
-    return 0;
-  } catch (err) {
-    return err.status ?? 1;
+  const args = ["breaking", "--fail-on", "ERR", "--allow-external-refs=false"];
+  if (hasNativeOasdiff()) {
+    execFileSync("oasdiff", [...args, resolve(dir, previous), resolve(dir, current)], { stdio: "inherit" });
+  } else {
+    execFileSync("docker", [
+      "run", "--rm", "--network=none", "-v", `${dir}:/specs:ro`,
+      // Match the native release pinned in CI. The moving tag changes severities.
+      "tufin/oasdiff:v1.16.0", ...args, `/specs/${previous}`, `/specs/${current}`,
+    ], { stdio: "inherit" });
   }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = error.status || 1;
+} finally {
+  rmSync(dir, { recursive: true, force: true });
 }
-
-const code = hasNativeOasdiff() ? runNative() : runDocker();
-exit(code);

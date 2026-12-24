@@ -15,7 +15,7 @@ final class ActivitiesResource extends AbstractResource
     }
 
     /**
-     * @param array<string, string|int|float|bool>|null $query
+     * @param array<string, string|int|float|bool|list<string>>|null $query
      * @return Page<\Easymailing\Sdk\Generated\Dto\Activity_activity_list>
      */
     public function list(?array $query = null): Page

@@ -84,4 +84,11 @@ final class TemplatesResource extends AbstractResource
         return $data;
     }
 
+    public function getPreview(string $uuid, ?string $device = null): \Easymailing\Sdk\Generated\Dto\TemplatePreview_template_preview_read
+    {
+        $result = $this->client->request('GET', $this->resolvePath('/templates/{uuid}/preview', ['uuid' => $uuid]), query: array_filter(['device' => $device], static fn($value): bool => $value !== null), pathTemplate: '/templates/{uuid}/preview');
+        $data = is_array($result['data']) ? $result['data'] : [];
+        return \Easymailing\Sdk\Generated\Dto\TemplatePreview_template_preview_read::fromArray($data);
+    }
+
 }

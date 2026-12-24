@@ -27,7 +27,6 @@ final class Opportunity
         /** @var array<string,mixed>|null */
         public readonly ?array $owner = null,
         public readonly ?string $pipeline = null,
-        public readonly ?string $primary_contact = null,
         public readonly ?int $probability = null,
         public readonly ?\Easymailing\Sdk\Generated\Enum\OpportunityProbabilityMode $probability_mode = null,
         public readonly ?\Easymailing\Sdk\Generated\Enum\CrmRecordSource $record_source = null,
@@ -42,6 +41,7 @@ final class Opportunity
         public readonly ?string $uuid = null,
         /** @var array<string,mixed>|null */
         public readonly ?array $value = null,
+        public readonly ?string $primary_contact = null,
     ) {
     }
 
@@ -61,7 +61,6 @@ final class Opportunity
             loss_reason: $data['loss_reason'] ?? null,
             owner: $data['owner'] ?? null,
             pipeline: $data['pipeline'] ?? null,
-            primary_contact: $data['primary_contact'] ?? null,
             probability: $data['probability'] ?? null,
             probability_mode: isset($data['probability_mode']) ? \Easymailing\Sdk\Generated\Enum\OpportunityProbabilityMode::from($data['probability_mode']) : null,
             record_source: isset($data['record_source']) ? \Easymailing\Sdk\Generated\Enum\CrmRecordSource::from($data['record_source']) : null,
@@ -73,6 +72,7 @@ final class Opportunity
             updated_at: isset($data['updated_at']) ? new \DateTimeImmutable($data['updated_at']) : null,
             uuid: $data['uuid'] ?? null,
             value: $data['value'] ?? null,
+            primary_contact: $data['primary_contact'] ?? null,
         );
     }
 
@@ -92,7 +92,6 @@ final class Opportunity
             'loss_reason' => $this->loss_reason,
             'owner' => $this->owner,
             'pipeline' => $this->pipeline,
-            'primary_contact' => $this->primary_contact,
             'probability' => $this->probability,
             'probability_mode' => $this->probability_mode?->value,
             'record_source' => $this->record_source?->value,
@@ -104,6 +103,7 @@ final class Opportunity
             'updated_at' => $this->updated_at?->format(\DateTimeInterface::ATOM),
             'uuid' => $this->uuid,
             'value' => $this->value,
+            'primary_contact' => $this->primary_contact,
         ];
     }
 
@@ -122,7 +122,6 @@ final class Opportunity
             loss_reason: array_key_exists('loss_reason', $fields) ? $fields['loss_reason'] : $this->loss_reason,
             owner: array_key_exists('owner', $fields) ? $fields['owner'] : $this->owner,
             pipeline: array_key_exists('pipeline', $fields) ? $fields['pipeline'] : $this->pipeline,
-            primary_contact: array_key_exists('primary_contact', $fields) ? $fields['primary_contact'] : $this->primary_contact,
             probability: array_key_exists('probability', $fields) ? $fields['probability'] : $this->probability,
             probability_mode: array_key_exists('probability_mode', $fields) ? $fields['probability_mode'] : $this->probability_mode,
             record_source: array_key_exists('record_source', $fields) ? $fields['record_source'] : $this->record_source,
@@ -134,6 +133,7 @@ final class Opportunity
             updated_at: array_key_exists('updated_at', $fields) ? $fields['updated_at'] : $this->updated_at,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
             value: array_key_exists('value', $fields) ? $fields['value'] : $this->value,
+            primary_contact: array_key_exists('primary_contact', $fields) ? $fields['primary_contact'] : $this->primary_contact,
         );
     }
 }

@@ -11,14 +11,8 @@ final class BatchE2ETest extends E2EEnv
     public function testBatchAsyncLifecycle(): void
     {
         $em = $this->makeClient();
-        $audience = $em->audiences->create([
-            'title' => 'e2e-batch-'.time(),
-            'description' => 'Batch E2E PHP',
-            'currency' => 'EUR',
-            'timezone' => 'Europe/Madrid',
-            'preferences' => ['sender_name' => 'QA', 'sender_email' => 'qa@example.com'],
-            'list_gdpr' => ['active' => false],
-        ]);
+        $input = $this->audienceInput($em, 'batch');
+        $audience = $em->audiences->create($input);
         self::assertNotNull($audience->uuid);
         $audienceUuid = $audience->uuid;
 

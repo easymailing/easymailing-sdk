@@ -15,12 +15,10 @@ final class SuscriptionForm_suscription_form_read
         public readonly ?PopupBehaviorDto_suscription_form_read $behavior = null,
         /** @var list<string>|null */
         public readonly ?array $channels = null,
-        public readonly ?\DateTimeImmutable $converted_at = null,
         public readonly ?\DateTimeImmutable $created_at = null,
         public readonly ?string $domain = null,
         public readonly ?bool $double_opt_in = null,
         public readonly ?bool $enable_welcome_email = null,
-        public readonly ?\Easymailing\Sdk\Generated\Enum\SubscriptionFormGeneration $generation = null,
         /** @var list<string>|null */
         public readonly ?array $groups = null,
         public readonly ?string $hash = null,
@@ -35,6 +33,8 @@ final class SuscriptionForm_suscription_form_read
         public readonly ?\DateTimeImmutable $updated_at = null,
         public readonly ?string $url = null,
         public readonly ?string $uuid = null,
+        public readonly ?\DateTimeImmutable $converted_at = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\SubscriptionFormGeneration $generation = null,
     ) {
     }
 
@@ -46,12 +46,10 @@ final class SuscriptionForm_suscription_form_read
             audience: $data['audience'] ?? null,
             behavior: isset($data['behavior']) ? PopupBehaviorDto_suscription_form_read::fromArray($data['behavior']) : null,
             channels: $data['channels'] ?? null,
-            converted_at: isset($data['converted_at']) ? new \DateTimeImmutable($data['converted_at']) : null,
             created_at: isset($data['created_at']) ? new \DateTimeImmutable($data['created_at']) : null,
             domain: $data['domain'] ?? null,
             double_opt_in: $data['double_opt_in'] ?? null,
             enable_welcome_email: $data['enable_welcome_email'] ?? null,
-            generation: isset($data['generation']) ? \Easymailing\Sdk\Generated\Enum\SubscriptionFormGeneration::from($data['generation']) : null,
             groups: $data['groups'] ?? null,
             hash: $data['hash'] ?? null,
             id: $data['id'] ?? null,
@@ -65,6 +63,8 @@ final class SuscriptionForm_suscription_form_read
             updated_at: isset($data['updated_at']) ? new \DateTimeImmutable($data['updated_at']) : null,
             url: $data['url'] ?? null,
             uuid: $data['uuid'] ?? null,
+            converted_at: isset($data['converted_at']) ? new \DateTimeImmutable($data['converted_at']) : null,
+            generation: isset($data['generation']) ? \Easymailing\Sdk\Generated\Enum\SubscriptionFormGeneration::from($data['generation']) : null,
         );
     }
 
@@ -76,12 +76,10 @@ final class SuscriptionForm_suscription_form_read
             'audience' => $this->audience,
             'behavior' => $this->behavior?->toArray(),
             'channels' => $this->channels,
-            'converted_at' => $this->converted_at?->format(\DateTimeInterface::ATOM),
             'created_at' => $this->created_at?->format(\DateTimeInterface::ATOM),
             'domain' => $this->domain,
             'double_opt_in' => $this->double_opt_in,
             'enable_welcome_email' => $this->enable_welcome_email,
-            'generation' => $this->generation?->value,
             'groups' => $this->groups,
             'hash' => $this->hash,
             'id' => $this->id,
@@ -95,6 +93,8 @@ final class SuscriptionForm_suscription_form_read
             'updated_at' => $this->updated_at?->format(\DateTimeInterface::ATOM),
             'url' => $this->url,
             'uuid' => $this->uuid,
+            'converted_at' => $this->converted_at?->format(\DateTimeInterface::ATOM),
+            'generation' => $this->generation?->value,
         ];
     }
 
@@ -105,12 +105,10 @@ final class SuscriptionForm_suscription_form_read
             audience: array_key_exists('audience', $fields) ? $fields['audience'] : $this->audience,
             behavior: array_key_exists('behavior', $fields) ? $fields['behavior'] : $this->behavior,
             channels: array_key_exists('channels', $fields) ? $fields['channels'] : $this->channels,
-            converted_at: array_key_exists('converted_at', $fields) ? $fields['converted_at'] : $this->converted_at,
             created_at: array_key_exists('created_at', $fields) ? $fields['created_at'] : $this->created_at,
             domain: array_key_exists('domain', $fields) ? $fields['domain'] : $this->domain,
             double_opt_in: array_key_exists('double_opt_in', $fields) ? $fields['double_opt_in'] : $this->double_opt_in,
             enable_welcome_email: array_key_exists('enable_welcome_email', $fields) ? $fields['enable_welcome_email'] : $this->enable_welcome_email,
-            generation: array_key_exists('generation', $fields) ? $fields['generation'] : $this->generation,
             groups: array_key_exists('groups', $fields) ? $fields['groups'] : $this->groups,
             hash: array_key_exists('hash', $fields) ? $fields['hash'] : $this->hash,
             id: array_key_exists('id', $fields) ? $fields['id'] : $this->id,
@@ -124,6 +122,8 @@ final class SuscriptionForm_suscription_form_read
             updated_at: array_key_exists('updated_at', $fields) ? $fields['updated_at'] : $this->updated_at,
             url: array_key_exists('url', $fields) ? $fields['url'] : $this->url,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            converted_at: array_key_exists('converted_at', $fields) ? $fields['converted_at'] : $this->converted_at,
+            generation: array_key_exists('generation', $fields) ? $fields['generation'] : $this->generation,
         );
     }
 }

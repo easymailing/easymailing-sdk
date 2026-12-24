@@ -21,7 +21,7 @@ export class EmailSendersResource {
     return toPage(result);
   }
 
-  async getSendEstimate(senderUuid: string, query?: NonNullable<operations["get_email_send_estimate"]["parameters"]["query"]>): Promise<components["schemas"]["EmailSendEstimate-email_send_estimate.read"]> {
+  async getSendEstimate(senderUuid: string, query: NonNullable<operations["get_email_send_estimate"]["parameters"]["query"]>): Promise<components["schemas"]["EmailSendEstimate-email_send_estimate.read"]> {
     const result = await this.client.request<components["schemas"]["EmailSendEstimate-email_send_estimate.read"]>({
       method: "GET",
       path: pathWithParams("/email_senders/{senderUuid}/send_estimate", { senderUuid: senderUuid }),

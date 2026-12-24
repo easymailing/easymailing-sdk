@@ -10,7 +10,7 @@ namespace Easymailing\Sdk\Generated\Dto;
 final class BookingPage_jsonld_booking_page_read
 {
     public function __construct(
-        public readonly ?\Easymailing\Sdk\Generated\Enum\BookingCalendarCheckStatus $calendar_status = null,
+        public readonly \Easymailing\Sdk\Generated\Enum\BookingPageCheckStatus|\Easymailing\Sdk\Generated\Enum\BookingCalendarCheckStatus|null $calendar_status = null,
         /** @var array<string,mixed>|null */
         public readonly ?array $configuration = null,
         public readonly ?\DateTimeImmutable $created_at = null,
@@ -33,7 +33,7 @@ final class BookingPage_jsonld_booking_page_read
     public static function fromArray(array $data): self
     {
         return new self(
-            calendar_status: isset($data['calendar_status']) ? \Easymailing\Sdk\Generated\Enum\BookingCalendarCheckStatus::from($data['calendar_status']) : null,
+            calendar_status: isset($data['calendar_status']) ? (\Easymailing\Sdk\Generated\Enum\BookingPageCheckStatus::tryFrom($data['calendar_status']) ?? \Easymailing\Sdk\Generated\Enum\BookingCalendarCheckStatus::from($data['calendar_status'])) : null,
             configuration: $data['configuration'] ?? null,
             created_at: isset($data['created_at']) ? new \DateTimeImmutable($data['created_at']) : null,
             host_image_url: $data['host_image_url'] ?? null,

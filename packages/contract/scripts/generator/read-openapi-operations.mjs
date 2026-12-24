@@ -64,6 +64,7 @@ function readParam(param) {
 }
 
 function scalarType(schema) {
+  if (schema.type === "array" && schema.items?.type === "string") return "string[]";
   if (schema.type === "integer") return "int";
   if (schema.type === "number") return "float";
   if (schema.type === "boolean") return "bool";

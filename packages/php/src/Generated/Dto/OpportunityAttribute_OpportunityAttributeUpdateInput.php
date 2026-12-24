@@ -12,10 +12,10 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
     public function __construct(
         public readonly int $version,
         public readonly ?string $description = null,
-        public readonly ?string $formula = null,
         public readonly ?string $name = null,
         /** @var list<array<string,mixed>>|null */
         public readonly ?array $options = null,
+        public readonly ?string $formula = null,
     ) {
     }
 
@@ -25,9 +25,9 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
         return new self(
             version: $data['version'],
             description: $data['description'] ?? null,
-            formula: $data['formula'] ?? null,
             name: $data['name'] ?? null,
             options: $data['options'] ?? null,
+            formula: $data['formula'] ?? null,
         );
     }
 
@@ -37,9 +37,9 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
         return [
             'version' => $this->version,
             'description' => $this->description,
-            'formula' => $this->formula,
             'name' => $this->name,
             'options' => $this->options,
+            'formula' => $this->formula,
         ];
     }
 
@@ -48,9 +48,9 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
         return new self(
             version: array_key_exists('version', $fields) ? $fields['version'] : $this->version,
             description: array_key_exists('description', $fields) ? $fields['description'] : $this->description,
-            formula: array_key_exists('formula', $fields) ? $fields['formula'] : $this->formula,
             name: array_key_exists('name', $fields) ? $fields['name'] : $this->name,
             options: array_key_exists('options', $fields) ? $fields['options'] : $this->options,
+            formula: array_key_exists('formula', $fields) ? $fields['formula'] : $this->formula,
         );
     }
 }

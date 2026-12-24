@@ -88,6 +88,16 @@ export class TemplatesResource {
     return result.data;
   }
 
+  async getPreview(uuid: string, query?: NonNullable<operations["get_template_preview"]["parameters"]["query"]>): Promise<components["schemas"]["TemplatePreview-template_preview.read"]> {
+    const result = await this.client.request<components["schemas"]["TemplatePreview-template_preview.read"]>({
+      method: "GET",
+      path: pathWithParams("/templates/{uuid}/preview", { uuid: uuid }),
+      pathTemplate: "/templates/{uuid}/preview",
+      query: query as Record<string, string | number | boolean> | undefined,
+    });
+    return result.data;
+  }
+
 }
 
 export function createTemplatesResource(

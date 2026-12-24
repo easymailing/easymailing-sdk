@@ -1,0 +1,73 @@
+{
+  "schemaNames": {
+    "AutomationStep.AutomationStepAddToGroup-automation_step.write.update_automation_step_add_to_group": "AutomationStep_AutomationStepAddToGroup_automation_step_write_update_step_add_to_group",
+    "AutomationStep.AutomationStepAddToGroup.jsonld-automation_step.write.update_automation_step_add_to_group": "AutomationStep_AutomationStepAddToGroup_jsonld_automation_step_write_update_step_add_to_group",
+    "AutomationStep.AutomationStepCondition-automation_step.write.update_automation_step_condition": "AutomationStep_AutomationStepCondition_automation_step_write_update_step_condition",
+    "AutomationStep.AutomationStepCondition.jsonld-automation_step.write.update_automation_step_condition": "AutomationStep_AutomationStepCondition_jsonld_automation_step_write_update_step_condition",
+    "AutomationStep.AutomationStepDelay-automation_step.write.update_automation_step_delay": "AutomationStep_AutomationStepDelay_automation_step_write_update_step_delay",
+    "AutomationStep.AutomationStepDelay.jsonld-automation_step.write.update_automation_step_delay": "AutomationStep_AutomationStepDelay_jsonld_automation_step_write_update_step_delay",
+    "AutomationStep.AutomationStepMoveToStep-automation_step.write.update_automation_step_move_to_step": "AutomationStep_AutomationStepMoveToStep_automation_step_write_update_step_move_to_step",
+    "AutomationStep.AutomationStepMoveToStep.jsonld-automation_step.write.update_automation_step_move_to_step": "AutomationStep_AutomationStepMoveToStep_jsonld_automation_step_write_update_step_move_to_step",
+    "AutomationStep.AutomationStepRemoveFromGroup-automation_step.write.update_automation_step_remove_from_group": "AutomationStep_AutomationStepRemoveFromGroup_automation_step_write_update_step_remove_from_group",
+    "AutomationStep.AutomationStepRemoveFromGroup.jsonld-automation_step.write.update_automation_step_remove_from_group": "AutomationStep_AutomationStepRemoveFromGroup_jsonld_automation_step_write_update_step_remove_from_group",
+    "AutomationStep.AutomationStepSendCampaign-automation_step.write.update_automation_step_send_campaign": "AutomationStep_AutomationStepSendCampaign_automation_step_write_update_step_send_campaign",
+    "AutomationStep.AutomationStepSendCampaign.jsonld-automation_step.write.update_automation_step_send_campaign": "AutomationStep_AutomationStepSendCampaign_jsonld_automation_step_write_update_step_send_campaign",
+    "AutomationStep.AutomationStepSendNotification-automation_step.write.update_automation_step_send_notification": "AutomationStep_AutomationStepSendNotification_automation_step_write_update_step_send_notification",
+    "AutomationStep.AutomationStepSendNotification.jsonld-automation_step.write.update_automation_step_send_notification": "AutomationStep_AutomationStepSendNotification_jsonld_automation_step_write_update_step_send_notification",
+    "AutomationStep.AutomationStepSendWebhook-automation_step.write.update_automation_step_send_webhook": "AutomationStep_AutomationStepSendWebhook_automation_step_write_update_step_send_webhook",
+    "AutomationStep.AutomationStepSendWebhook.jsonld-automation_step.write.update_automation_step_send_webhook": "AutomationStep_AutomationStepSendWebhook_jsonld_automation_step_write_update_step_send_webhook",
+    "AutomationStep.AutomationStepTriggerAutomation-automation_step.write.update_automation_step_trigger_automation": "AutomationStep_AutomationStepTriggerAutomation_automation_step_write_update_step_trigger_automation",
+    "AutomationStep.AutomationStepTriggerAutomation.jsonld-automation_step.write.update_automation_step_trigger_automation": "AutomationStep_AutomationStepTriggerAutomation_jsonld_automation_step_write_update_step_trigger_automation",
+    "AutomationStep.AutomationStepUnsubscribe-automation_step.write.update_automation_step_unsubscribe": "AutomationStep_AutomationStepUnsubscribe_automation_step_write_update_step_unsubscribe",
+    "AutomationStep.AutomationStepUnsubscribe.jsonld-automation_step.write.update_automation_step_unsubscribe": "AutomationStep_AutomationStepUnsubscribe_jsonld_automation_step_write_update_step_unsubscribe",
+    "AutomationStep.AutomationStepUpdateCustomField-automation_step.write.update_automation_step_update_custom_field": "AutomationStep_AutomationStepUpdateCustomField_automation_step_write_update_step_update_custom_field",
+    "AutomationStep.AutomationStepUpdateCustomField.jsonld-automation_step.write.update_automation_step_update_custom_field": "AutomationStep_AutomationStepUpdateCustomField_jsonld_automation_step_write_update_step_update_custom_field",
+    "AutomationStep.AutomationStepUpdateScore-automation_step.write.update_automation_step_update_score": "AutomationStep_AutomationStepUpdateScore_automation_step_write_update_step_update_score",
+    "AutomationStep.AutomationStepUpdateScore.jsonld-automation_step.write.update_automation_step_update_score": "AutomationStep_AutomationStepUpdateScore_jsonld_automation_step_write_update_step_update_score",
+    "Member-member.action.subscribe_audience_member": "Member_member_action_member_subscribe",
+    "Member.jsonld-member.action.subscribe_audience_member": "Member_jsonld_member_action_member_subscribe"
+  },
+  "propertyOrder": {
+    "ContactFilterField_contact_filter_field_read": ["audience_required", "categories", "id", "iri", "label", "operators", "options", "options_mode", "reference_type", "type", "usable_in", "uuid"],
+    "ContactFilterField_jsonld_contact_filter_field_read": ["audience_required", "categories", "id", "iri", "label", "operators", "options", "options_mode", "reference_type", "type", "usable_in", "uuid"],
+    "EmailSender_email_sender_read": ["address", "iri", "kind", "name", "owned", "signatures", "uuid"],
+    "EmailSender_jsonld_email_sender_read": ["address", "iri", "kind", "name", "owned", "signatures", "uuid"],
+    "MeetingCalendar_meeting_calendar_read": ["account_email", "calendar_id", "connection_uuid", "iri", "name", "owned", "uuid", "writable"],
+    "MeetingCalendar_jsonld_meeting_calendar_read": ["account_email", "calendar_id", "connection_uuid", "iri", "name", "owned", "uuid", "writable"],
+    "Opportunity": ["attributes", "closed_at", "company", "contacts", "created_at", "created_by", "description", "expected_close_date", "loss_note", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
+    "Opportunity_opportunity_list": ["closed_at", "company", "contacts", "created_at", "created_by", "expected_close_date", "iri", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
+    "Opportunity_opportunity_list_opportunity_detail": ["attributes", "closed_at", "company", "contacts", "created_at", "created_by", "description", "expected_close_date", "iri", "loss_note", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
+    "Opportunity_OpportunityCreateInput": ["attributes", "company", "contacts", "description", "expected_close_date", "loss_note", "loss_reason", "owner", "pipeline", "probability", "stage", "title", "value"],
+    "Opportunity_OpportunityCreateInput_jsonld": ["attributes", "company", "contacts", "description", "expected_close_date", "loss_note", "loss_reason", "owner", "pipeline", "probability", "stage", "title", "value"],
+    "Opportunity_OpportunityUpdateInput": ["attributes", "company", "contacts", "description", "expected_close_date", "owner", "probability", "title", "value"],
+    "Opportunity_OpportunityUpdateInput_jsonld": ["attributes", "company", "contacts", "description", "expected_close_date", "owner", "probability", "title", "value"],
+    "Opportunity_jsonld": ["attributes", "closed_at", "company", "contacts", "created_at", "created_by", "description", "expected_close_date", "iri", "loss_note", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
+    "Opportunity_jsonld_opportunity_list": ["closed_at", "company", "contacts", "created_at", "created_by", "expected_close_date", "iri", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
+    "Opportunity_jsonld_opportunity_list_opportunity_detail": ["attributes", "closed_at", "company", "contacts", "created_at", "created_by", "description", "expected_close_date", "iri", "loss_note", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
+    "OpportunityAttribute_opportunity_attribute_read": ["currency", "current_value_count", "description", "ever_used", "iri", "name", "options", "position", "public_code", "status", "type", "uuid", "version"],
+    "OpportunityAttribute_OpportunityAttributeCreateInput": ["currency", "description", "name", "options", "public_code", "type"],
+    "OpportunityAttribute_OpportunityAttributeCreateInput_jsonld": ["currency", "description", "name", "options", "public_code", "type"],
+    "OpportunityAttribute_OpportunityAttributeUpdateInput": ["description", "name", "options", "version"],
+    "OpportunityAttribute_OpportunityAttributeUpdateInput_jsonld": ["description", "name", "options", "version"],
+    "OpportunityAttribute_jsonld_opportunity_attribute_read": ["currency", "current_value_count", "description", "ever_used", "iri", "name", "options", "position", "public_code", "status", "type", "uuid", "version"],
+    "SupportTicket_support_ticket_read": ["comments", "created_at", "id", "iri", "priority", "status", "subject", "type", "updated_at", "uuid"],
+    "SupportTicket_jsonld_support_ticket_read": ["comments", "created_at", "id", "iri", "priority", "status", "subject", "type", "updated_at", "uuid"],
+    "SuscriptionForm_suscription_form_read": ["active", "audience", "behavior", "channels", "created_at", "domain", "double_opt_in", "enable_welcome_email", "groups", "hash", "id", "iri", "paused", "sms_double_opt_in", "stats", "status", "title", "type", "updated_at", "url", "uuid"],
+    "SuscriptionForm_jsonld_suscription_form_read": ["active", "audience", "behavior", "channels", "created_at", "domain", "double_opt_in", "enable_welcome_email", "groups", "hash", "id", "iri", "paused", "sms_double_opt_in", "stats", "status", "title", "type", "updated_at", "url", "uuid"]
+  },
+  "queryOrder": {
+    "search_member": ["email", "status", "phone", "sms_status", "email_opt_in_source", "sms_opt_in_source", "source", "groups", "suscription_form"]
+  },
+  "sparseInputs": [
+    "ExternalForm.ExternalFormCreateInput",
+    "ExternalForm.ExternalFormUpdateInput",
+    "FormSubmission.ExternalFormDeliveryInput",
+    "InquiryForm.InquiryFormCreateInput",
+    "InquiryForm.InquiryFormDuplicateInput",
+    "InquiryForm.InquiryFormUpdateInput",
+    "InquiryForm.SubscriptionFormPopupBehaviorInput"
+  ],
+  "previousEnums": {
+    "BookingCalendarCheckStatus": "BookingPageCheckStatus"
+  }
+}

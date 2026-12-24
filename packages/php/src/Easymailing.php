@@ -105,8 +105,8 @@ final class Easymailing
      * Send a request through the configured transport with auto-retry, error mapping
      * and Hydra parsing on success.
      *
-     * @param array<string, scalar>|null      $query
-     * @param array<string, mixed>|null       $body
+     * @param array<string, scalar|list<string>>|null $query
+     * @param array<string, mixed>|\stdClass|null $body
      * @param array<string, string>|null      $headers
      * @param ?string                         $pathTemplate Stable template (e.g.
      *   "/audiences/{audienceUuid}/members/{uuid}") emitted in telemetry events
@@ -118,7 +118,7 @@ final class Easymailing
     public function request(
         string $method,
         string $path,
-        ?array $body = null,
+        array|\stdClass|null $body = null,
         ?array $query = null,
         ?array $headers = null,
         ?string $pathTemplate = null,
@@ -317,7 +317,7 @@ final class Easymailing
         return false;
     }
 
-    /** @param array<string, scalar>|null $query */
+    /** @param array<string, scalar|list<string>>|null $query */
     private function buildUrl(string $path, ?array $query): string
     {
         // Normalize path: ensure single leading slash, collapse any duplicate slashes.
@@ -345,11 +345,14 @@ final class Easymailing
         $normalizedQuery = [];
         if ($query !== null) {
             foreach ($query as $k => $v) {
-                $normalizedQuery[$k] = is_bool($v) ? ($v ? 'true' : 'false') : (string) $v;
+                // Keep the bracketed parameter name on every item, without numeric indexes.
+                foreach (is_array($v) ? $v : [$v] as $value) {
+                    $normalizedQuery[] = http_build_query([$k => is_bool($value) ? ($value ? 'true' : 'false') : (string) $value]);
+                }
             }
         }
 
-        $newQs = http_build_query($normalizedQuery);
+        $newQs = implode('&', $normalizedQuery);
         $merged = match (true) {
             $existingQs !== '' && $newQs !== '' => $existingQs . '&' . $newQs,
             $existingQs !== '' => $existingQs,

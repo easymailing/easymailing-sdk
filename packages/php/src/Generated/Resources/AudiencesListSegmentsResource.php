@@ -31,6 +31,13 @@ final class AudiencesListSegmentsResource extends AbstractResource
         return \Easymailing\Sdk\Generated\Dto\ListSegment_AsyncTaskResource::fromArray($data);
     }
 
+    public function deleteMembers(string $uuid): \Easymailing\Sdk\Generated\Dto\ListSegment_AsyncTaskResource
+    {
+        $result = $this->client->request('POST', $this->resolvePath('/audiences/{audienceUuid}/list_segments/{uuid}/actions/delete_members', ['audienceUuid' => $this->boundParams['audienceUuid'] ?? null, 'uuid' => $uuid]), pathTemplate: '/audiences/{audienceUuid}/list_segments/{uuid}/actions/delete_members');
+        $data = is_array($result['data']) ? $result['data'] : [];
+        return \Easymailing\Sdk\Generated\Dto\ListSegment_AsyncTaskResource::fromArray($data);
+    }
+
     public function export(string $uuid): \Easymailing\Sdk\Generated\Dto\ListSegment_AsyncTaskResource
     {
         $result = $this->client->request('POST', $this->resolvePath('/audiences/{audienceUuid}/list_segments/{uuid}/actions/export', ['audienceUuid' => $this->boundParams['audienceUuid'] ?? null, 'uuid' => $uuid]), pathTemplate: '/audiences/{audienceUuid}/list_segments/{uuid}/actions/export');

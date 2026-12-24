@@ -29,6 +29,15 @@ export class AudiencesListSegmentsResource {
     return result.data;
   }
 
+  async deleteMembers(uuid: string): Promise<components["schemas"]["ListSegment.AsyncTaskResource"]> {
+    const result = await this.client.request<components["schemas"]["ListSegment.AsyncTaskResource"]>({
+      method: "POST",
+      path: pathWithParams("/audiences/{audienceUuid}/list_segments/{uuid}/actions/delete_members", { audienceUuid: this.boundParams["audienceUuid"]!, uuid: uuid }),
+      pathTemplate: "/audiences/{audienceUuid}/list_segments/{uuid}/actions/delete_members",
+    });
+    return result.data;
+  }
+
   async export(uuid: string): Promise<components["schemas"]["ListSegment.AsyncTaskResource"]> {
     const result = await this.client.request<components["schemas"]["ListSegment.AsyncTaskResource"]>({
       method: "POST",

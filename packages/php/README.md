@@ -42,6 +42,37 @@ $order = $em->stores('store-uuid')->orders->import($body);
 $variants = $em->stores('store-uuid')->products('product-uuid')->variants->list();
 ```
 
+## Website forms
+
+Use a dedicated delivery key on the server that receives your website form.
+It only authorizes submissions for the active revision of that form.
+Keep it out of browser code. Use the form IRI returned by Easymailing, the
+original field keys and a stable, non-personal ID for each submission.
+Reuse the ID and the same answers if you retry.
+
+```php
+use Easymailing\Sdk\Easymailing;
+
+function submit(string $deliveryKey, string $formIri, string $submissionId, string $email)
+{
+    $website = new Easymailing(apiKey: $deliveryKey);
+    return $website->formSubmissions->create([
+        'form' => $formIri,
+        'external_id' => $submissionId,
+        'answers' => ['email' => $email],
+    ]);
+}
+```
+
+A receipt confirms delivery. Audience subscription depends on the configured
+permissions and channel confirmations. Use an account API key or OAuth token
+with the appropriate permissions to list submissions or link a contact.
+If that credential submits marketing permissions, include the original
+`form_revision` shown to the person. Never retry using a newer revision.
+
+For form settings, typed inputs leave unset options out of the request.
+Pass an associative array to send an explicit `null` where allowed.
+
 ## Generated resources
 
 Most API endpoints are exposed as generated resources on the client. The full
@@ -288,42 +319,34 @@ own process did the wait).
 
 ## Webhooks
 
-```php
-$em = new Easymailing(apiKey: '...');
-
-if ($em->webhooks->verify($rawBody, $signature, $secret)) {
-    $event = $em->webhooks->parse($rawBody);
-    error_log($event['event_type']);
-}
-```
-
-`verify()` uses `hash_hmac` + `hash_equals` (constant-time). Signature must
-start with `sha256=` followed by hex. Both verified and rejected outcomes are
-emitted as `webhook.verified` / `webhook.rejected` telemetry events.
-
-`parse()` returns an `array{event_type: string, webhook_id?: string, data: mixed}`
-(a discriminated array shape, not an object — keeps the wire payload faithful).
-
-### Typed event constants
-
-The `WebhookEvents` class exposes one `public const` per known `event_type`.
-Compare against it instead of hand-writing string literals:
+Read the `Easymailing-Webhook-Signature` header and verify the original request
+body before decoding it. A delivery contains 1 to 100 events. Use the event
+ID to deduplicate retries.
 
 ```php
 use Easymailing\Sdk\Generated\Webhooks\WebhookEvents;
 
-$event = $em->webhooks->parse($rawBody);
-match ($event['event_type']) {
-    WebhookEvents::MEMBER_SUBSCRIBED => handleSubscribed($event['data']),
-    WebhookEvents::MEMBER_CAMPAIGN_BOUNCED => handleBounce($event['data']),
-    default => null, // unknown event types still arrive
-};
+if (!$em->webhooks->verify($rawBody, $signature, $secret)) {
+    throw new \RuntimeException('Invalid webhook signature');
+}
+
+foreach ($em->webhooks->parseBatch($rawBody) as $event) {
+    match ($event['event_type']) {
+        WebhookEvents::MEMBER_SUBSCRIBED => handleSubscribed($event['id'], $event['data']),
+        WebhookEvents::CRM_OPPORTUNITY_CREATED => handleOpportunity($event['id'], $event['data']),
+        default => null,
+    };
+}
 ```
 
-`WebhookEvents::all()` returns the full list. The catalogue is generated from
-the upstream `WebhookEventType` PHP enum (`composer generate:webhooks`).
-`$event['data']` stays loosely typed (`mixed`) for now; a follow-up plan will
-tighten it once the upstream payload DTOs are catalogued.
+`verify()` expects `sha256=` followed by the hex digest. Verification emits
+`webhook.verified` or `webhook.rejected` telemetry events. `parseBatch()`
+preserves the original fields, including `event_data`, and also makes the
+payload available as `data`. Invalid items reject the entire delivery.
+
+Use `parse()` for a single event already separated from a verified delivery.
+It also supports the earlier `data` field. `WebhookEvents::all()` lists the
+documented events. Handle unknown event types as well.
 
 ## Changelog
 

@@ -168,6 +168,15 @@ export class CampaignsResource {
     return result.data;
   }
 
+  async getReport(uuid: string): Promise<components["schemas"]["CampaignReport-campaign_report.read"]> {
+    const result = await this.client.request<components["schemas"]["CampaignReport-campaign_report.read"]>({
+      method: "GET",
+      path: pathWithParams("/campaigns/{uuid}/report", { uuid: uuid }),
+      pathTemplate: "/campaigns/{uuid}/report",
+    });
+    return result.data;
+  }
+
 }
 
 export function createCampaignsResource(

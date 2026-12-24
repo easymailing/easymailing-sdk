@@ -45,6 +45,33 @@ const order = await em.stores("store-uuid").orders.import(body);
 const variants = await em.stores("store-uuid").products("product-uuid").variants.list();
 ```
 
+## Website forms
+
+Use a dedicated delivery key on the server that receives your website form.
+It only authorizes submissions for the active revision of that form.
+Keep it out of browser code. Use the form IRI returned by Easymailing, the
+original field keys and a stable, non-personal ID for each submission.
+Reuse the ID and the same answers if you retry.
+
+```ts
+import { Easymailing } from "@easymailing/sdk";
+
+async function submit(deliveryKey: string, formIri: string, submissionId: string, email: string) {
+  const website = new Easymailing({ apiKey: deliveryKey });
+  return website.formSubmissions.create({
+    form: formIri,
+    external_id: submissionId,
+    answers: { email },
+  });
+}
+```
+
+A receipt confirms delivery. Audience subscription depends on the configured
+permissions and channel confirmations. Use an account API key or OAuth token
+with the appropriate permissions to list submissions or link a contact.
+If that credential submits marketing permissions, include the original
+`form_revision` shown to the person. Never retry using a newer revision.
+
 ## Generated resources
 
 Most API endpoints are exposed as generated resources on the client. The full
@@ -284,53 +311,31 @@ own process did the wait).
 
 ## Webhooks
 
+Read the `Easymailing-Webhook-Signature` header and verify the original request
+body before decoding it. A delivery contains 1 to 100 events. Use the event
+ID to deduplicate retries.
+
 ```ts
-import { Easymailing } from "@easymailing/sdk";
+const signature = headers["easymailing-webhook-signature"];
+if (typeof signature !== "string" || !em.webhooks.verify(rawBody, signature, secret)) {
+  throw new Error("Invalid webhook signature");
+}
 
-const em = new Easymailing({ apiKey: "..." });
-
-if (em.webhooks.verify(rawBody, headers["x-easymailing-signature"], secret)) {
-  const event = em.webhooks.parse(rawBody);
-  console.log(event.event_type, event.data);
+for (const event of em.webhooks.parseBatch(rawBody)) {
+  await handleEvent(event.id, event.event_type, event.data);
 }
 ```
 
-`verify()` is synchronous and uses `crypto.timingSafeEqual()` to avoid timing
-attacks. The signature must start with `sha256=` followed by hex. Both verified
-and rejected outcomes are emitted as `webhook.verified` / `webhook.rejected`
-telemetry events.
+`verify()` is synchronous and expects `sha256=` followed by the hex digest.
+Verification emits `webhook.verified` or `webhook.rejected` telemetry events.
+`parseBatch()` preserves event fields, including `event_data`, and also makes
+the payload available as `data`. Invalid items reject the entire delivery.
+The standalone helper is `parseWebhookBatch(rawBody)`.
 
-### Typed events
-
-`parseWebhookEvent(payload)` returns a `TypedWebhookEvent` discriminated union
-over `KnownEventType`. Narrow with a `switch` or `if` on `event_type`:
-
-```ts
-import { parseWebhookEvent, type KnownEventType } from "@easymailing/sdk";
-
-const event = parseWebhookEvent(rawBody);
-
-switch (event.event_type) {
-  case "member_subscribed":
-    // handler for new subscribers — event.data is `unknown` for now
-    break;
-  case "member_campaign_bounced":
-    // handle bounces
-    break;
-}
-```
-
-The full list of known event types is exported as the `KnownEventType` literal
-union (generated from the upstream `WebhookEventType` enum). `data` is typed as
-`unknown` at the moment; a follow-up plan will tighten it to concrete payload
-DTOs per event type.
-
-For custom or yet-uncatalogued events, pass an explicit type parameter to fall
-back to the loose envelope:
-
-```ts
-const event = parseWebhookEvent<{ uuid: string }>(rawBody);
-```
+For a single event already separated from a verified delivery, use
+`em.webhooks.parse(itemJson)` or `parseWebhookEvent(itemJson)`. Both support
+the earlier `data` field. The generated `KnownEventType` union lists the
+documented events. Handle unknown event types as well.
 
 ## Changelog
 

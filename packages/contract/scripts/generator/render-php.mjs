@@ -1,6 +1,10 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { toCamelCase, toPascalCase } from "./naming.mjs";
+
+// Keep the public PHP signatures when OpenAPI changes operation IDs or
+// inserts a new filter in the middle of an existing positional method.
+const compatibility = JSON.parse(readFileSync(new URL("../../php-compatibility.json", import.meta.url), "utf8"));
 
 const HEADER = "<?php\n\n// AUTO-GENERATED FROM EASYMAILING OPENAPI. DO NOT EDIT BY HAND.\n\ndeclare(strict_types=1);\n\n";
 
@@ -175,7 +179,12 @@ function renderPhpMethod(method, resource) {
   const localPathParams = method.pathParams.filter((param) => !boundNames.has(param.name));
   const params = localPathParams.map((param) => `string $${paramName(param)}`);
   if (method.requestSchema) params.push(`array|${phpDtoType(method.requestSchema)} $body`);
-  const explicitQueryParams = method.kind !== "list" ? method.queryParams : [];
+  const explicitQueryParams = method.kind !== "list" ? [...method.queryParams] : [];
+  const order = compatibility.queryOrder[method.operationId];
+  if (order) {
+    const position = new Map(order.map((name, index) => [name, index]));
+    explicitQueryParams.sort((a, b) => (position.get(a.name) ?? order.length) - (position.get(b.name) ?? order.length));
+  }
   if (method.kind === "list") {
     params.push("?array $query = null");
   } else {
@@ -196,7 +205,13 @@ function renderPhpMethod(method, resource) {
     `'${method.httpMethod}'`,
     `$this->resolvePath('${method.pathTemplate}', [${pathParams}])`,
   ];
-  if (method.requestSchema) requestArgs.push("body: is_array($body) ? $body : $body->toArray()");
+  if (method.requestSchema) {
+    // Strict partial updates distinguish omitted fields from explicit nulls.
+    // Accept a raw array for explicit nulls, and keep an empty object as {}.
+    requestArgs.push(compatibility.sparseInputs.includes(method.requestSchema)
+      ? "body: (object) (is_array($body) ? $body : array_filter($body->toArray(), static fn($value): bool => $value !== null))"
+      : "body: is_array($body) ? $body : $body->toArray()");
+  }
   if (method.kind === "list") {
     requestArgs.push("query: $query");
   } else if (explicitQueryParams.length > 0) {
@@ -211,7 +226,8 @@ function renderPhpMethod(method, resource) {
   const returnType = method.returnsPage ? "Page" : method.kind === "delete" ? "void" : responseType;
   const docLines = [];
   if (method.kind === "list") {
-    docLines.push("@param array<string, string|int|float|bool>|null $query");
+    const list = method.queryParams.some((param) => param.type === "string[]") ? "|list<string>" : "";
+    docLines.push(`@param array<string, string|int|float|bool${list}>|null $query`);
   }
   if (method.requestSchema) {
     docLines.push(`@param array<string, mixed>|${phpDtoType(method.requestSchema)} $body`);
@@ -364,7 +380,7 @@ function phpDtoType(schemaName) {
 }
 
 function phpName(name) {
-  return name.replace(/[^A-Za-z0-9_]/g, "_");
+  return compatibility.schemaNames[name] ?? name.replace(/[^A-Za-z0-9_]/g, "_");
 }
 
 function className(resource) {
