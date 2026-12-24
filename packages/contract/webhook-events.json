@@ -1,6 +1,56 @@
 {
   "events": [
     {
+      "event_type": "crm_company_created",
+      "constant": "CRM_COMPANY_CREATED",
+      "description": "triggered when a company is created"
+    },
+    {
+      "event_type": "crm_company_deleted",
+      "constant": "CRM_COMPANY_DELETED",
+      "description": "triggered when a company is deleted"
+    },
+    {
+      "event_type": "crm_company_updated",
+      "constant": "CRM_COMPANY_UPDATED",
+      "description": "triggered when a company is updated"
+    },
+    {
+      "event_type": "crm_contact_created",
+      "constant": "CRM_CONTACT_CREATED",
+      "description": "triggered when a contact is created"
+    },
+    {
+      "event_type": "crm_contact_deleted",
+      "constant": "CRM_CONTACT_DELETED",
+      "description": "triggered when a contact is deleted"
+    },
+    {
+      "event_type": "crm_contact_updated",
+      "constant": "CRM_CONTACT_UPDATED",
+      "description": "triggered when a contact is updated"
+    },
+    {
+      "event_type": "crm_opportunity_created",
+      "constant": "CRM_OPPORTUNITY_CREATED",
+      "description": "triggered when an opportunity is created"
+    },
+    {
+      "event_type": "crm_opportunity_deleted",
+      "constant": "CRM_OPPORTUNITY_DELETED",
+      "description": "triggered when an opportunity is deleted"
+    },
+    {
+      "event_type": "crm_opportunity_stage_changed",
+      "constant": "CRM_OPPORTUNITY_STAGE_CHANGED",
+      "description": "triggered when an opportunity moves to another stage"
+    },
+    {
+      "event_type": "crm_opportunity_updated",
+      "constant": "CRM_OPPORTUNITY_UPDATED",
+      "description": "triggered when an opportunity is updated"
+    },
+    {
       "event_type": "custom_automation_step",
       "constant": "CUSTOM_AUTOMATION_STEP",
       "description": "triggered by a Send Webhook automation step"
@@ -94,6 +144,16 @@
       "event_type": "member_unsubscribed",
       "constant": "MEMBER_UNSUBSCRIBED",
       "description": "triggered when a member unsubscribes from an audience"
+    },
+    {
+      "event_type": "member_whatsapp_subscribed",
+      "constant": "MEMBER_WHATSAPP_SUBSCRIBED",
+      "description": "triggered when a contact subscribes to WhatsApp (only for accounts with the WhatsApp module)"
+    },
+    {
+      "event_type": "member_whatsapp_unsubscribed",
+      "constant": "MEMBER_WHATSAPP_UNSUBSCRIBED",
+      "description": "triggered when a contact unsubscribes from WhatsApp (only for accounts with the WhatsApp module)"
     }
   ]
 }

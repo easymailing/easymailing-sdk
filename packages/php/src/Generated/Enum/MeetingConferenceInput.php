@@ -11,5 +11,6 @@ enum MeetingConferenceInput: string
 {
     case None = 'none';
     case GoogleMeet = 'google_meet';
+    case MicrosoftTeams = 'microsoft_teams';
     case External = 'external';
 }

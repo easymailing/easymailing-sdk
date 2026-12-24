@@ -18,6 +18,10 @@ final class MeetingCalendar_jsonld_meeting_calendar_read
         public readonly ?bool $owned = null,
         public readonly ?string $uuid = null,
         public readonly ?bool $writable = null,
+        public readonly ?bool $can_remove_conference = null,
+        public readonly ?bool $can_silence_notifications = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\MeetingConferenceType $native_conference = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\ConnectedAccountProvider $provider = null,
     ) {
     }
 
@@ -33,6 +37,10 @@ final class MeetingCalendar_jsonld_meeting_calendar_read
             owned: $data['owned'] ?? null,
             uuid: $data['uuid'] ?? null,
             writable: $data['writable'] ?? null,
+            can_remove_conference: $data['can_remove_conference'] ?? null,
+            can_silence_notifications: $data['can_silence_notifications'] ?? null,
+            native_conference: isset($data['native_conference']) ? \Easymailing\Sdk\Generated\Enum\MeetingConferenceType::from($data['native_conference']) : null,
+            provider: isset($data['provider']) ? \Easymailing\Sdk\Generated\Enum\ConnectedAccountProvider::from($data['provider']) : null,
         );
     }
 
@@ -48,6 +56,10 @@ final class MeetingCalendar_jsonld_meeting_calendar_read
             'owned' => $this->owned,
             'uuid' => $this->uuid,
             'writable' => $this->writable,
+            'can_remove_conference' => $this->can_remove_conference,
+            'can_silence_notifications' => $this->can_silence_notifications,
+            'native_conference' => $this->native_conference?->value,
+            'provider' => $this->provider?->value,
         ];
     }
 
@@ -62,6 +74,10 @@ final class MeetingCalendar_jsonld_meeting_calendar_read
             owned: array_key_exists('owned', $fields) ? $fields['owned'] : $this->owned,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
             writable: array_key_exists('writable', $fields) ? $fields['writable'] : $this->writable,
+            can_remove_conference: array_key_exists('can_remove_conference', $fields) ? $fields['can_remove_conference'] : $this->can_remove_conference,
+            can_silence_notifications: array_key_exists('can_silence_notifications', $fields) ? $fields['can_silence_notifications'] : $this->can_silence_notifications,
+            native_conference: array_key_exists('native_conference', $fields) ? $fields['native_conference'] : $this->native_conference,
+            provider: array_key_exists('provider', $fields) ? $fields['provider'] : $this->provider,
         );
     }
 }

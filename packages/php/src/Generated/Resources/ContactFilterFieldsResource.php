@@ -24,9 +24,9 @@ final class ContactFilterFieldsResource extends AbstractResource
         return $this->toMappedPage($result, static fn(array $item): \Easymailing\Sdk\Generated\Dto\ContactFilterField_contact_filter_field_read => \Easymailing\Sdk\Generated\Dto\ContactFilterField_contact_filter_field_read::fromArray($item));
     }
 
-    public function get(string $fieldId): \Easymailing\Sdk\Generated\Dto\ContactFilterField_contact_filter_field_read
+    public function get(string $fieldId, ?string $usableIn = null): \Easymailing\Sdk\Generated\Dto\ContactFilterField_contact_filter_field_read
     {
-        $result = $this->client->request('GET', $this->resolvePath('/contact_filter_fields/{fieldId}', ['fieldId' => $fieldId]), pathTemplate: '/contact_filter_fields/{fieldId}');
+        $result = $this->client->request('GET', $this->resolvePath('/contact_filter_fields/{fieldId}', ['fieldId' => $fieldId]), query: array_filter(['usable_in' => $usableIn], static fn($value): bool => $value !== null), pathTemplate: '/contact_filter_fields/{fieldId}');
         $data = is_array($result['data']) ? $result['data'] : [];
         return \Easymailing\Sdk\Generated\Dto\ContactFilterField_contact_filter_field_read::fromArray($data);
     }

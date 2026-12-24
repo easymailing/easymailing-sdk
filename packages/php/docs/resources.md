@@ -4,7 +4,7 @@
 
 This file lists every generated public SDK resource and method. It is generated from `packages/contract/openapi.json` and `packages/contract/sdk-map.yml`.
 
-Generated resources expose 97 resource groups and 476 non-deprecated API operations.
+Generated resources expose 115 resource groups and 550 non-deprecated API operations.
 
 Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
@@ -20,14 +20,19 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Resource | Access | Methods | API Path |
 |---|---|---:|---|
+| [accountMembers](#accountMembers) | `$em->accountMembers` | 2 | `/account_members` |
+| [accountTeams](#accountTeams) | `$em->accountTeams` | 1 | `/account_teams` |
 | [activities](#activities) | `$em->activities` | 1 | `/activities` |
 | [activityHistoryStatus](#activityHistoryStatus) | `$em->activityHistoryStatus` | 1 | `/activity_history_status` |
+| [aiAgents](#aiAgents) | `$em->aiAgents` | 7 | `/ai_agents` |
+| [aiAgents.runs](#aiAgents.runs) | `$em->aiAgents('uuid')->runs` | 3 | `/ai_agents/{uuid}/runs` |
+| [aiAgents.versions](#aiAgents.versions) | `$em->aiAgents('uuid')->versions` | 1 | `/ai_agents/{uuid}/versions` |
 | [asyncTasks](#asyncTasks) | `$em->asyncTasks` | 2 | `/async_tasks` |
 | [audiences](#audiences) | `$em->audiences` | 4 | `/audiences` |
 | [audiences.conditionFields](#audiences.conditionFields) | `$em->audiences('audienceUuid')->conditionFields` | 2 | `/audiences/{audienceUuid}/condition_fields` |
 | [audiences.groups](#audiences.groups) | `$em->audiences('audienceUuid')->groups` | 10 | `/audiences/{audienceUuid}/groups` |
 | [audiences.listFields](#audiences.listFields) | `$em->audiences('audienceUuid')->listFields` | 9 | `/audiences/{audienceUuid}/list_fields` |
-| [audiences.listSegments](#audiences.listSegments) | `$em->audiences('audienceUuid')->listSegments` | 5 | `/audiences/{audienceUuid}/list_segments` |
+| [audiences.listSegments](#audiences.listSegments) | `$em->audiences('audienceUuid')->listSegments` | 6 | `/audiences/{audienceUuid}/list_segments` |
 | [audiences.members](#audiences.members) | `$em->audiences('audienceUuid')->members` | 9 | `/audiences/{audienceUuid}/members` |
 | [audiences.members.activities](#audiences.members.activities) | `$em->audiences('audienceUuid')->members('memberUuid')->activities` | 1 | `/audiences/{audienceUuid}/members/{memberUuid}/activities` |
 | [audiences.mergeTags](#audiences.mergeTags) | `$em->audiences('audienceUuid')->mergeTags` | 1 | `/audiences/{audienceUuid}/merge_tags` |
@@ -46,9 +51,11 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | [bookingPages.emailDesigns](#bookingPages.emailDesigns) | `$em->bookingPages('uuid')->emailDesigns` | 1 | `/booking_pages/{uuid}/email_designs` |
 | [bookingPages.offers](#bookingPages.offers) | `$em->bookingPages('uuid')->offers` | 1 | `/booking_pages/{uuid}/offers` |
 | [bookingPages.sharingCandidates](#bookingPages.sharingCandidates) | `$em->bookingPages('uuid')->sharingCandidates` | 1 | `/booking_pages/{uuid}/sharing_candidates` |
-| [campaigns](#campaigns) | `$em->campaigns` | 16 | `/campaigns` |
+| [campaigns](#campaigns) | `$em->campaigns` | 17 | `/campaigns` |
 | [companies](#companies) | `$em->companies` | 5 | `/companies` |
 | [companyAttributes](#companyAttributes) | `$em->companyAttributes` | 6 | `/company_attributes` |
+| [companyFilterFields](#companyFilterFields) | `$em->companyFilterFields` | 2 | `/company_filter_fields` |
+| [companyFilterFields.suggestions](#companyFilterFields.suggestions) | `$em->companyFilterFields('fieldId')->suggestions` | 1 | `/company_filter_fields/{fieldId}/suggestions` |
 | [companyIndustries](#companyIndustries) | `$em->companyIndustries` | 1 | `/company_industries` |
 | [contactAttributes](#contactAttributes) | `$em->contactAttributes` | 6 | `/contact_attributes` |
 | [contactFilterFields](#contactFilterFields) | `$em->contactFilterFields` | 2 | `/contact_filter_fields` |
@@ -78,7 +85,10 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | [emailSequences.assets](#emailSequences.assets) | `$em->emailSequences('uuid')->assets` | 1 | `/email_sequences/{uuid}/assets` |
 | [emailSequences.enrollments](#emailSequences.enrollments) | `$em->emailSequences('uuid')->enrollments` | 5 | `/email_sequences/{uuid}/enrollments` |
 | [emailSequences.versions](#emailSequences.versions) | `$em->emailSequences('uuid')->versions` | 1 | `/email_sequences/{uuid}/versions` |
+| [externalForms](#externalForms) | `$em->externalForms` | 8 | `/external_forms` |
 | [files](#files) | `$em->files` | 8 | `/files` |
+| [formSubmissions](#formSubmissions) | `$em->formSubmissions` | 4 | `/form_submissions` |
+| [inquiryForms](#inquiryForms) | `$em->inquiryForms` | 11 | `/inquiry_forms` |
 | [invoices](#invoices) | `$em->invoices` | 2 | `/invoices` |
 | [masterTemplates](#masterTemplates) | `$em->masterTemplates` | 3 | `/master_templates` |
 | [meetingCalendars](#meetingCalendars) | `$em->meetingCalendars` | 1 | `/meeting_calendars` |
@@ -89,7 +99,8 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | [notes](#notes) | `$em->notes` | 5 | `/notes` |
 | [opportunities](#opportunities) | `$em->opportunities` | 11 | `/opportunities` |
 | [opportunityAttributes](#opportunityAttributes) | `$em->opportunityAttributes` | 6 | `/opportunity_attributes` |
-| [pipelines](#pipelines) | `$em->pipelines` | 10 | `/pipelines` |
+| [opportunityFilterFields](#opportunityFilterFields) | `$em->opportunityFilterFields` | 2 | `/opportunity_filter_fields` |
+| [pipelines](#pipelines) | `$em->pipelines` | 11 | `/pipelines` |
 | [pipelines.lossReasons](#pipelines.lossReasons) | `$em->pipelines('pipelineUuid')->lossReasons` | 4 | `/pipelines/{pipelineUuid}/loss_reasons` |
 | [pipelines.stages](#pipelines.stages) | `$em->pipelines('pipelineUuid')->stages` | 3 | `/pipelines/{pipelineUuid}/stages` |
 | [pipelineTemplates](#pipelineTemplates) | `$em->pipelineTemplates` | 1 | `/pipeline_templates` |
@@ -104,10 +115,12 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | [stores.orders](#stores.orders) | `$em->stores('storeResourceId')->orders` | 11 | `/stores/{storeResourceId}/orders` |
 | [stores.products](#stores.products) | `$em->stores('storeResourceId')->products` | 5 | `/stores/{storeResourceId}/products` |
 | [stores.products.variants](#stores.products.variants) | `$em->stores('storeResourceId')->products('productResourceId')->variants` | 5 | `/stores/{storeResourceId}/products/{productResourceId}/variants` |
+| [subscriptionForms](#subscriptionForms) | `$em->subscriptionForms` | 12 | `/subscription_forms` |
+| [subscriptionFormTemplates](#subscriptionFormTemplates) | `$em->subscriptionFormTemplates` | 1 | `/subscription_form_templates` |
 | [support](#support) | `$em->support` | 2 | `/support` |
 | [taskAssignees](#taskAssignees) | `$em->taskAssignees` | 1 | `/task_assignees` |
 | [tasks](#tasks) | `$em->tasks` | 8 | `/tasks` |
-| [templates](#templates) | `$em->templates` | 8 | `/templates` |
+| [templates](#templates) | `$em->templates` | 9 | `/templates` |
 | [templatesSchema](#templatesSchema) | `$em->templatesSchema` | 1 | `/templates_schema` |
 | [themeIndustries](#themeIndustries) | `$em->themeIndustries` | 1 | `/theme_industries` |
 | [themes](#themes) | `$em->themes` | 3 | `/themes` |
@@ -117,8 +130,32 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | [webhookConfigs](#webhookConfigs) | `$em->webhookConfigs` | 5 | `/webhooks` |
 | [webhookConfigs.webhookEvents](#webhookConfigs.webhookEvents) | `$em->webhookConfigs('webhookUuid')->webhookEvents` | 2 | `/webhooks/{webhookUuid}/webhook_events` |
 | [webhookConfigs.webhookRequests](#webhookConfigs.webhookRequests) | `$em->webhookConfigs('webhookUuid')->webhookRequests` | 2 | `/webhooks/{webhookUuid}/webhook_requests` |
+| [workflowAnswerFields](#workflowAnswerFields) | `$em->workflowAnswerFields` | 1 | `/workflow_answer_fields` |
+| [workflowPieces](#workflowPieces) | `$em->workflowPieces` | 1 | `/workflow_pieces` |
+| [workflowRecordFilterFields](#workflowRecordFilterFields) | `$em->workflowRecordFilterFields` | 1 | `/workflow_record_filter_fields` |
+| [workflows](#workflows) | `$em->workflows` | 10 | `/workflows` |
+| [workflows.executions](#workflows.executions) | `$em->workflows('uuid')->executions` | 2 | `/workflows/{uuid}/executions` |
 
 ## Methods
+
+### <a id="accountMembers"></a>`accountMembers`
+
+- Access: `$em->accountMembers`
+- API path: `/account_members`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->accountMembers->list($query)` | `GET` | `/account_members` | search?: string, status?: string, team?: string | - | `Page<AccountMember-account_member.read>` | `list_account_members` |
+| `get` | `$em->accountMembers->get('uuid')` | `GET` | `/account_members/{uuid}` | - | - | `AccountMember-account_member.read` | `get_account_member` |
+
+### <a id="accountTeams"></a>`accountTeams`
+
+- Access: `$em->accountTeams`
+- API path: `/account_teams`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->accountTeams->list($query)` | `GET` | `/account_teams` | - | - | `Page<AccountTeam-account_team.read>` | `list_account_teams` |
 
 ### <a id="activities"></a>`activities`
 
@@ -127,7 +164,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->activities->list($query)` | `GET` | `/activities` | contact?: string, company?: string, opportunity?: string, category[]?: string, type[]?: string, occurred_from?: string, occurred_to?: string, itemsPerPage?: int, cursor[gt]?: string | - | `Page<Activity-activity.list>` | `list_activities` |
+| `list` | `$em->activities->list($query)` | `GET` | `/activities` | contact?: string, company?: string, opportunity?: string, category[]?: string, type[]?: string[], occurred_from?: string, occurred_to?: string, itemsPerPage?: int, cursor[gt]?: string | - | `Page<Activity-activity.list>` | `list_activities` |
 
 ### <a id="activityHistoryStatus"></a>`activityHistoryStatus`
 
@@ -137,6 +174,42 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
 | `get` | `$em->activityHistoryStatus->get()` | `GET` | `/activity_history_status` | - | - | `ActivityHistoryStatus-activity_history_status.read` | `get_activity_history_status` |
+
+### <a id="aiAgents"></a>`aiAgents`
+
+- Access: `$em->aiAgents`
+- API path: `/ai_agents`
+- Child resources: `runs`, `versions`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->aiAgents->list($query)` | `GET` | `/ai_agents` | search?: string, status?: string, page?: int, itemsPerPage?: int | - | `Page<AiAgent-ai_agent.list>` | `list_ai_agents` |
+| `create` | `$em->aiAgents->create($body)` | `POST` | `/ai_agents` | - | `AiAgent.AiAgentCreateInput` | `AiAgent-ai_agent.read` | `create_ai_agent` |
+| `get` | `$em->aiAgents->get('uuid')` | `GET` | `/ai_agents/{uuid}` | - | - | `AiAgent-ai_agent.read` | `get_ai_agent` |
+| `update` | `$em->aiAgents->update('uuid', $body)` | `PUT` | `/ai_agents/{uuid}` | - | `AiAgent.AiAgentUpdateInput` | `AiAgent-ai_agent.read` | `update_ai_agent` |
+| `archive` | `$em->aiAgents->archive('uuid')` | `POST` | `/ai_agents/{uuid}/actions/archive` | - | - | `AiAgent-ai_agent.read` | `archive_ai_agent` |
+| `propose` | `$em->aiAgents->propose($body)` | `POST` | `/ai_agents/actions/propose` | - | `AiAgentProposal.AiAgentProposeInput` | `AiAgentProposal-ai_agent_proposal.read` | `propose_ai_agent` |
+| `publish` | `$em->aiAgents->publish('uuid')` | `POST` | `/ai_agents/{uuid}/actions/publish` | - | - | `AiAgent-ai_agent.read` | `publish_ai_agent` |
+
+### <a id="aiAgents.runs"></a>`aiAgents.runs`
+
+- Access: `$em->aiAgents('uuid')->runs`
+- API path: `/ai_agents/{uuid}/runs`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->aiAgents('uuid')->runs->list($query)` | `GET` | `/ai_agents/{uuid}/runs` | state?: string, page?: int, itemsPerPage?: int | - | `Page<AiAgentRun-ai_agent_run.read>` | `list_ai_agent_runs` |
+| `create` | `$em->aiAgents('uuid')->runs->create($body)` | `POST` | `/ai_agents/{uuid}/runs` | - | `AiAgentRun.AiAgentRunInput` | `AiAgentRun-ai_agent_run.read` | `run_ai_agent` |
+| `get` | `$em->aiAgents('uuid')->runs->get('runUuid')` | `GET` | `/ai_agents/{uuid}/runs/{runUuid}` | - | - | `AiAgentRun-ai_agent_run.read` | `get_ai_agent_run` |
+
+### <a id="aiAgents.versions"></a>`aiAgents.versions`
+
+- Access: `$em->aiAgents('uuid')->versions`
+- API path: `/ai_agents/{uuid}/versions`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->aiAgents('uuid')->versions->list($query)` | `GET` | `/ai_agents/{uuid}/versions` | page?: int, itemsPerPage?: int | - | `Page<AiAgentVersion-ai_agent_version.read>` | `list_ai_agent_versions` |
 
 ### <a id="asyncTasks"></a>`asyncTasks`
 
@@ -178,16 +251,16 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->audiences('audienceUuid')->groups->list($query)` | `GET` | `/audiences/{audienceUuid}/groups` | page?: int, itemsPerPage?: int, title?: string, audience?: string | - | `Page<Group-group.read>` | `list_audience_groups` |
+| `list` | `$em->audiences('audienceUuid')->groups->list($query)` | `GET` | `/audiences/{audienceUuid}/groups` | page?: int, itemsPerPage?: int, title?: string, audience?: string, order[created_at]?: string, order[updated_at]?: string, order[title]?: string | - | `Page<Group-group.read>` | `list_audience_groups` |
 | `create` | `$em->audiences('audienceUuid')->groups->create($body)` | `POST` | `/audiences/{audienceUuid}/groups` | - | `Group-group.write` | `Group-group.read` | `create_audience_group` |
 | `get` | `$em->audiences('audienceUuid')->groups->get('uuid')` | `GET` | `/audiences/{audienceUuid}/groups/{uuid}` | - | - | `Group-group.read` | `get_audience_group` |
 | `update` | `$em->audiences('audienceUuid')->groups->update('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/groups/{uuid}` | - | `Group-group.write.update_audience_group` | `Group-group.read` | `update_audience_group` |
 | `delete` | `$em->audiences('audienceUuid')->groups->delete('uuid')` | `DELETE` | `/audiences/{audienceUuid}/groups/{uuid}` | - | - | `void` | `delete_audience_group` |
-| `addFromConditions` | `$em->audiences('audienceUuid')->groups->addFromConditions('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/add_from_conditions` | - | - | `Group.AsyncTaskResource` | `async_task_group_add_from_conditions` |
-| `clear` | `$em->audiences('audienceUuid')->groups->clear('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/clear` | - | - | `Group.AsyncTaskResource` | `async_task_group_clear` |
-| `export` | `$em->audiences('audienceUuid')->groups->export('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/export` | - | - | `Group.AsyncTaskResource` | `async_task_group_export` |
-| `removeFromConditions` | `$em->audiences('audienceUuid')->groups->removeFromConditions('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/remove_from_conditions` | - | - | `Group.AsyncTaskResource` | `async_task_group_remove_from_conditions` |
-| `removeFromSegment` | `$em->audiences('audienceUuid')->groups->removeFromSegment('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/remove_from_segment` | - | - | `Group.AsyncTaskResource` | `async_task_group_remove_from_segment` |
+| `addFromConditions` | `$em->audiences('audienceUuid')->groups->addFromConditions('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/add_from_conditions` | - | - | `Group.AsyncTaskResource` | `add_audience_members_to_group_by_conditions` |
+| `clear` | `$em->audiences('audienceUuid')->groups->clear('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/clear` | - | - | `Group.AsyncTaskResource` | `clear_audience_group` |
+| `export` | `$em->audiences('audienceUuid')->groups->export('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/export` | - | - | `Group.AsyncTaskResource` | `export_audience_group_members` |
+| `removeFromConditions` | `$em->audiences('audienceUuid')->groups->removeFromConditions('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/remove_from_conditions` | - | - | `Group.AsyncTaskResource` | `remove_audience_members_from_group_by_conditions` |
+| `removeFromSegment` | `$em->audiences('audienceUuid')->groups->removeFromSegment('uuid')` | `POST` | `/audiences/{audienceUuid}/groups/{uuid}/actions/remove_from_segment` | - | - | `Group.AsyncTaskResource` | `remove_audience_group_members_in_segment` |
 
 ### <a id="audiences.listFields"></a>`audiences.listFields`
 
@@ -213,11 +286,12 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `addToGroup` | `$em->audiences('audienceUuid')->listSegments->addToGroup('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/add_to_group` | - | - | `ListSegment.AsyncTaskResource` | `async_task_segment_add_to_group` |
+| `addToGroup` | `$em->audiences('audienceUuid')->listSegments->addToGroup('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/add_to_group` | - | - | `ListSegment.AsyncTaskResource` | `add_audience_segment_members_to_group` |
 | `deleteContacts` | `$em->audiences('audienceUuid')->listSegments->deleteContacts('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/delete_contacts` | - | - | `ListSegment.AsyncTaskResource` | `async_task_segment_delete_contacts` |
-| `export` | `$em->audiences('audienceUuid')->listSegments->export('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/export` | - | - | `ListSegment.AsyncTaskResource` | `async_task_segment_export` |
-| `removeFromGroup` | `$em->audiences('audienceUuid')->listSegments->removeFromGroup('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/remove_from_group` | - | - | `ListSegment.AsyncTaskResource` | `async_task_segment_remove_from_group` |
-| `unsubscribe` | `$em->audiences('audienceUuid')->listSegments->unsubscribe('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/unsubscribe` | - | - | `ListSegment.AsyncTaskResource` | `async_task_segment_unsubscribe` |
+| `deleteMembers` | `$em->audiences('audienceUuid')->listSegments->deleteMembers('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/delete_members` | - | - | `ListSegment.AsyncTaskResource` | `delete_audience_segment_members` |
+| `export` | `$em->audiences('audienceUuid')->listSegments->export('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/export` | - | - | `ListSegment.AsyncTaskResource` | `export_audience_segment_members` |
+| `removeFromGroup` | `$em->audiences('audienceUuid')->listSegments->removeFromGroup('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/remove_from_group` | - | - | `ListSegment.AsyncTaskResource` | `remove_audience_segment_members_from_group` |
+| `unsubscribe` | `$em->audiences('audienceUuid')->listSegments->unsubscribe('uuid')` | `POST` | `/audiences/{audienceUuid}/list_segments/{uuid}/actions/unsubscribe` | - | - | `ListSegment.AsyncTaskResource` | `unsubscribe_audience_segment_members` |
 
 ### <a id="audiences.members"></a>`audiences.members`
 
@@ -227,15 +301,15 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->audiences('audienceUuid')->members->list($query)` | `GET` | `/audiences/{audienceUuid}/members` | page?: int, itemsPerPage?: int, email?: string, status?: string, phone?: string, sms_status?: string, email_opt_in_source?: string, sms_opt_in_source?: string, source?: string, groups?: string, suscription_form?: string | - | `Page<Member-member.read>` | `list_audience_members` |
+| `list` | `$em->audiences('audienceUuid')->members->list($query)` | `GET` | `/audiences/{audienceUuid}/members` | page?: int, itemsPerPage?: int, email?: string, status?: string, phone?: string, sms_status?: string, whatsapp_status?: string, email_opt_in_source?: string, sms_opt_in_source?: string, source?: string, groups?: string, suscription_form?: string, order[created_at]?: string, order[updated_at]?: string, order[status]?: string, order[source]?: string, order[unique_opens]?: string, order[unique_clicks]?: string, order[delivered_emails]?: string, order[orders]?: string, order[revenue]?: string, order[rating]?: string | - | `Page<Member-member.read>` | `list_audience_members` |
 | `create` | `$em->audiences('audienceUuid')->members->create($body, disableDoubleOptIn: true, disableWelcomeEmail: true, disableSmsDoubleOptIn: true)` | `POST` | `/audiences/{audienceUuid}/members` | disable_double_opt_in?: bool, disable_welcome_email?: bool, disable_sms_double_opt_in?: bool | `Member-member.write` | `Member-member.read` | `create_audience_member` |
 | `get` | `$em->audiences('audienceUuid')->members->get('uuid')` | `GET` | `/audiences/{audienceUuid}/members/{uuid}` | - | - | `Member-member.read` | `get_audience_member` |
 | `update` | `$em->audiences('audienceUuid')->members->update('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}` | - | `Member-member.write.update_audience_member` | `Member-member.read` | `update_audience_member` |
 | `delete` | `$em->audiences('audienceUuid')->members->delete('uuid')` | `DELETE` | `/audiences/{audienceUuid}/members/{uuid}` | - | - | `void` | `delete_audience_member` |
-| `addToGroup` | `$em->audiences('audienceUuid')->members->addToGroup('uuid', 'groupUuid')` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/add_to_group/{groupUuid}` | - | - | `Member-member.read` | `member_add_from_group` |
-| `removeFromGroup` | `$em->audiences('audienceUuid')->members->removeFromGroup('uuid', 'groupUuid')` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/remove_from_group/{groupUuid}` | - | - | `Member-member.read` | `member_remove_from_group` |
-| `subscribe` | `$em->audiences('audienceUuid')->members->subscribe('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/subscribe` | - | `Member-member.action.member_subscribe` | `Member-member.read` | `member_subscribe` |
-| `unsubscribe` | `$em->audiences('audienceUuid')->members->unsubscribe('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/unsubscribe` | - | `Member-member.action` | `Member-member.read` | `member_unsubscribe` |
+| `addToGroup` | `$em->audiences('audienceUuid')->members->addToGroup('uuid', 'groupUuid')` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/add_to_group/{groupUuid}` | - | - | `Member-member.read` | `add_audience_member_to_group` |
+| `removeFromGroup` | `$em->audiences('audienceUuid')->members->removeFromGroup('uuid', 'groupUuid')` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/remove_from_group/{groupUuid}` | - | - | `Member-member.read` | `remove_audience_member_from_group` |
+| `subscribe` | `$em->audiences('audienceUuid')->members->subscribe('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/subscribe` | - | `Member-member.action.subscribe_audience_member` | `Member-member.read` | `subscribe_audience_member` |
+| `unsubscribe` | `$em->audiences('audienceUuid')->members->unsubscribe('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/members/{uuid}/actions/unsubscribe` | - | `Member-member.action` | `Member-member.read` | `unsubscribe_audience_member` |
 
 ### <a id="audiences.members.activities"></a>`audiences.members.activities`
 
@@ -264,16 +338,16 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 |---|---|---|---|---|---|---|---|
 | `list` | `$em->audiences('audienceUuid')->subscriptionForms->list($query)` | `GET` | `/audiences/{audienceUuid}/suscription_forms` | page?: int, itemsPerPage?: int, title?: string, type?: string, active?: string, audience?: string | - | `Page<SuscriptionForm-suscription_form.read>` | `list_audience_forms` |
 | `get` | `$em->audiences('audienceUuid')->subscriptionForms->get('uuid')` | `GET` | `/audiences/{audienceUuid}/suscription_forms/{uuid}` | - | - | `SuscriptionForm-suscription_form.read` | `get_audience_form` |
-| `delete` | `$em->audiences('audienceUuid')->subscriptionForms->delete('uuid')` | `DELETE` | `/audiences/{audienceUuid}/suscription_forms/{uuid}` | - | - | `void` | `delete_form` |
-| `pause` | `$em->audiences('audienceUuid')->subscriptionForms->pause('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/pause` | - | - | `SuscriptionForm-suscription_form.read` | `pause_form` |
-| `publish` | `$em->audiences('audienceUuid')->subscriptionForms->publish('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/publish` | - | - | `SuscriptionForm-suscription_form.read` | `publish_form` |
-| `resume` | `$em->audiences('audienceUuid')->subscriptionForms->resume('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/resume` | - | - | `SuscriptionForm-suscription_form.read` | `resume_form` |
-| `unpublish` | `$em->audiences('audienceUuid')->subscriptionForms->unpublish('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/unpublish` | - | - | `SuscriptionForm-suscription_form.read` | `unpublish_form` |
-| `createEmbedded` | `$em->audiences('audienceUuid')->subscriptionForms->createEmbedded($body)` | `POST` | `/audiences/{audienceUuid}/suscription_forms/embedded` | - | `SuscriptionForm.CreateEmbeddedFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `create_embedded_form` |
-| `createPopup` | `$em->audiences('audienceUuid')->subscriptionForms->createPopup($body)` | `POST` | `/audiences/{audienceUuid}/suscription_forms/popup` | - | `SuscriptionForm.CreatePopupFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `create_popup_form` |
+| `delete` | `$em->audiences('audienceUuid')->subscriptionForms->delete('uuid')` | `DELETE` | `/audiences/{audienceUuid}/suscription_forms/{uuid}` | - | - | `void` | `delete_classic_form` |
+| `pause` | `$em->audiences('audienceUuid')->subscriptionForms->pause('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/pause` | - | - | `SuscriptionForm-suscription_form.read` | `pause_classic_form` |
+| `publish` | `$em->audiences('audienceUuid')->subscriptionForms->publish('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/publish` | - | - | `SuscriptionForm-suscription_form.read` | `publish_classic_form` |
+| `resume` | `$em->audiences('audienceUuid')->subscriptionForms->resume('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/resume` | - | - | `SuscriptionForm-suscription_form.read` | `resume_classic_form` |
+| `unpublish` | `$em->audiences('audienceUuid')->subscriptionForms->unpublish('uuid')` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/actions/unpublish` | - | - | `SuscriptionForm-suscription_form.read` | `unpublish_classic_form` |
+| `createEmbedded` | `$em->audiences('audienceUuid')->subscriptionForms->createEmbedded($body)` | `POST` | `/audiences/{audienceUuid}/suscription_forms/embedded` | - | `SuscriptionForm.CreateEmbeddedFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `create_classic_embedded_form` |
+| `createPopup` | `$em->audiences('audienceUuid')->subscriptionForms->createPopup($body)` | `POST` | `/audiences/{audienceUuid}/suscription_forms/popup` | - | `SuscriptionForm.CreatePopupFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `create_classic_popup_form` |
 | `getPublishingInfo` | `$em->audiences('audienceUuid')->subscriptionForms->getPublishingInfo('uuid')` | `GET` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/publishing_info` | - | - | `SuscriptionForm.PublishingInfoDto-suscription_form.read` | `get_form_publishing_info` |
-| `updateEmbedded` | `$em->audiences('audienceUuid')->subscriptionForms->updateEmbedded('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/embedded` | - | `SuscriptionForm.UpdateEmbeddedFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `update_embedded_form` |
-| `updatePopup` | `$em->audiences('audienceUuid')->subscriptionForms->updatePopup('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/popup` | - | `SuscriptionForm.UpdatePopupFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `update_popup_form` |
+| `updateEmbedded` | `$em->audiences('audienceUuid')->subscriptionForms->updateEmbedded('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/embedded` | - | `SuscriptionForm.UpdateEmbeddedFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `update_classic_embedded_form` |
+| `updatePopup` | `$em->audiences('audienceUuid')->subscriptionForms->updatePopup('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/suscription_forms/{uuid}/popup` | - | `SuscriptionForm.UpdatePopupFormDto-suscription_form.write` | `SuscriptionForm-suscription_form.read` | `update_classic_popup_form` |
 
 ### <a id="audiences.surveys"></a>`audiences.surveys`
 
@@ -287,8 +361,8 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `get` | `$em->audiences('audienceUuid')->surveys->get('uuid')` | `GET` | `/audiences/{audienceUuid}/surveys/{uuid}` | - | - | `Survey-survey.read_survey.read.detail` | `get_survey` |
 | `update` | `$em->audiences('audienceUuid')->surveys->update('uuid', $body)` | `PUT` | `/audiences/{audienceUuid}/surveys/{uuid}` | - | `Survey.UpdateSurveyInput-survey.write.update_survey` | `Survey-survey.read_survey.read.detail` | `update_survey` |
 | `delete` | `$em->audiences('audienceUuid')->surveys->delete('uuid')` | `DELETE` | `/audiences/{audienceUuid}/surveys/{uuid}` | - | - | `void` | `delete_survey` |
-| `activate` | `$em->audiences('audienceUuid')->surveys->activate('uuid')` | `PUT` | `/audiences/{audienceUuid}/surveys/{uuid}/actions/activate` | - | - | `array` | `survey_activate` |
-| `close` | `$em->audiences('audienceUuid')->surveys->close('uuid')` | `PUT` | `/audiences/{audienceUuid}/surveys/{uuid}/actions/close` | - | - | `array` | `survey_close` |
+| `activate` | `$em->audiences('audienceUuid')->surveys->activate('uuid')` | `PUT` | `/audiences/{audienceUuid}/surveys/{uuid}/actions/activate` | - | - | `array` | `activate_survey` |
+| `close` | `$em->audiences('audienceUuid')->surveys->close('uuid')` | `PUT` | `/audiences/{audienceUuid}/surveys/{uuid}/actions/close` | - | - | `array` | `close_survey` |
 | `getStats` | `$em->audiences('audienceUuid')->surveys->getStats('uuid')` | `GET` | `/audiences/{audienceUuid}/surveys/{uuid}/stats` | - | - | `Survey.SurveyStatsOutput-survey.stats` | `get_survey_stats` |
 
 ### <a id="automations"></a>`automations`
@@ -304,8 +378,8 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `get` | `$em->automations->get('uuid')` | `GET` | `/automations/{uuid}` | - | - | `Automation-automation.read_automation.read.detail` | `get_automation` |
 | `update` | `$em->automations->update('uuid', $body)` | `PUT` | `/automations/{uuid}` | - | `Automation-automation.write` | `Automation-automation.read` | `update_automation` |
 | `delete` | `$em->automations->delete('uuid')` | `DELETE` | `/automations/{uuid}` | - | - | `void` | `delete_automation` |
-| `activate` | `$em->automations->activate('uuid')` | `PUT` | `/automations/{uuid}/actions/activate` | - | - | `Automation-automation.read` | `automation_activate` |
-| `pause` | `$em->automations->pause('uuid')` | `PUT` | `/automations/{uuid}/actions/pause` | - | - | `Automation-automation.read` | `automation_pause` |
+| `activate` | `$em->automations->activate('uuid')` | `PUT` | `/automations/{uuid}/actions/activate` | - | - | `Automation-automation.read` | `activate_automation` |
+| `pause` | `$em->automations->pause('uuid')` | `PUT` | `/automations/{uuid}/actions/pause` | - | - | `Automation-automation.read` | `pause_automation` |
 
 ### <a id="automations.automationQueues"></a>`automations.automationQueues`
 
@@ -328,33 +402,33 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `list` | `$em->automations('automationUuid')->automationSteps->list($query)` | `GET` | `/automations/{automationUuid}/automation_steps` | page?: int, itemsPerPage?: int | - | `Page<AutomationStep-automation_step.read>` | `list_automation_steps` |
 | `get` | `$em->automations('automationUuid')->automationSteps->get('uuid')` | `GET` | `/automations/{automationUuid}/automation_steps/{uuid}` | - | - | `AutomationStep-automation_step.read` | `get_automation_step` |
 | `delete` | `$em->automations('automationUuid')->automationSteps->delete('uuid', mode: 'mode')` | `DELETE` | `/automations/{automationUuid}/automation_steps/{uuid}` | mode?: string | - | `void` | `delete_automation_step` |
-| `createAddToGroup` | `$em->automations('automationUuid')->automationSteps->createAddToGroup($body)` | `POST` | `/automations/{automationUuid}/automation_steps/add_to_group` | - | `AutomationStep.AutomationStepAddToGroup-automation_step.write` | `AutomationStep.AutomationStepAddToGroupResource-automation_step.read` | `create_step_add_to_group` |
-| `createCondition` | `$em->automations('automationUuid')->automationSteps->createCondition($body)` | `POST` | `/automations/{automationUuid}/automation_steps/condition` | - | `AutomationStep.AutomationStepCondition-automation_step.write` | `AutomationStep.AutomationStepConditionResource-automation_step.read` | `create_step_condition` |
-| `createDelay` | `$em->automations('automationUuid')->automationSteps->createDelay($body)` | `POST` | `/automations/{automationUuid}/automation_steps/delay` | - | `AutomationStep.AutomationStepDelay-automation_step.write` | `AutomationStep.AutomationStepDelayResource-automation_step.read` | `create_step_delay` |
-| `createMoveToStep` | `$em->automations('automationUuid')->automationSteps->createMoveToStep($body)` | `POST` | `/automations/{automationUuid}/automation_steps/move_to_step` | - | `AutomationStep.AutomationStepMoveToStep-automation_step.write` | `AutomationStep.AutomationStepMoveToStepResource-automation_step.read` | `create_step_move_to_step` |
-| `createRemoveFromGroup` | `$em->automations('automationUuid')->automationSteps->createRemoveFromGroup($body)` | `POST` | `/automations/{automationUuid}/automation_steps/remove_from_group` | - | `AutomationStep.AutomationStepRemoveFromGroup-automation_step.write` | `AutomationStep.AutomationStepRemoveFromGroupResource-automation_step.read` | `create_step_remove_from_group` |
-| `createSendCampaign` | `$em->automations('automationUuid')->automationSteps->createSendCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_steps/send_campaign` | - | `AutomationStep.AutomationStepSendCampaign-automation_step.write` | `AutomationStep.AutomationStepSendCampaignResource-automation_step.read` | `create_step_send_campaign` |
-| `createSendNotification` | `$em->automations('automationUuid')->automationSteps->createSendNotification($body)` | `POST` | `/automations/{automationUuid}/automation_steps/send_notification` | - | `AutomationStep.AutomationStepSendNotification-automation_step.write` | `AutomationStep.AutomationStepSendNotificationResource-automation_step.read` | `create_step_send_notification` |
-| `createSendSms` | `$em->automations('automationUuid')->automationSteps->createSendSms()` | `POST` | `/automations/{automationUuid}/automation_steps/send_sms` | - | - | `AutomationStep.AutomationStepSendSmsResource-automation_step.read` | `create_step_send_sms` |
-| `createSendWebhook` | `$em->automations('automationUuid')->automationSteps->createSendWebhook($body)` | `POST` | `/automations/{automationUuid}/automation_steps/send_webhook` | - | `AutomationStep.AutomationStepSendWebhook-automation_step.write` | `AutomationStep.AutomationStepSendWebhookResource-automation_step.read` | `create_step_send_webhook` |
-| `createTriggerAutomation` | `$em->automations('automationUuid')->automationSteps->createTriggerAutomation($body)` | `POST` | `/automations/{automationUuid}/automation_steps/trigger_automation` | - | `AutomationStep.AutomationStepTriggerAutomation-automation_step.write` | `AutomationStep.AutomationStepTriggerAutomationResource-automation_step.read` | `create_step_trigger_automation` |
-| `createUnsubscribe` | `$em->automations('automationUuid')->automationSteps->createUnsubscribe($body)` | `POST` | `/automations/{automationUuid}/automation_steps/unsubscribe` | - | `AutomationStep.AutomationStepUnsubscribe-automation_step.write` | `AutomationStep.AutomationStepUnsubscribeResource-automation_step.read` | `create_step_unsubscribe` |
-| `createUpdateCustomField` | `$em->automations('automationUuid')->automationSteps->createUpdateCustomField($body)` | `POST` | `/automations/{automationUuid}/automation_steps/update_custom_field` | - | `AutomationStep.AutomationStepUpdateCustomField-automation_step.write` | `AutomationStep.AutomationStepUpdateCustomFieldResource-automation_step.read` | `create_step_update_custom_field` |
-| `createUpdateScore` | `$em->automations('automationUuid')->automationSteps->createUpdateScore($body)` | `POST` | `/automations/{automationUuid}/automation_steps/update_score` | - | `AutomationStep.AutomationStepUpdateScore-automation_step.write` | `AutomationStep.AutomationStepUpdateScoreResource-automation_step.read` | `create_step_update_score` |
-| `updateAddToGroup` | `$em->automations('automationUuid')->automationSteps->updateAddToGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/add_to_group` | - | `AutomationStep.AutomationStepAddToGroup-automation_step.write.update_step_add_to_group` | `AutomationStep.AutomationStepAddToGroupResource-automation_step.read` | `update_step_add_to_group` |
-| `updateCondition` | `$em->automations('automationUuid')->automationSteps->updateCondition('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/condition` | - | `AutomationStep.AutomationStepCondition-automation_step.write.update_step_condition` | `AutomationStep.AutomationStepConditionResource-automation_step.read` | `update_step_condition` |
-| `updateDelay` | `$em->automations('automationUuid')->automationSteps->updateDelay('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/delay` | - | `AutomationStep.AutomationStepDelay-automation_step.write.update_step_delay` | `AutomationStep.AutomationStepDelayResource-automation_step.read` | `update_step_delay` |
-| `updateMoveToStep` | `$em->automations('automationUuid')->automationSteps->updateMoveToStep('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/move_to_step` | - | `AutomationStep.AutomationStepMoveToStep-automation_step.write.update_step_move_to_step` | `AutomationStep.AutomationStepMoveToStepResource-automation_step.read` | `update_step_move_to_step` |
-| `updatePosition` | `$em->automations('automationUuid')->automationSteps->updatePosition('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/position` | - | `AutomationStep.AutomationStepPosition-automation_step.write` | `AutomationStep-automation_step.read` | `move_step_position` |
-| `updateRemoveFromGroup` | `$em->automations('automationUuid')->automationSteps->updateRemoveFromGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/remove_from_group` | - | `AutomationStep.AutomationStepRemoveFromGroup-automation_step.write.update_step_remove_from_group` | `AutomationStep.AutomationStepRemoveFromGroupResource-automation_step.read` | `update_step_remove_from_group` |
-| `updateSendCampaign` | `$em->automations('automationUuid')->automationSteps->updateSendCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_campaign` | - | `AutomationStep.AutomationStepSendCampaign-automation_step.write.update_step_send_campaign` | `AutomationStep.AutomationStepSendCampaignResource-automation_step.read` | `update_step_send_campaign` |
-| `updateSendNotification` | `$em->automations('automationUuid')->automationSteps->updateSendNotification('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_notification` | - | `AutomationStep.AutomationStepSendNotification-automation_step.write.update_step_send_notification` | `AutomationStep.AutomationStepSendNotificationResource-automation_step.read` | `update_step_send_notification` |
-| `updateSendSms` | `$em->automations('automationUuid')->automationSteps->updateSendSms('uuid')` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_sms` | - | - | `AutomationStep.AutomationStepSendSmsResource-automation_step.read` | `update_step_send_sms` |
-| `updateSendWebhook` | `$em->automations('automationUuid')->automationSteps->updateSendWebhook('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_webhook` | - | `AutomationStep.AutomationStepSendWebhook-automation_step.write.update_step_send_webhook` | `AutomationStep.AutomationStepSendWebhookResource-automation_step.read` | `update_step_send_webhook` |
-| `updateTriggerAutomation` | `$em->automations('automationUuid')->automationSteps->updateTriggerAutomation('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/trigger_automation` | - | `AutomationStep.AutomationStepTriggerAutomation-automation_step.write.update_step_trigger_automation` | `AutomationStep.AutomationStepTriggerAutomationResource-automation_step.read` | `update_step_trigger_automation` |
-| `updateUnsubscribe` | `$em->automations('automationUuid')->automationSteps->updateUnsubscribe('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/unsubscribe` | - | `AutomationStep.AutomationStepUnsubscribe-automation_step.write.update_step_unsubscribe` | `AutomationStep.AutomationStepUnsubscribeResource-automation_step.read` | `update_step_unsubscribe` |
-| `updateUpdateCustomField` | `$em->automations('automationUuid')->automationSteps->updateUpdateCustomField('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/update_custom_field` | - | `AutomationStep.AutomationStepUpdateCustomField-automation_step.write.update_step_update_custom_field` | `AutomationStep.AutomationStepUpdateCustomFieldResource-automation_step.read` | `update_step_update_custom_field` |
-| `updateUpdateScore` | `$em->automations('automationUuid')->automationSteps->updateUpdateScore('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/update_score` | - | `AutomationStep.AutomationStepUpdateScore-automation_step.write.update_step_update_score` | `AutomationStep.AutomationStepUpdateScoreResource-automation_step.read` | `update_step_update_score` |
+| `createAddToGroup` | `$em->automations('automationUuid')->automationSteps->createAddToGroup($body)` | `POST` | `/automations/{automationUuid}/automation_steps/add_to_group` | - | `AutomationStep.AutomationStepAddToGroup-automation_step.write` | `AutomationStep.AutomationStepAddToGroupResource-automation_step.read` | `create_automation_step_add_to_group` |
+| `createCondition` | `$em->automations('automationUuid')->automationSteps->createCondition($body)` | `POST` | `/automations/{automationUuid}/automation_steps/condition` | - | `AutomationStep.AutomationStepCondition-automation_step.write` | `AutomationStep.AutomationStepConditionResource-automation_step.read` | `create_automation_step_condition` |
+| `createDelay` | `$em->automations('automationUuid')->automationSteps->createDelay($body)` | `POST` | `/automations/{automationUuid}/automation_steps/delay` | - | `AutomationStep.AutomationStepDelay-automation_step.write` | `AutomationStep.AutomationStepDelayResource-automation_step.read` | `create_automation_step_delay` |
+| `createMoveToStep` | `$em->automations('automationUuid')->automationSteps->createMoveToStep($body)` | `POST` | `/automations/{automationUuid}/automation_steps/move_to_step` | - | `AutomationStep.AutomationStepMoveToStep-automation_step.write` | `AutomationStep.AutomationStepMoveToStepResource-automation_step.read` | `create_automation_step_move_to_step` |
+| `createRemoveFromGroup` | `$em->automations('automationUuid')->automationSteps->createRemoveFromGroup($body)` | `POST` | `/automations/{automationUuid}/automation_steps/remove_from_group` | - | `AutomationStep.AutomationStepRemoveFromGroup-automation_step.write` | `AutomationStep.AutomationStepRemoveFromGroupResource-automation_step.read` | `create_automation_step_remove_from_group` |
+| `createSendCampaign` | `$em->automations('automationUuid')->automationSteps->createSendCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_steps/send_campaign` | - | `AutomationStep.AutomationStepSendCampaign-automation_step.write` | `AutomationStep.AutomationStepSendCampaignResource-automation_step.read` | `create_automation_step_send_campaign` |
+| `createSendNotification` | `$em->automations('automationUuid')->automationSteps->createSendNotification($body)` | `POST` | `/automations/{automationUuid}/automation_steps/send_notification` | - | `AutomationStep.AutomationStepSendNotification-automation_step.write` | `AutomationStep.AutomationStepSendNotificationResource-automation_step.read` | `create_automation_step_send_notification` |
+| `createSendSms` | `$em->automations('automationUuid')->automationSteps->createSendSms()` | `POST` | `/automations/{automationUuid}/automation_steps/send_sms` | - | - | `AutomationStep.AutomationStepSendSmsResource-automation_step.read` | `create_automation_step_send_sms` |
+| `createSendWebhook` | `$em->automations('automationUuid')->automationSteps->createSendWebhook($body)` | `POST` | `/automations/{automationUuid}/automation_steps/send_webhook` | - | `AutomationStep.AutomationStepSendWebhook-automation_step.write` | `AutomationStep.AutomationStepSendWebhookResource-automation_step.read` | `create_automation_step_send_webhook` |
+| `createTriggerAutomation` | `$em->automations('automationUuid')->automationSteps->createTriggerAutomation($body)` | `POST` | `/automations/{automationUuid}/automation_steps/trigger_automation` | - | `AutomationStep.AutomationStepTriggerAutomation-automation_step.write` | `AutomationStep.AutomationStepTriggerAutomationResource-automation_step.read` | `create_automation_step_trigger_automation` |
+| `createUnsubscribe` | `$em->automations('automationUuid')->automationSteps->createUnsubscribe($body)` | `POST` | `/automations/{automationUuid}/automation_steps/unsubscribe` | - | `AutomationStep.AutomationStepUnsubscribe-automation_step.write` | `AutomationStep.AutomationStepUnsubscribeResource-automation_step.read` | `create_automation_step_unsubscribe` |
+| `createUpdateCustomField` | `$em->automations('automationUuid')->automationSteps->createUpdateCustomField($body)` | `POST` | `/automations/{automationUuid}/automation_steps/update_custom_field` | - | `AutomationStep.AutomationStepUpdateCustomField-automation_step.write` | `AutomationStep.AutomationStepUpdateCustomFieldResource-automation_step.read` | `create_automation_step_update_custom_field` |
+| `createUpdateScore` | `$em->automations('automationUuid')->automationSteps->createUpdateScore($body)` | `POST` | `/automations/{automationUuid}/automation_steps/update_score` | - | `AutomationStep.AutomationStepUpdateScore-automation_step.write` | `AutomationStep.AutomationStepUpdateScoreResource-automation_step.read` | `create_automation_step_update_score` |
+| `updateAddToGroup` | `$em->automations('automationUuid')->automationSteps->updateAddToGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/add_to_group` | - | `AutomationStep.AutomationStepAddToGroup-automation_step.write.update_automation_step_add_to_group` | `AutomationStep.AutomationStepAddToGroupResource-automation_step.read` | `update_automation_step_add_to_group` |
+| `updateCondition` | `$em->automations('automationUuid')->automationSteps->updateCondition('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/condition` | - | `AutomationStep.AutomationStepCondition-automation_step.write.update_automation_step_condition` | `AutomationStep.AutomationStepConditionResource-automation_step.read` | `update_automation_step_condition` |
+| `updateDelay` | `$em->automations('automationUuid')->automationSteps->updateDelay('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/delay` | - | `AutomationStep.AutomationStepDelay-automation_step.write.update_automation_step_delay` | `AutomationStep.AutomationStepDelayResource-automation_step.read` | `update_automation_step_delay` |
+| `updateMoveToStep` | `$em->automations('automationUuid')->automationSteps->updateMoveToStep('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/move_to_step` | - | `AutomationStep.AutomationStepMoveToStep-automation_step.write.update_automation_step_move_to_step` | `AutomationStep.AutomationStepMoveToStepResource-automation_step.read` | `update_automation_step_move_to_step` |
+| `updatePosition` | `$em->automations('automationUuid')->automationSteps->updatePosition('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/position` | - | `AutomationStep.AutomationStepPosition-automation_step.write` | `AutomationStep-automation_step.read` | `move_automation_step` |
+| `updateRemoveFromGroup` | `$em->automations('automationUuid')->automationSteps->updateRemoveFromGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/remove_from_group` | - | `AutomationStep.AutomationStepRemoveFromGroup-automation_step.write.update_automation_step_remove_from_group` | `AutomationStep.AutomationStepRemoveFromGroupResource-automation_step.read` | `update_automation_step_remove_from_group` |
+| `updateSendCampaign` | `$em->automations('automationUuid')->automationSteps->updateSendCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_campaign` | - | `AutomationStep.AutomationStepSendCampaign-automation_step.write.update_automation_step_send_campaign` | `AutomationStep.AutomationStepSendCampaignResource-automation_step.read` | `update_automation_step_send_campaign` |
+| `updateSendNotification` | `$em->automations('automationUuid')->automationSteps->updateSendNotification('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_notification` | - | `AutomationStep.AutomationStepSendNotification-automation_step.write.update_automation_step_send_notification` | `AutomationStep.AutomationStepSendNotificationResource-automation_step.read` | `update_automation_step_send_notification` |
+| `updateSendSms` | `$em->automations('automationUuid')->automationSteps->updateSendSms('uuid')` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_sms` | - | - | `AutomationStep.AutomationStepSendSmsResource-automation_step.read` | `update_automation_step_send_sms` |
+| `updateSendWebhook` | `$em->automations('automationUuid')->automationSteps->updateSendWebhook('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/send_webhook` | - | `AutomationStep.AutomationStepSendWebhook-automation_step.write.update_automation_step_send_webhook` | `AutomationStep.AutomationStepSendWebhookResource-automation_step.read` | `update_automation_step_send_webhook` |
+| `updateTriggerAutomation` | `$em->automations('automationUuid')->automationSteps->updateTriggerAutomation('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/trigger_automation` | - | `AutomationStep.AutomationStepTriggerAutomation-automation_step.write.update_automation_step_trigger_automation` | `AutomationStep.AutomationStepTriggerAutomationResource-automation_step.read` | `update_automation_step_trigger_automation` |
+| `updateUnsubscribe` | `$em->automations('automationUuid')->automationSteps->updateUnsubscribe('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/unsubscribe` | - | `AutomationStep.AutomationStepUnsubscribe-automation_step.write.update_automation_step_unsubscribe` | `AutomationStep.AutomationStepUnsubscribeResource-automation_step.read` | `update_automation_step_unsubscribe` |
+| `updateUpdateCustomField` | `$em->automations('automationUuid')->automationSteps->updateUpdateCustomField('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/update_custom_field` | - | `AutomationStep.AutomationStepUpdateCustomField-automation_step.write.update_automation_step_update_custom_field` | `AutomationStep.AutomationStepUpdateCustomFieldResource-automation_step.read` | `update_automation_step_update_custom_field` |
+| `updateUpdateScore` | `$em->automations('automationUuid')->automationSteps->updateUpdateScore('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_steps/{uuid}/update_score` | - | `AutomationStep.AutomationStepUpdateScore-automation_step.write.update_automation_step_update_score` | `AutomationStep.AutomationStepUpdateScoreResource-automation_step.read` | `update_automation_step_update_score` |
 
 ### <a id="automations.triggers"></a>`automations.triggers`
 
@@ -366,58 +440,58 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `list` | `$em->automations('automationUuid')->triggers->list($query)` | `GET` | `/automations/{automationUuid}/automation_triggers` | page?: int, itemsPerPage?: int | - | `Page<AutomationTrigger-automation_trigger.read>` | `list_automation_triggers` |
 | `get` | `$em->automations('automationUuid')->triggers->get('uuid')` | `GET` | `/automations/{automationUuid}/automation_triggers/{uuid}` | - | - | `AutomationTrigger-automation_trigger.read` | `get_automation_trigger` |
 | `delete` | `$em->automations('automationUuid')->triggers->delete('uuid')` | `DELETE` | `/automations/{automationUuid}/automation_triggers/{uuid}` | - | - | `void` | `delete_automation_trigger` |
-| `createAbandonedCart` | `$em->automations('automationUuid')->triggers->createAbandonedCart($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/abandoned_cart` | - | `AutomationTrigger.AutomationTriggerAbandonedCart-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_abandoned_cart` |
-| `createAdminManual` | `$em->automations('automationUuid')->triggers->createAdminManual($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/admin_manual` | - | `AutomationTrigger.AutomationTriggerAdminManual-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_admin_manual` |
-| `createAniversaryDate` | `$em->automations('automationUuid')->triggers->createAniversaryDate($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/aniversary_date` | - | `AutomationTrigger.AutomationTriggerAniversaryDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_anniversary_date` |
-| `createBuyAProduct` | `$em->automations('automationUuid')->triggers->createBuyAProduct($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/buy_a_product` | - | `AutomationTrigger.AutomationTriggerBuyAProduct-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_buy_a_product` |
-| `createClickOnCampaign` | `$em->automations('automationUuid')->triggers->createClickOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/click_on_campaign` | - | `AutomationTrigger.AutomationTriggerClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_click_on_campaign` |
-| `createClickOnCampaignLink` | `$em->automations('automationUuid')->triggers->createClickOnCampaignLink($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/click_on_campaign_link` | - | `AutomationTrigger.AutomationTriggerClickOnCampaignLink-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_click_on_campaign_link` |
-| `createContactAddedToGroup` | `$em->automations('automationUuid')->triggers->createContactAddedToGroup($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/contact_added_to_group` | - | `AutomationTrigger.AutomationTriggerContactAddedToGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_contact_added_to_group` |
-| `createContactRemovedFromGroup` | `$em->automations('automationUuid')->triggers->createContactRemovedFromGroup($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/contact_removed_from_group` | - | `AutomationTrigger.AutomationTriggerContactRemovedFromGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_contact_removed_from_group` |
-| `createContactSubscribed` | `$em->automations('automationUuid')->triggers->createContactSubscribed($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/contact_subscribed` | - | `AutomationTrigger.AutomationTriggerContactSubscribed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_contact_subscribed` |
-| `createCustomApi` | `$em->automations('automationUuid')->triggers->createCustomApi($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/custom_api` | - | `AutomationTrigger.AutomationTriggerCustomApi-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_custom_api` |
-| `createFormCompleted` | `$em->automations('automationUuid')->triggers->createFormCompleted($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/form_completed` | - | `AutomationTrigger.AutomationTriggerFormCompleted-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_form_completed` |
-| `createNotClickOnCampaign` | `$em->automations('automationUuid')->triggers->createNotClickOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/not_click_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_not_click_on_campaign` |
-| `createNotOpenOnCampaign` | `$em->automations('automationUuid')->triggers->createNotOpenOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/not_open_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_not_open_on_campaign` |
-| `createOpenOnCampaign` | `$em->automations('automationUuid')->triggers->createOpenOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/open_on_campaign` | - | `AutomationTrigger.AutomationTriggerOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_open_on_campaign` |
-| `createOrderCancelled` | `$em->automations('automationUuid')->triggers->createOrderCancelled($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_cancelled` | - | `AutomationTrigger.AutomationTriggerOrderCancelled-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_order_cancelled` |
-| `createOrderPaid` | `$em->automations('automationUuid')->triggers->createOrderPaid($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_paid` | - | `AutomationTrigger.AutomationTriggerOrderPaid-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_order_paid` |
-| `createOrderProcessed` | `$em->automations('automationUuid')->triggers->createOrderProcessed($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_processed` | - | `AutomationTrigger.AutomationTriggerOrderProcessed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_order_processed` |
-| `createOrderRefunded` | `$em->automations('automationUuid')->triggers->createOrderRefunded($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_refunded` | - | `AutomationTrigger.AutomationTriggerOrderRefunded-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_order_refunded` |
-| `createOrderShipped` | `$em->automations('automationUuid')->triggers->createOrderShipped($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_shipped` | - | `AutomationTrigger.AutomationTriggerOrderShipped-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_order_shipped` |
-| `createPaymentReminder` | `$em->automations('automationUuid')->triggers->createPaymentReminder($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/payment_reminder` | - | `AutomationTrigger.AutomationTriggerPaymentReminder-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_payment_reminder` |
-| `createSendACampaign` | `$em->automations('automationUuid')->triggers->createSendACampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/send_a_campaign` | - | `AutomationTrigger.AutomationTriggerSendACampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_send_a_campaign` |
-| `createSpecificDate` | `$em->automations('automationUuid')->triggers->createSpecificDate($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/specific_date` | - | `AutomationTrigger.AutomationTriggerSpecificDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_specific_date` |
-| `createSuscriberRevalidation` | `$em->automations('automationUuid')->triggers->createSuscriberRevalidation($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/suscriber_revalidation` | - | `AutomationTrigger.AutomationTriggerSuscriberRevalidation-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_suscriber_revalidation` |
-| `createSuscriptionDate` | `$em->automations('automationUuid')->triggers->createSuscriptionDate($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/suscription_date` | - | `AutomationTrigger.AutomationTriggerSuscriptionDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_suscription_date` |
-| `createTimeSinceLastPurchase` | `$em->automations('automationUuid')->triggers->createTimeSinceLastPurchase($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/time_since_last_purchase` | - | `AutomationTrigger.AutomationTriggerTimeSinceLastPurchase-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_trigger_time_since_last_purchase` |
-| `updateAbandonedCart` | `$em->automations('automationUuid')->triggers->updateAbandonedCart('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/abandoned_cart` | - | `AutomationTrigger.AutomationTriggerAbandonedCart-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_abandoned_cart` |
-| `updateAdminManual` | `$em->automations('automationUuid')->triggers->updateAdminManual('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/admin_manual` | - | `AutomationTrigger.AutomationTriggerAdminManual-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_admin_manual` |
-| `updateAniversaryDate` | `$em->automations('automationUuid')->triggers->updateAniversaryDate('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/aniversary_date` | - | `AutomationTrigger.AutomationTriggerAniversaryDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_anniversary_date` |
-| `updateBuyAProduct` | `$em->automations('automationUuid')->triggers->updateBuyAProduct('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/buy_a_product` | - | `AutomationTrigger.AutomationTriggerBuyAProduct-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_buy_a_product` |
-| `updateClickOnCampaign` | `$em->automations('automationUuid')->triggers->updateClickOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/click_on_campaign` | - | `AutomationTrigger.AutomationTriggerClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_click_on_campaign` |
-| `updateClickOnCampaignLink` | `$em->automations('automationUuid')->triggers->updateClickOnCampaignLink('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/click_on_campaign_link` | - | `AutomationTrigger.AutomationTriggerClickOnCampaignLink-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_click_on_campaign_link` |
-| `updateContactAddedToGroup` | `$em->automations('automationUuid')->triggers->updateContactAddedToGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/contact_added_to_group` | - | `AutomationTrigger.AutomationTriggerContactAddedToGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_contact_added_to_group` |
-| `updateContactRemovedFromGroup` | `$em->automations('automationUuid')->triggers->updateContactRemovedFromGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/contact_removed_from_group` | - | `AutomationTrigger.AutomationTriggerContactRemovedFromGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_contact_removed_from_group` |
-| `updateContactSubscribed` | `$em->automations('automationUuid')->triggers->updateContactSubscribed('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/contact_subscribed` | - | `AutomationTrigger.AutomationTriggerContactSubscribed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_contact_subscribed` |
-| `updateCustomApi` | `$em->automations('automationUuid')->triggers->updateCustomApi('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/custom_api` | - | `AutomationTrigger.AutomationTriggerCustomApi-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_custom_api` |
-| `updateEnable` | `$em->automations('automationUuid')->triggers->updateEnable('uuid')` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/enable` | - | - | `AutomationTrigger-automation_trigger.read` | `automation_trigger_enable` |
-| `updateFormCompleted` | `$em->automations('automationUuid')->triggers->updateFormCompleted('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/form_completed` | - | `AutomationTrigger.AutomationTriggerFormCompleted-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_form_completed` |
-| `updateNotClickOnCampaign` | `$em->automations('automationUuid')->triggers->updateNotClickOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/not_click_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_not_click_on_campaign` |
-| `updateNotOpenOnCampaign` | `$em->automations('automationUuid')->triggers->updateNotOpenOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/not_open_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_not_open_on_campaign` |
-| `updateOpenOnCampaign` | `$em->automations('automationUuid')->triggers->updateOpenOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/open_on_campaign` | - | `AutomationTrigger.AutomationTriggerOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_open_on_campaign` |
-| `updateOrderCancelled` | `$em->automations('automationUuid')->triggers->updateOrderCancelled('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_cancelled` | - | `AutomationTrigger.AutomationTriggerOrderCancelled-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_order_cancelled` |
-| `updateOrderPaid` | `$em->automations('automationUuid')->triggers->updateOrderPaid('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_paid` | - | `AutomationTrigger.AutomationTriggerOrderPaid-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_order_paid` |
-| `updateOrderProcessed` | `$em->automations('automationUuid')->triggers->updateOrderProcessed('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_processed` | - | `AutomationTrigger.AutomationTriggerOrderProcessed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_order_processed` |
-| `updateOrderRefunded` | `$em->automations('automationUuid')->triggers->updateOrderRefunded('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_refunded` | - | `AutomationTrigger.AutomationTriggerOrderRefunded-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_order_refunded` |
-| `updateOrderShipped` | `$em->automations('automationUuid')->triggers->updateOrderShipped('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_shipped` | - | `AutomationTrigger.AutomationTriggerOrderShipped-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_order_shipped` |
-| `updatePause` | `$em->automations('automationUuid')->triggers->updatePause('uuid')` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/pause` | - | - | `AutomationTrigger-automation_trigger.read` | `automation_trigger_pause` |
-| `updatePaymentReminder` | `$em->automations('automationUuid')->triggers->updatePaymentReminder('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/payment_reminder` | - | `AutomationTrigger.AutomationTriggerPaymentReminder-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_payment_reminder` |
-| `updateSendACampaign` | `$em->automations('automationUuid')->triggers->updateSendACampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/send_a_campaign` | - | `AutomationTrigger.AutomationTriggerSendACampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_send_a_campaign` |
-| `updateSpecificDate` | `$em->automations('automationUuid')->triggers->updateSpecificDate('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/specific_date` | - | `AutomationTrigger.AutomationTriggerSpecificDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_specific_date` |
-| `updateSuscriberRevalidation` | `$em->automations('automationUuid')->triggers->updateSuscriberRevalidation('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/suscriber_revalidation` | - | `AutomationTrigger.AutomationTriggerSuscriberRevalidation-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_suscriber_revalidation` |
-| `updateSuscriptionDate` | `$em->automations('automationUuid')->triggers->updateSuscriptionDate('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/suscription_date` | - | `AutomationTrigger.AutomationTriggerSuscriptionDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_suscription_date` |
-| `updateTimeSinceLastPurchase` | `$em->automations('automationUuid')->triggers->updateTimeSinceLastPurchase('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/time_since_last_purchase` | - | `AutomationTrigger.AutomationTriggerTimeSinceLastPurchase-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_trigger_time_since_last_purchase` |
+| `createAbandonedCart` | `$em->automations('automationUuid')->triggers->createAbandonedCart($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/abandoned_cart` | - | `AutomationTrigger.AutomationTriggerAbandonedCart-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_abandoned_cart` |
+| `createAdminManual` | `$em->automations('automationUuid')->triggers->createAdminManual($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/admin_manual` | - | `AutomationTrigger.AutomationTriggerAdminManual-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_admin_manual` |
+| `createAniversaryDate` | `$em->automations('automationUuid')->triggers->createAniversaryDate($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/aniversary_date` | - | `AutomationTrigger.AutomationTriggerAniversaryDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_anniversary_date` |
+| `createBuyAProduct` | `$em->automations('automationUuid')->triggers->createBuyAProduct($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/buy_a_product` | - | `AutomationTrigger.AutomationTriggerBuyAProduct-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_buy_a_product` |
+| `createClickOnCampaign` | `$em->automations('automationUuid')->triggers->createClickOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/click_on_campaign` | - | `AutomationTrigger.AutomationTriggerClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_click_on_campaign` |
+| `createClickOnCampaignLink` | `$em->automations('automationUuid')->triggers->createClickOnCampaignLink($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/click_on_campaign_link` | - | `AutomationTrigger.AutomationTriggerClickOnCampaignLink-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_click_on_campaign_link` |
+| `createContactAddedToGroup` | `$em->automations('automationUuid')->triggers->createContactAddedToGroup($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/contact_added_to_group` | - | `AutomationTrigger.AutomationTriggerContactAddedToGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_contact_added_to_group` |
+| `createContactRemovedFromGroup` | `$em->automations('automationUuid')->triggers->createContactRemovedFromGroup($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/contact_removed_from_group` | - | `AutomationTrigger.AutomationTriggerContactRemovedFromGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_contact_removed_from_group` |
+| `createContactSubscribed` | `$em->automations('automationUuid')->triggers->createContactSubscribed($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/contact_subscribed` | - | `AutomationTrigger.AutomationTriggerContactSubscribed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_contact_subscribed` |
+| `createCustomApi` | `$em->automations('automationUuid')->triggers->createCustomApi($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/custom_api` | - | `AutomationTrigger.AutomationTriggerCustomApi-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_custom_api` |
+| `createFormCompleted` | `$em->automations('automationUuid')->triggers->createFormCompleted($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/form_completed` | - | `AutomationTrigger.AutomationTriggerFormCompleted-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_form_completed` |
+| `createNotClickOnCampaign` | `$em->automations('automationUuid')->triggers->createNotClickOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/not_click_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_not_click_on_campaign` |
+| `createNotOpenOnCampaign` | `$em->automations('automationUuid')->triggers->createNotOpenOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/not_open_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_not_open_on_campaign` |
+| `createOpenOnCampaign` | `$em->automations('automationUuid')->triggers->createOpenOnCampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/open_on_campaign` | - | `AutomationTrigger.AutomationTriggerOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_open_on_campaign` |
+| `createOrderCancelled` | `$em->automations('automationUuid')->triggers->createOrderCancelled($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_cancelled` | - | `AutomationTrigger.AutomationTriggerOrderCancelled-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_order_cancelled` |
+| `createOrderPaid` | `$em->automations('automationUuid')->triggers->createOrderPaid($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_paid` | - | `AutomationTrigger.AutomationTriggerOrderPaid-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_order_paid` |
+| `createOrderProcessed` | `$em->automations('automationUuid')->triggers->createOrderProcessed($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_processed` | - | `AutomationTrigger.AutomationTriggerOrderProcessed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_order_processed` |
+| `createOrderRefunded` | `$em->automations('automationUuid')->triggers->createOrderRefunded($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_refunded` | - | `AutomationTrigger.AutomationTriggerOrderRefunded-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_order_refunded` |
+| `createOrderShipped` | `$em->automations('automationUuid')->triggers->createOrderShipped($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/order_shipped` | - | `AutomationTrigger.AutomationTriggerOrderShipped-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_order_shipped` |
+| `createPaymentReminder` | `$em->automations('automationUuid')->triggers->createPaymentReminder($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/payment_reminder` | - | `AutomationTrigger.AutomationTriggerPaymentReminder-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_payment_reminder` |
+| `createSendACampaign` | `$em->automations('automationUuid')->triggers->createSendACampaign($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/send_a_campaign` | - | `AutomationTrigger.AutomationTriggerSendACampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_send_a_campaign` |
+| `createSpecificDate` | `$em->automations('automationUuid')->triggers->createSpecificDate($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/specific_date` | - | `AutomationTrigger.AutomationTriggerSpecificDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_specific_date` |
+| `createSuscriberRevalidation` | `$em->automations('automationUuid')->triggers->createSuscriberRevalidation($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/suscriber_revalidation` | - | `AutomationTrigger.AutomationTriggerSuscriberRevalidation-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_subscriber_revalidation` |
+| `createSuscriptionDate` | `$em->automations('automationUuid')->triggers->createSuscriptionDate($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/suscription_date` | - | `AutomationTrigger.AutomationTriggerSuscriptionDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_subscription_date` |
+| `createTimeSinceLastPurchase` | `$em->automations('automationUuid')->triggers->createTimeSinceLastPurchase($body)` | `POST` | `/automations/{automationUuid}/automation_triggers/time_since_last_purchase` | - | `AutomationTrigger.AutomationTriggerTimeSinceLastPurchase-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `create_automation_trigger_time_since_last_purchase` |
+| `updateAbandonedCart` | `$em->automations('automationUuid')->triggers->updateAbandonedCart('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/abandoned_cart` | - | `AutomationTrigger.AutomationTriggerAbandonedCart-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_abandoned_cart` |
+| `updateAdminManual` | `$em->automations('automationUuid')->triggers->updateAdminManual('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/admin_manual` | - | `AutomationTrigger.AutomationTriggerAdminManual-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_admin_manual` |
+| `updateAniversaryDate` | `$em->automations('automationUuid')->triggers->updateAniversaryDate('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/aniversary_date` | - | `AutomationTrigger.AutomationTriggerAniversaryDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_anniversary_date` |
+| `updateBuyAProduct` | `$em->automations('automationUuid')->triggers->updateBuyAProduct('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/buy_a_product` | - | `AutomationTrigger.AutomationTriggerBuyAProduct-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_buy_a_product` |
+| `updateClickOnCampaign` | `$em->automations('automationUuid')->triggers->updateClickOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/click_on_campaign` | - | `AutomationTrigger.AutomationTriggerClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_click_on_campaign` |
+| `updateClickOnCampaignLink` | `$em->automations('automationUuid')->triggers->updateClickOnCampaignLink('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/click_on_campaign_link` | - | `AutomationTrigger.AutomationTriggerClickOnCampaignLink-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_click_on_campaign_link` |
+| `updateContactAddedToGroup` | `$em->automations('automationUuid')->triggers->updateContactAddedToGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/contact_added_to_group` | - | `AutomationTrigger.AutomationTriggerContactAddedToGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_contact_added_to_group` |
+| `updateContactRemovedFromGroup` | `$em->automations('automationUuid')->triggers->updateContactRemovedFromGroup('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/contact_removed_from_group` | - | `AutomationTrigger.AutomationTriggerContactRemovedFromGroup-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_contact_removed_from_group` |
+| `updateContactSubscribed` | `$em->automations('automationUuid')->triggers->updateContactSubscribed('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/contact_subscribed` | - | `AutomationTrigger.AutomationTriggerContactSubscribed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_contact_subscribed` |
+| `updateCustomApi` | `$em->automations('automationUuid')->triggers->updateCustomApi('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/custom_api` | - | `AutomationTrigger.AutomationTriggerCustomApi-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_custom_api` |
+| `updateEnable` | `$em->automations('automationUuid')->triggers->updateEnable('uuid')` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/enable` | - | - | `AutomationTrigger-automation_trigger.read` | `enable_automation_trigger` |
+| `updateFormCompleted` | `$em->automations('automationUuid')->triggers->updateFormCompleted('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/form_completed` | - | `AutomationTrigger.AutomationTriggerFormCompleted-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_form_completed` |
+| `updateNotClickOnCampaign` | `$em->automations('automationUuid')->triggers->updateNotClickOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/not_click_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotClickOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_not_click_on_campaign` |
+| `updateNotOpenOnCampaign` | `$em->automations('automationUuid')->triggers->updateNotOpenOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/not_open_on_campaign` | - | `AutomationTrigger.AutomationTriggerNotOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_not_open_on_campaign` |
+| `updateOpenOnCampaign` | `$em->automations('automationUuid')->triggers->updateOpenOnCampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/open_on_campaign` | - | `AutomationTrigger.AutomationTriggerOpenOnCampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_open_on_campaign` |
+| `updateOrderCancelled` | `$em->automations('automationUuid')->triggers->updateOrderCancelled('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_cancelled` | - | `AutomationTrigger.AutomationTriggerOrderCancelled-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_order_cancelled` |
+| `updateOrderPaid` | `$em->automations('automationUuid')->triggers->updateOrderPaid('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_paid` | - | `AutomationTrigger.AutomationTriggerOrderPaid-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_order_paid` |
+| `updateOrderProcessed` | `$em->automations('automationUuid')->triggers->updateOrderProcessed('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_processed` | - | `AutomationTrigger.AutomationTriggerOrderProcessed-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_order_processed` |
+| `updateOrderRefunded` | `$em->automations('automationUuid')->triggers->updateOrderRefunded('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_refunded` | - | `AutomationTrigger.AutomationTriggerOrderRefunded-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_order_refunded` |
+| `updateOrderShipped` | `$em->automations('automationUuid')->triggers->updateOrderShipped('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/order_shipped` | - | `AutomationTrigger.AutomationTriggerOrderShipped-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_order_shipped` |
+| `updatePause` | `$em->automations('automationUuid')->triggers->updatePause('uuid')` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/pause` | - | - | `AutomationTrigger-automation_trigger.read` | `pause_automation_trigger` |
+| `updatePaymentReminder` | `$em->automations('automationUuid')->triggers->updatePaymentReminder('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/payment_reminder` | - | `AutomationTrigger.AutomationTriggerPaymentReminder-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_payment_reminder` |
+| `updateSendACampaign` | `$em->automations('automationUuid')->triggers->updateSendACampaign('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/send_a_campaign` | - | `AutomationTrigger.AutomationTriggerSendACampaign-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_send_a_campaign` |
+| `updateSpecificDate` | `$em->automations('automationUuid')->triggers->updateSpecificDate('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/specific_date` | - | `AutomationTrigger.AutomationTriggerSpecificDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_specific_date` |
+| `updateSuscriberRevalidation` | `$em->automations('automationUuid')->triggers->updateSuscriberRevalidation('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/suscriber_revalidation` | - | `AutomationTrigger.AutomationTriggerSuscriberRevalidation-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_subscriber_revalidation` |
+| `updateSuscriptionDate` | `$em->automations('automationUuid')->triggers->updateSuscriptionDate('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/suscription_date` | - | `AutomationTrigger.AutomationTriggerSuscriptionDate-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_subscription_date` |
+| `updateTimeSinceLastPurchase` | `$em->automations('automationUuid')->triggers->updateTimeSinceLastPurchase('uuid', $body)` | `PUT` | `/automations/{automationUuid}/automation_triggers/{uuid}/time_since_last_purchase` | - | `AutomationTrigger.AutomationTriggerTimeSinceLastPurchase-automation_trigger.write` | `AutomationTrigger-automation_trigger.read` | `update_automation_trigger_time_since_last_purchase` |
 
 ### <a id="batchOperations"></a>`batchOperations`
 
@@ -523,22 +597,23 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->campaigns->list($query)` | `GET` | `/campaigns` | page?: int, itemsPerPage?: int, title?: string, status?: string, type?: string, hash?: string, audience?: string | - | `Page<Campaign-campaign.read>` | `list_campaigns` |
+| `list` | `$em->campaigns->list($query)` | `GET` | `/campaigns` | page?: int, itemsPerPage?: int, title?: string, status?: string, type?: string, hash?: string, audience?: string, order[created_at]?: string, order[updated_at]?: string, order[status]?: string, order[started_at]?: string, order[finished_at]?: string | - | `Page<Campaign-campaign.read>` | `list_campaigns` |
 | `create` | `$em->campaigns->create($body)` | `POST` | `/campaigns` | - | `Campaign-campaign.write` | `Campaign-campaign.read` | `create_campaign` |
 | `get` | `$em->campaigns->get('uuid')` | `GET` | `/campaigns/{uuid}` | - | - | `Campaign-campaign.read_campaign.read.detail` | `get_campaign` |
 | `update` | `$em->campaigns->update('uuid', $body)` | `PUT` | `/campaigns/{uuid}` | - | `Campaign-campaign.write` | `Campaign-campaign.read` | `update_campaign` |
 | `delete` | `$em->campaigns->delete('uuid')` | `DELETE` | `/campaigns/{uuid}` | - | - | `void` | `delete_campaign` |
 | `duplicate` | `$em->campaigns->duplicate('uuid', $body)` | `POST` | `/campaigns/{uuid}/actions/duplicate` | - | `Campaign.CampaignDuplicateInput-campaign.write_duplicate` | `Campaign-campaign.read` | `duplicate_campaign` |
-| `schedule` | `$em->campaigns->schedule('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/schedule` | - | `Campaign.CampaignSendInput-campaign.write_schedule` | `array` | `campaign_schedule` |
-| `selectSurvey` | `$em->campaigns->selectSurvey('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/select_survey` | - | `Campaign.CampaignSelectSurveyInput-campaign.write` | `Campaign.CampaignSelectSurveyOutput-campaign.read` | `campaign_select_survey` |
-| `sendNow` | `$em->campaigns->sendNow('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/send_now` | - | `Campaign.CampaignSendInput-campaign.write_send` | `array` | `campaign_send_now` |
-| `sendTest` | `$em->campaigns->sendTest('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/send_test` | - | `Campaign.CampaignSendTestInput-campaign.write_send_test` | `array` | `campaign_send_test` |
-| `unschedule` | `$em->campaigns->unschedule('uuid')` | `PUT` | `/campaigns/{uuid}/actions/unschedule` | - | - | `array` | `campaign_unschedule` |
+| `schedule` | `$em->campaigns->schedule('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/schedule` | - | `Campaign.CampaignSendInput-campaign.write_schedule` | `array` | `schedule_campaign` |
+| `selectSurvey` | `$em->campaigns->selectSurvey('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/select_survey` | - | `Campaign.CampaignSelectSurveyInput-campaign.write` | `Campaign.CampaignSelectSurveyOutput-campaign.read` | `select_campaign_survey` |
+| `sendNow` | `$em->campaigns->sendNow('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/send_now` | - | `Campaign.CampaignSendInput-campaign.write_send` | `array` | `send_campaign_now` |
+| `sendTest` | `$em->campaigns->sendTest('uuid', $body)` | `PUT` | `/campaigns/{uuid}/actions/send_test` | - | `Campaign.CampaignSendTestInput-campaign.write_send_test` | `array` | `send_campaign_test` |
+| `unschedule` | `$em->campaigns->unschedule('uuid')` | `PUT` | `/campaigns/{uuid}/actions/unschedule` | - | - | `array` | `unschedule_campaign` |
 | `createRevalidation` | `$em->campaigns->createRevalidation($body)` | `POST` | `/campaigns/revalidation` | - | `Campaign.CampaignRevalidationInput-campaign.write.create_campaign_revalidation` | `Campaign-campaign.read` | `create_campaign_revalidation` |
 | `createSurvey` | `$em->campaigns->createSurvey($body)` | `POST` | `/campaigns/survey` | - | `Campaign.CampaignSurveyInput-campaign.write.create_campaign_survey` | `Campaign-campaign.read_campaign.read.detail` | `create_campaign_survey` |
 | `createTestAbSender` | `$em->campaigns->createTestAbSender($body)` | `POST` | `/campaigns/test_ab/sender` | - | `Campaign.CampaignTestABSenderInput-campaign.write.test_ab_sender` | `Campaign-campaign.read` | `create_campaign_test_ab_sender` |
 | `createTestAbSubject` | `$em->campaigns->createTestAbSubject($body)` | `POST` | `/campaigns/test_ab/subject` | - | `Campaign.CampaignTestABSubjectInput-campaign.write.test_ab_subject` | `Campaign-campaign.read` | `create_campaign_test_ab_subject` |
 | `createTestAbTemplate` | `$em->campaigns->createTestAbTemplate($body)` | `POST` | `/campaigns/test_ab/template` | - | `Campaign.CampaignTestABTemplateInput-campaign.write.test_ab_template` | `Campaign-campaign.read` | `create_campaign_test_ab_template` |
+| `getReport` | `$em->campaigns->getReport('uuid')` | `GET` | `/campaigns/{uuid}/report` | - | - | `CampaignReport-campaign_report.read` | `get_campaign_report` |
 
 ### <a id="companies"></a>`companies`
 
@@ -566,6 +641,26 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `update` | `$em->companyAttributes->update('uuid', $body)` | `PUT` | `/company_attributes/{uuid}` | - | `CompanyAttribute.CompanyAttributeUpdateInput` | `CompanyAttribute-company_attribute.read` | `update_company_attribute` |
 | `archive` | `$em->companyAttributes->archive('uuid', $body)` | `PUT` | `/company_attributes/{uuid}/actions/archive` | - | `CompanyAttribute.CompanyAttributeVersionInput` | `CompanyAttribute-company_attribute.read` | `archive_company_attribute` |
 | `restore` | `$em->companyAttributes->restore('uuid', $body)` | `PUT` | `/company_attributes/{uuid}/actions/restore` | - | `CompanyAttribute.CompanyAttributeVersionInput` | `CompanyAttribute-company_attribute.read` | `restore_company_attribute` |
+
+### <a id="companyFilterFields"></a>`companyFilterFields`
+
+- Access: `$em->companyFilterFields`
+- API path: `/company_filter_fields`
+- Child resources: `suggestions`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->companyFilterFields->list($query)` | `GET` | `/company_filter_fields` | search?: string, category?: string | - | `Page<CompanyFilterField-company_filter_field.read>` | `list_company_filter_fields` |
+| `get` | `$em->companyFilterFields->get('fieldId')` | `GET` | `/company_filter_fields/{fieldId}` | - | - | `CompanyFilterField-company_filter_field.read` | `get_company_filter_field` |
+
+### <a id="companyFilterFields.suggestions"></a>`companyFilterFields.suggestions`
+
+- Access: `$em->companyFilterFields('fieldId')->suggestions`
+- API path: `/company_filter_fields/{fieldId}/suggestions`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->companyFilterFields('fieldId')->suggestions->list($query)` | `GET` | `/company_filter_fields/{fieldId}/suggestions` | - | - | `Page<CompanyFilterFieldSuggestion-company_filter_field_suggestion.read>` | `list_company_filter_field_suggestions` |
 
 ### <a id="companyIndustries"></a>`companyIndustries`
 
@@ -599,7 +694,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
 | `list` | `$em->contactFilterFields->list($query)` | `GET` | `/contact_filter_fields` | search?: string, category?: string, usable_in?: string | - | `Page<ContactFilterField-contact_filter_field.read>` | `list_contact_filter_fields` |
-| `get` | `$em->contactFilterFields->get('fieldId')` | `GET` | `/contact_filter_fields/{fieldId}` | - | - | `ContactFilterField-contact_filter_field.read` | `get_contact_filter_field` |
+| `get` | `$em->contactFilterFields->get('fieldId', usableIn: 'usableIn')` | `GET` | `/contact_filter_fields/{fieldId}` | usable_in?: string | - | `ContactFilterField-contact_filter_field.read` | `get_contact_filter_field` |
 
 ### <a id="contactFilterFields.suggestions"></a>`contactFilterFields.suggestions`
 
@@ -903,6 +998,22 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 |---|---|---|---|---|---|---|---|
 | `get` | `$em->emailSequences('uuid')->versions->get('revision')` | `GET` | `/email_sequences/{uuid}/versions/{revision}` | - | - | `EmailSequenceVersion-email_sequence_version.read` | `get_email_sequence_version` |
 
+### <a id="externalForms"></a>`externalForms`
+
+- Access: `$em->externalForms`
+- API path: `/external_forms`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->externalForms->list($query)` | `GET` | `/external_forms` | title?: string, page?: int, itemsPerPage?: int | - | `Page<ExternalForm-website.list>` | `list_external_forms` |
+| `create` | `$em->externalForms->create($body)` | `POST` | `/external_forms` | - | `ExternalForm.ExternalFormCreateInput` | `ExternalForm-website.list_website.detail` | `create_external_form` |
+| `get` | `$em->externalForms->get('uuid')` | `GET` | `/external_forms/{uuid}` | - | - | `ExternalForm-website.list_website.detail` | `get_external_form` |
+| `update` | `$em->externalForms->update('uuid', $body)` | `PUT` | `/external_forms/{uuid}` | - | `ExternalForm.ExternalFormUpdateInput` | `ExternalForm-website.list_website.detail` | `update_external_form` |
+| `delete` | `$em->externalForms->delete('uuid')` | `DELETE` | `/external_forms/{uuid}` | - | - | `void` | `delete_external_form` |
+| `activate` | `$em->externalForms->activate('uuid', $body)` | `PUT` | `/external_forms/{uuid}/actions/activate` | - | `ExternalForm.ExternalFormSampleInput` | `ExternalForm-website.list_website.detail_website.key` | `activate_external_form` |
+| `pause` | `$em->externalForms->pause('uuid', $body)` | `PUT` | `/external_forms/{uuid}/actions/pause` | - | `ExternalForm.ExternalFormRevisionInput` | `ExternalForm-website.list_website.detail` | `pause_external_form` |
+| `validate` | `$em->externalForms->validate('uuid', $body)` | `POST` | `/external_forms/{uuid}/actions/validate` | - | `ExternalForm.ExternalFormSampleInput` | `ExternalForm-website.sample` | `check_external_form` |
+
 ### <a id="files"></a>`files`
 
 - Access: `$em->files`
@@ -918,6 +1029,37 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `getContent` | `$em->files->getContent('uuid')` | `GET` | `/files/{uuid}/content` | - | - | `array` | `get_file_content` |
 | `getStorageUsage` | `$em->files->getStorageUsage()` | `GET` | `/files/storage_usage` | - | - | `FileStorageUsage-file_storage_usage.read` | `get_file_storage_usage` |
 | `updateContent` | `$em->files->updateContent('uuid')` | `PUT` | `/files/{uuid}/content` | - | - | `File-file.read` | `set_file_content` |
+
+### <a id="formSubmissions"></a>`formSubmissions`
+
+- Access: `$em->formSubmissions`
+- API path: `/form_submissions`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->formSubmissions->list($query)` | `GET` | `/form_submissions` | form?: string, contact?: string, source?: string, needs_review?: bool, search?: string, start?: string, end?: string, cursor[gt]?: string, itemsPerPage?: int | - | `Page<FormSubmission-submission.list>` | `list_form_submissions` |
+| `create` | `$em->formSubmissions->create($body)` | `POST` | `/form_submissions` | - | `FormSubmission.ExternalFormDeliveryInput` | `FormSubmission-delivery.read` | `create_form_submission` |
+| `get` | `$em->formSubmissions->get('uuid')` | `GET` | `/form_submissions/{uuid}` | - | - | `FormSubmission-submission.list_submission.read` | `get_form_submission` |
+| `linkContact` | `$em->formSubmissions->linkContact('uuid', $body)` | `POST` | `/form_submissions/{uuid}/actions/link_contact` | - | `FormSubmission.LinkFormSubmissionContactInput` | `FormSubmission-submission.list_submission.read` | `assign_form_submission_contact` |
+
+### <a id="inquiryForms"></a>`inquiryForms`
+
+- Access: `$em->inquiryForms`
+- API path: `/inquiry_forms`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->inquiryForms->list($query)` | `GET` | `/inquiry_forms` | title?: string, type?: string, status?: string, page?: int, itemsPerPage?: int | - | `Page<InquiryForm-inquiry.list>` | `list_inquiry_forms` |
+| `create` | `$em->inquiryForms->create($body)` | `POST` | `/inquiry_forms` | - | `InquiryForm.InquiryFormCreateInput` | `InquiryForm-inquiry.list_inquiry.read` | `create_inquiry_form` |
+| `get` | `$em->inquiryForms->get('uuid')` | `GET` | `/inquiry_forms/{uuid}` | - | - | `InquiryForm-inquiry.list_inquiry.read` | `get_inquiry_form` |
+| `update` | `$em->inquiryForms->update('uuid', $body)` | `PUT` | `/inquiry_forms/{uuid}` | - | `InquiryForm.InquiryFormUpdateInput` | `InquiryForm-inquiry.list_inquiry.read` | `update_inquiry_form` |
+| `delete` | `$em->inquiryForms->delete('uuid')` | `DELETE` | `/inquiry_forms/{uuid}` | - | - | `void` | `delete_inquiry_form` |
+| `duplicate` | `$em->inquiryForms->duplicate('uuid', $body)` | `POST` | `/inquiry_forms/{uuid}/actions/duplicate` | - | `InquiryForm.InquiryFormDuplicateInput` | `InquiryForm-inquiry.list_inquiry.read` | `duplicate_inquiry_form` |
+| `pause` | `$em->inquiryForms->pause('uuid')` | `PUT` | `/inquiry_forms/{uuid}/actions/pause` | - | - | `InquiryForm-inquiry.list_inquiry.read` | `pause_inquiry_form` |
+| `publish` | `$em->inquiryForms->publish('uuid')` | `PUT` | `/inquiry_forms/{uuid}/actions/publish` | - | - | `InquiryForm-inquiry.list_inquiry.read` | `publish_inquiry_form` |
+| `resume` | `$em->inquiryForms->resume('uuid')` | `PUT` | `/inquiry_forms/{uuid}/actions/resume` | - | - | `InquiryForm-inquiry.list_inquiry.read` | `resume_inquiry_form` |
+| `getStatistics` | `$em->inquiryForms->getStatistics('uuid', start: 'start', end: 'end')` | `GET` | `/inquiry_forms/{uuid}/statistics` | start: string, end: string | - | `InquiryFormStatistics-inquiry_statistics.read` | `get_inquiry_form_statistics` |
+| `updatePopupBehavior` | `$em->inquiryForms->updatePopupBehavior('uuid', $body)` | `PUT` | `/inquiry_forms/{uuid}/popup_behavior` | - | `InquiryForm.SubscriptionFormPopupBehaviorInput` | `InquiryForm-inquiry.list_inquiry.read` | `update_inquiry_form_popup_behavior` |
 
 ### <a id="invoices"></a>`invoices`
 
@@ -979,7 +1121,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `search` | `$em->members->search(email: 'email', status: 'status', phone: 'phone', smsStatus: 'smsStatus', emailOptInSource: 'emailOptInSource', smsOptInSource: 'smsOptInSource', source: 'source', groups: 'groups', suscriptionForm: 'suscriptionForm')` | `GET` | `/members/search` | email?: string, status?: string, phone?: string, sms_status?: string, email_opt_in_source?: string, sms_opt_in_source?: string, source?: string, groups?: string, suscription_form?: string | - | `Page<Member-member.read>` | `search_member` |
+| `search` | `$em->members->search(email: 'email', status: 'status', phone: 'phone', smsStatus: 'smsStatus', whatsappStatus: 'whatsappStatus', emailOptInSource: 'emailOptInSource', smsOptInSource: 'smsOptInSource', source: 'source', groups: 'groups', suscriptionForm: 'suscriptionForm')` | `GET` | `/members/search` | email?: string, status?: string, phone?: string, sms_status?: string, whatsapp_status?: string, email_opt_in_source?: string, sms_opt_in_source?: string, source?: string, groups?: string, suscription_form?: string | - | `Page<Member-member.read>` | `search_member` |
 
 ### <a id="mySubscription"></a>`mySubscription`
 
@@ -988,7 +1130,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `get` | `$em->mySubscription->get()` | `GET` | `/my_suscription` | - | - | `MySuscription-my_suscription.read` | `api_my_suscription_get` |
+| `get` | `$em->mySubscription->get()` | `GET` | `/my_suscription` | - | - | `MySuscription-my_suscription.read` | `get_plan_and_usage` |
 
 ### <a id="notes"></a>`notes`
 
@@ -1036,6 +1178,16 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `archive` | `$em->opportunityAttributes->archive('uuid', $body)` | `PUT` | `/opportunity_attributes/{uuid}/actions/archive` | - | `OpportunityAttribute.OpportunityAttributeVersionInput` | `OpportunityAttribute-opportunity_attribute.read` | `archive_opportunity_attribute` |
 | `restore` | `$em->opportunityAttributes->restore('uuid', $body)` | `PUT` | `/opportunity_attributes/{uuid}/actions/restore` | - | `OpportunityAttribute.OpportunityAttributeVersionInput` | `OpportunityAttribute-opportunity_attribute.read` | `restore_opportunity_attribute` |
 
+### <a id="opportunityFilterFields"></a>`opportunityFilterFields`
+
+- Access: `$em->opportunityFilterFields`
+- API path: `/opportunity_filter_fields`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->opportunityFilterFields->list($query)` | `GET` | `/opportunity_filter_fields` | search?: string | - | `Page<OpportunityFilterField-opportunity_filter_field.read>` | `list_opportunity_filter_fields` |
+| `get` | `$em->opportunityFilterFields->get('fieldId')` | `GET` | `/opportunity_filter_fields/{fieldId}` | - | - | `OpportunityFilterField-opportunity_filter_field.read` | `get_opportunity_filter_field` |
+
 ### <a id="pipelines"></a>`pipelines`
 
 - Access: `$em->pipelines`
@@ -1054,6 +1206,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `reorderLossReasons` | `$em->pipelines->reorderLossReasons('uuid', $body)` | `PUT` | `/pipelines/{uuid}/actions/reorder_loss_reasons` | - | `Pipeline.PipelineLossReasonsOrderInput` | `Pipeline-pipeline.list_pipeline.detail` | `reorder_pipeline_loss_reasons` |
 | `reorderStages` | `$em->pipelines->reorderStages('uuid', $body)` | `PUT` | `/pipelines/{uuid}/actions/reorder_stages` | - | `Pipeline.PipelineStagesOrderInput` | `Pipeline-pipeline.list_pipeline.detail` | `reorder_pipeline_stages` |
 | `setInitialStage` | `$em->pipelines->setInitialStage('uuid', $body)` | `PUT` | `/pipelines/{uuid}/actions/set_initial_stage` | - | `Pipeline.PipelineInitialStageInput` | `Pipeline-pipeline.list_pipeline.detail` | `set_pipeline_initial_stage` |
+| `getSummary` | `$em->pipelines->getSummary('uuid')` | `GET` | `/pipelines/{uuid}/summary` | - | - | `PipelineSummary-pipeline_summary.read` | `get_pipeline_summary` |
 
 ### <a id="pipelines.lossReasons"></a>`pipelines.lossReasons`
 
@@ -1094,7 +1247,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->senderDomains->list($query)` | `GET` | `/sender_domains` | page?: int, itemsPerPage?: int | - | `Page<SenderDomain-sender_domain.read>` | `list_sender_domains` |
+| `list` | `$em->senderDomains->list($query)` | `GET` | `/sender_domains` | page?: int, itemsPerPage?: int, order[created_at]?: string, order[updated_at]?: string, order[domain]?: string | - | `Page<SenderDomain-sender_domain.read>` | `list_sender_domains` |
 | `create` | `$em->senderDomains->create($body)` | `POST` | `/sender_domains` | - | `SenderDomain-sender_domain.write` | `SenderDomain-sender_domain.read` | `create_sender_domain` |
 | `get` | `$em->senderDomains->get('uuid')` | `GET` | `/sender_domains/{uuid}` | - | - | `SenderDomain-sender_domain.read` | `get_sender_domain` |
 | `delete` | `$em->senderDomains->delete('uuid')` | `DELETE` | `/sender_domains/{uuid}` | - | - | `void` | `delete_sender_domain` |
@@ -1130,7 +1283,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->smsCampaigns->list($query)` | `GET` | `/sms_campaigns` | page?: int, itemsPerPage?: int, title?: string, status?: string, type?: string, hash?: string, audience?: string | - | `Page<SmsCampaign-campaign.read>` | `list_sms_campaigns` |
+| `list` | `$em->smsCampaigns->list($query)` | `GET` | `/sms_campaigns` | page?: int, itemsPerPage?: int, title?: string, status?: string, type?: string, hash?: string, audience?: string, order[created_at]?: string, order[updated_at]?: string, order[status]?: string, order[started_at]?: string, order[finished_at]?: string | - | `Page<SmsCampaign-campaign.read>` | `list_sms_campaigns` |
 | `create` | `$em->smsCampaigns->create($body)` | `POST` | `/sms_campaigns` | - | `SmsCampaign.CampaignSmsInput-campaign.write.sms` | `SmsCampaign-campaign.read` | `create_sms_campaign` |
 | `get` | `$em->smsCampaigns->get('uuid')` | `GET` | `/sms_campaigns/{uuid}` | - | - | `SmsCampaign-campaign.read_campaign.read.detail` | `get_sms_campaign` |
 | `update` | `$em->smsCampaigns->update('uuid', $body)` | `PUT` | `/sms_campaigns/{uuid}` | - | `SmsCampaign.CampaignSmsInput-campaign.write.sms` | `SmsCampaign-campaign.read` | `update_sms_campaign` |
@@ -1186,7 +1339,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->stores('storeResourceId')->customers->list($query)` | `GET` | `/stores/{storeResourceId}/customers` | page?: int, itemsPerPage?: int, email?: string, company?: string, firstname?: string, lastname?: string, phone?: string | - | `Page<Customer-customer.read>` | `list_store_customers` |
+| `list` | `$em->stores('storeResourceId')->customers->list($query)` | `GET` | `/stores/{storeResourceId}/customers` | page?: int, itemsPerPage?: int, email?: string, company?: string, firstname?: string, lastname?: string, phone?: string, order[created_at]?: string, order[updated_at]?: string, order[email]?: string, order[firstname]?: string, order[lastname]?: string, order[company]?: string | - | `Page<Customer-customer.read>` | `list_store_customers` |
 | `create` | `$em->stores('storeResourceId')->customers->create($body, disableDoubleOptIn: true, disableWelcomeEmail: true, disableSmsDoubleOptIn: true)` | `POST` | `/stores/{storeResourceId}/customers` | disable_double_opt_in?: bool, disable_welcome_email?: bool, disable_sms_double_opt_in?: bool | `Customer-customer.create` | `Customer-customer.read` | `create_store_customer` |
 | `get` | `$em->stores('storeResourceId')->customers->get('resourceId')` | `GET` | `/stores/{storeResourceId}/customers/{resourceId}` | - | - | `Customer-customer.read` | `get_store_customer` |
 | `update` | `$em->stores('storeResourceId')->customers->update('resourceId', $body)` | `PUT` | `/stores/{storeResourceId}/customers/{resourceId}` | - | `Customer-customer.update` | `Customer-customer.read` | `update_store_customer` |
@@ -1199,7 +1352,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->stores('storeResourceId')->orders->list($query)` | `GET` | `/stores/{storeResourceId}/orders` | page?: int, itemsPerPage?: int | - | `Page<Order-order.read>` | `list_store_orders` |
+| `list` | `$em->stores('storeResourceId')->orders->list($query)` | `GET` | `/stores/{storeResourceId}/orders` | page?: int, itemsPerPage?: int, order[created_at]?: string, order[updated_at]?: string, order[order_total]?: string, order[status]?: string, order[order_number]?: string | - | `Page<Order-order.read>` | `list_store_orders` |
 | `create` | `$em->stores('storeResourceId')->orders->create($body)` | `POST` | `/stores/{storeResourceId}/orders` | - | `Order-order.create` | `Order-order.read` | `create_store_order` |
 | `get` | `$em->stores('storeResourceId')->orders->get('resourceId')` | `GET` | `/stores/{storeResourceId}/orders/{resourceId}` | - | - | `Order-order.read` | `get_store_order` |
 | `update` | `$em->stores('storeResourceId')->orders->update('resourceId', $body)` | `PUT` | `/stores/{storeResourceId}/orders/{resourceId}` | - | `Order-order.update` | `Order-order.read` | `update_store_order` |
@@ -1237,6 +1390,35 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `get` | `$em->stores('storeResourceId')->products('productResourceId')->variants->get('resourceId')` | `GET` | `/stores/{storeResourceId}/products/{productResourceId}/variants/{resourceId}` | - | - | `Variant-variant.read` | `get_product_variant` |
 | `update` | `$em->stores('storeResourceId')->products('productResourceId')->variants->update('resourceId', $body)` | `PUT` | `/stores/{storeResourceId}/products/{productResourceId}/variants/{resourceId}` | - | `Variant-variant.update` | `Variant-variant.read` | `update_product_variant` |
 | `delete` | `$em->stores('storeResourceId')->products('productResourceId')->variants->delete('resourceId')` | `DELETE` | `/stores/{storeResourceId}/products/{productResourceId}/variants/{resourceId}` | - | - | `void` | `delete_product_variant` |
+
+### <a id="subscriptionForms"></a>`subscriptionForms`
+
+- Access: `$em->subscriptionForms`
+- API path: `/subscription_forms`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->subscriptionForms->list($query)` | `GET` | `/subscription_forms` | title?: string, audience?: string, status?: string, type?: string, channel?: string, order[title]?: string, order[type]?: string, order[audience_name]?: string, order[created_at]?: string, order[updated_at]?: string, page?: int, itemsPerPage?: int | - | `Page<SubscriptionForm-subscription_form.list>` | `list_subscription_forms` |
+| `create` | `$em->subscriptionForms->create($body)` | `POST` | `/subscription_forms` | - | `SubscriptionForm.SubscriptionFormCreateInput` | `SubscriptionForm-subscription_form.read` | `create_subscription_form` |
+| `get` | `$em->subscriptionForms->get('uuid')` | `GET` | `/subscription_forms/{uuid}` | - | - | `SubscriptionForm-subscription_form.read` | `get_subscription_form` |
+| `update` | `$em->subscriptionForms->update('uuid', $body)` | `PUT` | `/subscription_forms/{uuid}` | - | `SubscriptionForm.SubscriptionFormUpdateInput` | `SubscriptionForm-subscription_form.read` | `update_subscription_form` |
+| `delete` | `$em->subscriptionForms->delete('uuid')` | `DELETE` | `/subscription_forms/{uuid}` | - | - | `void` | `delete_subscription_form` |
+| `convert` | `$em->subscriptionForms->convert('uuid')` | `PUT` | `/subscription_forms/{uuid}/actions/convert` | - | - | `SubscriptionForm-subscription_form.read` | `convert_subscription_form` |
+| `duplicate` | `$em->subscriptionForms->duplicate('uuid', $body)` | `POST` | `/subscription_forms/{uuid}/actions/duplicate` | - | `SubscriptionForm.SubscriptionFormDuplicateInput` | `SubscriptionForm-subscription_form.read` | `duplicate_subscription_form` |
+| `pause` | `$em->subscriptionForms->pause('uuid')` | `PUT` | `/subscription_forms/{uuid}/actions/pause` | - | - | `SubscriptionForm-subscription_form.read` | `pause_subscription_form` |
+| `publish` | `$em->subscriptionForms->publish('uuid')` | `PUT` | `/subscription_forms/{uuid}/actions/publish` | - | - | `SubscriptionForm-subscription_form.read` | `publish_subscription_form` |
+| `resume` | `$em->subscriptionForms->resume('uuid')` | `PUT` | `/subscription_forms/{uuid}/actions/resume` | - | - | `SubscriptionForm-subscription_form.read` | `resume_subscription_form` |
+| `getStatistics` | `$em->subscriptionForms->getStatistics('uuid', start: 'start', end: 'end')` | `GET` | `/subscription_forms/{uuid}/statistics` | start: string, end: string | - | `SubscriptionFormStatistics-subscription_form_statistics.read` | `get_subscription_form_statistics` |
+| `updatePopupBehavior` | `$em->subscriptionForms->updatePopupBehavior('uuid', $body)` | `PUT` | `/subscription_forms/{uuid}/popup_behavior` | - | `SubscriptionForm.SubscriptionFormPopupBehaviorInput` | `SubscriptionForm-subscription_form.read` | `update_subscription_form_popup_behavior` |
+
+### <a id="subscriptionFormTemplates"></a>`subscriptionFormTemplates`
+
+- Access: `$em->subscriptionFormTemplates`
+- API path: `/subscription_form_templates`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->subscriptionFormTemplates->list($query)` | `GET` | `/subscription_form_templates` | audience: string, type: string, channels[]: string[], locale?: string | - | `Page<SubscriptionFormTemplate-subscription_form_template.read>` | `list_subscription_form_templates` |
 
 ### <a id="support"></a>`support`
 
@@ -1280,14 +1462,15 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->templates->list($query)` | `GET` | `/templates` | page?: int, itemsPerPage?: int, title?: string, type?: string | - | `Page<Template-template.read>` | `list_templates` |
+| `list` | `$em->templates->list($query)` | `GET` | `/templates` | page?: int, itemsPerPage?: int, title?: string, type?: string, order[created_at]?: string, order[updated_at]?: string, order[title]?: string | - | `Page<Template-template.read>` | `list_templates` |
 | `create` | `$em->templates->create($body)` | `POST` | `/templates` | - | `Template-template.write` | `Template-template.read` | `create_template` |
 | `get` | `$em->templates->get('uuid')` | `GET` | `/templates/{uuid}` | - | - | `Template-template.read_template.read.detail` | `get_template` |
 | `update` | `$em->templates->update('uuid', $body)` | `PUT` | `/templates/{uuid}` | - | `Template-template.write.update_template` | `Template-template.read` | `update_template` |
 | `delete` | `$em->templates->delete('uuid')` | `DELETE` | `/templates/{uuid}` | - | - | `void` | `delete_template` |
 | `fromBeeSession` | `$em->templates->fromBeeSession($body)` | `POST` | `/templates/actions/from_bee_session` | - | `Template.CreateTemplateFromBeeSessionInput-template.write_from_bee_session` | `Template-template.read` | `create_template_from_bee_session` |
 | `regenerateSimpleJson` | `$em->templates->regenerateSimpleJson('uuid')` | `POST` | `/templates/{uuid}/actions/regenerate_simple_json` | - | - | `Template-template.read` | `regenerate_template_simple_json` |
-| `sendTest` | `$em->templates->sendTest('uuid', $body)` | `PUT` | `/templates/{uuid}/actions/send_test` | - | `Template.TemplateSendTestInput-template.write_send_test` | `array` | `template_send_test` |
+| `sendTest` | `$em->templates->sendTest('uuid', $body)` | `PUT` | `/templates/{uuid}/actions/send_test` | - | `Template.TemplateSendTestInput-template.write_send_test` | `array` | `send_template_test` |
+| `getPreview` | `$em->templates->getPreview('uuid', device: 'device')` | `GET` | `/templates/{uuid}/preview` | device?: string | - | `TemplatePreview-template_preview.read` | `get_template_preview` |
 
 ### <a id="templatesSchema"></a>`templatesSchema`
 
@@ -1358,7 +1541,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->webhookConfigs->list($query)` | `GET` | `/webhooks` | page?: int, itemsPerPage?: int, audience?: string | - | `Page<Webhook-webhook.read>` | `list_webhooks` |
+| `list` | `$em->webhookConfigs->list($query)` | `GET` | `/webhooks` | page?: int, itemsPerPage?: int, audience?: string, order[created_at]?: string, order[updated_at]?: string | - | `Page<Webhook-webhook.read>` | `list_webhooks` |
 | `create` | `$em->webhookConfigs->create($body)` | `POST` | `/webhooks` | - | `Webhook-webhook.write.create_webhook` | `Webhook-webhook.read` | `create_webhook` |
 | `get` | `$em->webhookConfigs->get('uuid')` | `GET` | `/webhooks/{uuid}` | - | - | `Webhook-webhook.read` | `get_webhook` |
 | `update` | `$em->webhookConfigs->update('uuid', $body)` | `PUT` | `/webhooks/{uuid}` | - | `Webhook-webhook.write` | `Webhook-webhook.read` | `update_webhook` |
@@ -1371,7 +1554,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->webhookConfigs('webhookUuid')->webhookEvents->list($query)` | `GET` | `/webhooks/{webhookUuid}/webhook_events` | page?: int, itemsPerPage?: int, event_type?: string | - | `Page<WebhookEvent-webhook_event.read>` | `list_webhook_events` |
+| `list` | `$em->webhookConfigs('webhookUuid')->webhookEvents->list($query)` | `GET` | `/webhooks/{webhookUuid}/webhook_events` | page?: int, itemsPerPage?: int, event_type?: string, order[created_at]?: string, order[updated_at]?: string, order[event_type]?: string | - | `Page<WebhookEvent-webhook_event.read>` | `list_webhook_events` |
 | `get` | `$em->webhookConfigs('webhookUuid')->webhookEvents->get('uuid')` | `GET` | `/webhooks/{webhookUuid}/webhook_events/{uuid}` | - | - | `WebhookEvent-webhook_event.read` | `get_webhook_event` |
 
 ### <a id="webhookConfigs.webhookRequests"></a>`webhookConfigs.webhookRequests`
@@ -1381,6 +1564,62 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `$em->webhookConfigs('webhookUuid')->webhookRequests->list($query)` | `GET` | `/webhooks/{webhookUuid}/webhook_requests` | page?: int, itemsPerPage?: int | - | `Page<WebhookRequest-webhook_request.read>` | `list_webhook_requests` |
+| `list` | `$em->webhookConfigs('webhookUuid')->webhookRequests->list($query)` | `GET` | `/webhooks/{webhookUuid}/webhook_requests` | page?: int, itemsPerPage?: int, order[created_at]?: string, order[updated_at]?: string, order[successful]?: string | - | `Page<WebhookRequest-webhook_request.read>` | `list_webhook_requests` |
 | `get` | `$em->webhookConfigs('webhookUuid')->webhookRequests->get('uuid')` | `GET` | `/webhooks/{webhookUuid}/webhook_requests/{uuid}` | - | - | `WebhookRequest-webhook_request.read` | `get_webhook_request` |
+
+### <a id="workflowAnswerFields"></a>`workflowAnswerFields`
+
+- Access: `$em->workflowAnswerFields`
+- API path: `/workflow_answer_fields`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->workflowAnswerFields->list($query)` | `GET` | `/workflow_answer_fields` | audience: string, form?: string | - | `Page<WorkflowAnswerField-workflow_answer_field.read>` | `list_workflow_answer_fields` |
+
+### <a id="workflowPieces"></a>`workflowPieces`
+
+- Access: `$em->workflowPieces`
+- API path: `/workflow_pieces`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->workflowPieces->list($query)` | `GET` | `/workflow_pieces` | - | - | `Page<WorkflowPiece-workflow_piece.read>` | `list_workflow_pieces` |
+
+### <a id="workflowRecordFilterFields"></a>`workflowRecordFilterFields`
+
+- Access: `$em->workflowRecordFilterFields`
+- API path: `/workflow_record_filter_fields`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->workflowRecordFilterFields->list($query)` | `GET` | `/workflow_record_filter_fields` | type: string | - | `Page<WorkflowRecordFilterField-workflow_record_filter_field.read>` | `list_workflow_record_filter_fields` |
+
+### <a id="workflows"></a>`workflows`
+
+- Access: `$em->workflows`
+- API path: `/workflows`
+- Child resources: `executions`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->workflows->list($query)` | `GET` | `/workflows` | search?: string, status?: string, display_status?: string, entry_state?: string, execution_state?: string, needs_attention?: bool, page?: int, itemsPerPage?: int | - | `Page<Workflow-workflow.list>` | `list_workflows` |
+| `create` | `$em->workflows->create($body)` | `POST` | `/workflows` | - | `Workflow.WorkflowCreateInput` | `Workflow-workflow.read_workflow.validation` | `create_workflow` |
+| `get` | `$em->workflows->get('uuid')` | `GET` | `/workflows/{uuid}` | - | - | `Workflow-workflow.read` | `get_workflow` |
+| `update` | `$em->workflows->update('uuid', $body)` | `PUT` | `/workflows/{uuid}` | - | `Workflow.WorkflowUpdateInput` | `Workflow-workflow.read_workflow.validation` | `update_workflow` |
+| `delete` | `$em->workflows->delete('uuid')` | `DELETE` | `/workflows/{uuid}` | - | - | `void` | `delete_workflow` |
+| `pause` | `$em->workflows->pause('uuid')` | `POST` | `/workflows/{uuid}/actions/pause` | - | - | `Workflow-workflow.read` | `pause_workflow` |
+| `publish` | `$em->workflows->publish('uuid', $body)` | `POST` | `/workflows/{uuid}/actions/publish` | - | `Workflow.WorkflowPublishInput` | `Workflow-workflow.read` | `publish_workflow` |
+| `resume` | `$em->workflows->resume('uuid')` | `POST` | `/workflows/{uuid}/actions/resume` | - | - | `Workflow-workflow.read` | `resume_workflow` |
+| `getValidation` | `$em->workflows->getValidation('uuid')` | `GET` | `/workflows/{uuid}/validation` | - | - | `WorkflowValidation-workflow_validation.read` | `get_workflow_validation` |
+| `updateEntryState` | `$em->workflows->updateEntryState('uuid', $body)` | `PUT` | `/workflows/{uuid}/entry_state` | - | `Workflow.WorkflowEntryStateInput` | `Workflow-workflow.read` | `set_workflow_entry_state` |
+
+### <a id="workflows.executions"></a>`workflows.executions`
+
+- Access: `$em->workflows('uuid')->executions`
+- API path: `/workflows/{uuid}/executions`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `list` | `$em->workflows('uuid')->executions->list($query)` | `GET` | `/workflows/{uuid}/executions` | state?: string, revision?: int, subject_type?: string, subject_uuid?: string, search?: string, created_from?: string, created_before?: string, itemsPerPage?: int, cursor[gt]?: string | - | `Page<WorkflowExecution-workflow_execution.list>` | `list_workflow_executions` |
+| `get` | `$em->workflows('uuid')->executions->get('executionUuid')` | `GET` | `/workflows/{uuid}/executions/{executionUuid}` | - | - | `WorkflowExecution-workflow_execution.read` | `get_workflow_execution` |
 

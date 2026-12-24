@@ -41,6 +41,7 @@ final class Opportunity
         public readonly ?string $uuid = null,
         /** @var array<string,mixed>|null */
         public readonly ?array $value = null,
+        public readonly ?string $primary_contact = null,
     ) {
     }
 
@@ -71,6 +72,7 @@ final class Opportunity
             updated_at: isset($data['updated_at']) ? new \DateTimeImmutable($data['updated_at']) : null,
             uuid: $data['uuid'] ?? null,
             value: $data['value'] ?? null,
+            primary_contact: $data['primary_contact'] ?? null,
         );
     }
 
@@ -101,6 +103,7 @@ final class Opportunity
             'updated_at' => $this->updated_at?->format(\DateTimeInterface::ATOM),
             'uuid' => $this->uuid,
             'value' => $this->value,
+            'primary_contact' => $this->primary_contact,
         ];
     }
 
@@ -130,6 +133,7 @@ final class Opportunity
             updated_at: array_key_exists('updated_at', $fields) ? $fields['updated_at'] : $this->updated_at,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
             value: array_key_exists('value', $fields) ? $fields['value'] : $this->value,
+            primary_contact: array_key_exists('primary_contact', $fields) ? $fields['primary_contact'] : $this->primary_contact,
         );
     }
 }

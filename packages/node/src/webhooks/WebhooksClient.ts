@@ -1,5 +1,5 @@
 import { verifyWebhookSignature } from "./verify.js";
-import { parseWebhookEvent, type WebhookEvent } from "./parse.js";
+import { parseWebhookBatch, parseWebhookEvent, type WebhookEvent } from "./parse.js";
 import type { EasymailingEvent } from "../telemetry/events.js";
 
 /**
@@ -60,5 +60,9 @@ export class WebhooksClient {
    */
   parse<T = unknown>(payload: string): WebhookEvent<T> {
     return parseWebhookEvent<T>(payload);
+  }
+
+  parseBatch<T = unknown>(payload: string): WebhookEvent<T>[] {
+    return parseWebhookBatch<T>(payload);
   }
 }

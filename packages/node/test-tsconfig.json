@@ -7,5 +7,6 @@
     "rootDir": ".",
     "sourceMap": false
   },
-  "include": ["src/**/*", "test/generated/typecheck-samples.ts"]
+  "include": ["src/**/*"],
+  "files": ["test/generated/typecheck-samples.ts"]
 }

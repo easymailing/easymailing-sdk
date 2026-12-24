@@ -24,6 +24,7 @@ final class OpportunityAttribute_jsonld_opportunity_attribute_read
         public readonly ?\Easymailing\Sdk\Generated\Enum\OpportunityAttributeType $type = null,
         public readonly ?string $uuid = null,
         public readonly ?int $version = null,
+        public readonly ?string $formula = null,
     ) {
     }
 
@@ -44,6 +45,7 @@ final class OpportunityAttribute_jsonld_opportunity_attribute_read
             type: isset($data['type']) ? \Easymailing\Sdk\Generated\Enum\OpportunityAttributeType::from($data['type']) : null,
             uuid: $data['uuid'] ?? null,
             version: $data['version'] ?? null,
+            formula: $data['formula'] ?? null,
         );
     }
 
@@ -64,6 +66,7 @@ final class OpportunityAttribute_jsonld_opportunity_attribute_read
             'type' => $this->type?->value,
             'uuid' => $this->uuid,
             'version' => $this->version,
+            'formula' => $this->formula,
         ];
     }
 
@@ -83,6 +86,7 @@ final class OpportunityAttribute_jsonld_opportunity_attribute_read
             type: array_key_exists('type', $fields) ? $fields['type'] : $this->type,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
             version: array_key_exists('version', $fields) ? $fields['version'] : $this->version,
+            formula: array_key_exists('formula', $fields) ? $fields['formula'] : $this->formula,
         );
     }
 }

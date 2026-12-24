@@ -59,7 +59,7 @@ export interface EasymailingOptions {
 export interface RequestArgs {
   method: HttpMethod;
   path: string;
-  query?: Record<string, string | number | boolean>;
+  query?: Record<string, string | number | boolean | readonly string[]>;
   body?: unknown;
   headers?: Record<string, string>;
   /**
@@ -317,7 +317,7 @@ export class Easymailing {
 
   private buildUrl(
     path: string,
-    query: Record<string, string | number | boolean> | undefined,
+    query: RequestArgs["query"],
   ): string {
     // Normalize path: ensure single leading slash, collapse any "//" run after.
     let cleanPath = path.startsWith("/") ? path : `/${path}`;
@@ -340,10 +340,14 @@ export class Easymailing {
     const params = new URLSearchParams(existingQs);
     if (query) {
       for (const [k, v] of Object.entries(query)) {
-        // Booleans serialize as "true"/"false" for parity with PHP (which we normalize
-        // explicitly below). Numbers via String(). Strings as-is.
-        const serialized = typeof v === "boolean" ? (v ? "true" : "false") : String(v);
-        params.set(k, serialized);
+        if (v === undefined) continue;
+        // The API already names multi-value parameters with brackets, e.g. channels[].
+        if (Array.isArray(v)) {
+          params.delete(k);
+          for (const value of v) params.append(k, value);
+        } else {
+          params.set(k, String(v));
+        }
       }
     }
     return `${this.baseUrl}${encodedPath}?${params.toString()}`;

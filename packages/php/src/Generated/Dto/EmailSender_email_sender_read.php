@@ -18,6 +18,7 @@ final class EmailSender_email_sender_read
         /** @var list<array<string,mixed>>|null */
         public readonly ?array $signatures = null,
         public readonly ?string $uuid = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\ConnectedAccountProvider $provider = null,
     ) {
     }
 
@@ -32,6 +33,7 @@ final class EmailSender_email_sender_read
             owned: $data['owned'] ?? null,
             signatures: $data['signatures'] ?? null,
             uuid: $data['uuid'] ?? null,
+            provider: isset($data['provider']) ? \Easymailing\Sdk\Generated\Enum\ConnectedAccountProvider::from($data['provider']) : null,
         );
     }
 
@@ -46,6 +48,7 @@ final class EmailSender_email_sender_read
             'owned' => $this->owned,
             'signatures' => $this->signatures,
             'uuid' => $this->uuid,
+            'provider' => $this->provider?->value,
         ];
     }
 
@@ -59,6 +62,7 @@ final class EmailSender_email_sender_read
             owned: array_key_exists('owned', $fields) ? $fields['owned'] : $this->owned,
             signatures: array_key_exists('signatures', $fields) ? $fields['signatures'] : $this->signatures,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            provider: array_key_exists('provider', $fields) ? $fields['provider'] : $this->provider,
         );
     }
 }

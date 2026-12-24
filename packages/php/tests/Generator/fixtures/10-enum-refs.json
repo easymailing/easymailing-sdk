@@ -4,22 +4,22 @@
   "paths": {},
   "components": {
     "schemas": {
-      "Status": {
+      "FixtureStatus": {
         "type": "string",
         "enum": ["active", "paused"]
       },
-      "Priority": {
+      "FixturePriority": {
         "type": "integer",
         "enum": [1, 2, 3]
       },
-      "Task": {
+      "FixtureTask": {
         "type": "object",
         "required": ["uuid", "status"],
         "properties": {
           "uuid": { "type": "string" },
-          "status": { "$ref": "#/components/schemas/Status" },
-          "priority": { "$ref": "#/components/schemas/Priority" },
-          "history": { "type": "array", "items": { "$ref": "#/components/schemas/Status" } }
+          "status": { "$ref": "#/components/schemas/FixtureStatus" },
+          "priority": { "$ref": "#/components/schemas/FixturePriority" },
+          "history": { "type": "array", "items": { "$ref": "#/components/schemas/FixtureStatus" } }
         }
       }
     }

@@ -14,4 +14,5 @@ enum ActivityChannel: string
     case Web = 'web';
     case Phone = 'phone';
     case Meeting = 'meeting';
+    case Whatsapp = 'whatsapp';
 }

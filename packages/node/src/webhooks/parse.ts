@@ -9,7 +9,7 @@ import type { TypedWebhookEvent } from "../generated/webhook-events.js";
  * can pass their own `T`.
  */
 export interface WebhookEventBase<T = unknown> {
-  /** Discriminator. Format is "domain.entity.action" (dot-separated). */
+  /** Discriminator, e.g. "crm_opportunity_created". */
   event_type: string;
   /** Webhook config UUID — present when the event was dispatched via a configured webhook. */
   webhook_id?: string;
@@ -42,7 +42,7 @@ export type KnownWebhookEvent =
  * - Invalid JSON
  * - Non-object root
  * - Missing/non-string `event_type`
- * - Missing `data` (we accept any shape, but the key must be present)
+ * - Missing both `event_data` and the earlier `data` key
  *
  * Callers should ALWAYS verify the signature first (`em.webhooks.verify()`)
  * before parsing — this function trusts the input.
@@ -50,12 +50,27 @@ export type KnownWebhookEvent =
 export function parseWebhookEvent(payload: string): TypedWebhookEvent;
 export function parseWebhookEvent<T>(payload: string): WebhookEventBase<T>;
 export function parseWebhookEvent<T = unknown>(payload: string): WebhookEventBase<T> {
-  let parsed: unknown;
+  return readEvent<T>(payload, decode(payload));
+}
+
+/** Parse a complete delivery after verifying the signature on the original body. */
+export function parseWebhookBatch<T = unknown>(payload: string): WebhookEventBase<T>[] {
+  const items = decode(payload);
+  if (!Array.isArray(items) || items.length < 1 || items.length > 100) {
+    throw new MalformedWebhookError("Expected a batch of 1 to 100 webhook events", payload);
+  }
+  return items.map((item) => readEvent<T>(payload, item));
+}
+
+function decode(payload: string): unknown {
   try {
-    parsed = JSON.parse(payload);
+    return JSON.parse(payload);
   } catch (err) {
     throw new MalformedWebhookError("Webhook payload is not valid JSON", payload, err);
   }
+}
+
+function readEvent<T>(payload: string, parsed: unknown): WebhookEventBase<T> {
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new MalformedWebhookError(
       `Webhook payload must be a JSON object, got ${parsed === null ? "null" : typeof parsed}`,
@@ -66,8 +81,11 @@ export function parseWebhookEvent<T = unknown>(payload: string): WebhookEventBas
   if (typeof obj.event_type !== "string") {
     throw new MalformedWebhookError("Webhook payload is missing event_type", payload);
   }
-  if (!("data" in obj)) {
-    throw new MalformedWebhookError("Webhook payload is missing data", payload);
+  if (!Object.hasOwn(obj, "data")) {
+    if (!Object.hasOwn(obj, "event_data")) {
+      throw new MalformedWebhookError("Webhook payload is missing data or event_data", payload);
+    }
+    obj.data = obj.event_data;
   }
   return obj as WebhookEventBase<T>;
 }

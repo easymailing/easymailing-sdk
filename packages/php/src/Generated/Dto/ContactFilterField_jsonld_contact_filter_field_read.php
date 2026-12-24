@@ -26,6 +26,7 @@ final class ContactFilterField_jsonld_contact_filter_field_read
         /** @var list<string>|null */
         public readonly ?array $usable_in = null,
         public readonly ?string $uuid = null,
+        public readonly ?string $audience = null,
     ) {
     }
 
@@ -45,6 +46,7 @@ final class ContactFilterField_jsonld_contact_filter_field_read
             type: $data['type'] ?? null,
             usable_in: $data['usable_in'] ?? null,
             uuid: $data['uuid'] ?? null,
+            audience: $data['audience'] ?? null,
         );
     }
 
@@ -64,6 +66,7 @@ final class ContactFilterField_jsonld_contact_filter_field_read
             'type' => $this->type,
             'usable_in' => $this->usable_in,
             'uuid' => $this->uuid,
+            'audience' => $this->audience,
         ];
     }
 
@@ -82,6 +85,7 @@ final class ContactFilterField_jsonld_contact_filter_field_read
             type: array_key_exists('type', $fields) ? $fields['type'] : $this->type,
             usable_in: array_key_exists('usable_in', $fields) ? $fields['usable_in'] : $this->usable_in,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            audience: array_key_exists('audience', $fields) ? $fields['audience'] : $this->audience,
         );
     }
 }

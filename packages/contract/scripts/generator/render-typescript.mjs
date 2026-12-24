@@ -195,14 +195,22 @@ function renderTsMethod(method, resource) {
     ...localPathParams.map((param) => `${paramName(param)}: string`),
   ];
   if (method.requestSchema) params.push(`body: ${schemaType(method.requestSchema)}`);
-  if (method.queryParams.length > 0 || method.kind === "list") params.push(`query?: ${queryType(method)}`);
+  const hasQuery = method.queryParams.length > 0 || method.kind === "list";
+  if (hasQuery) {
+    const optional = method.queryParams.some((param) => param.required) ? "" : "?";
+    params.push(`query${optional}: ${queryType(method)}`);
+  }
 
   const requestLines = [
     `method: "${method.httpMethod}",`,
     `path: pathWithParams("${method.pathTemplate}", ${renderParamMap(method, resource, localPathParams)}),`,
     `pathTemplate: "${method.pathTemplate}",`,
   ];
-  if (method.queryParams.length > 0 || method.kind === "list") requestLines.push(`query: query as ${QUERY_TYPE} | undefined,`);
+  if (hasQuery) {
+    requestLines.push(method.queryParams.some((param) => param.type === "string[]")
+      ? "query,"
+      : `query: query as ${QUERY_TYPE} | undefined,`);
+  }
   if (method.requestSchema) requestLines.push("body,");
 
   const dataType = method.responseSchema ? schemaType(method.responseSchema) : "unknown";

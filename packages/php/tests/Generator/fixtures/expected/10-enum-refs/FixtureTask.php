@@ -7,13 +7,13 @@ declare(strict_types=1);
 
 namespace Easymailing\Sdk\Generated\Dto;
 
-final class Task
+final class FixtureTask
 {
     public function __construct(
         public readonly string $uuid,
-        public readonly \Easymailing\Sdk\Generated\Enum\Status $status,
-        public readonly ?\Easymailing\Sdk\Generated\Enum\Priority $priority = null,
-        /** @var list<\Easymailing\Sdk\Generated\Enum\Status>|null */
+        public readonly \Easymailing\Sdk\Generated\Enum\FixtureStatus $status,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\FixturePriority $priority = null,
+        /** @var list<\Easymailing\Sdk\Generated\Enum\FixtureStatus>|null */
         public readonly ?array $history = null,
     ) {
     }
@@ -23,9 +23,9 @@ final class Task
     {
         return new self(
             uuid: $data['uuid'],
-            status: \Easymailing\Sdk\Generated\Enum\Status::from($data['status']),
-            priority: isset($data['priority']) ? \Easymailing\Sdk\Generated\Enum\Priority::from($data['priority']) : null,
-            history: isset($data['history']) ? array_map(fn($x) => \Easymailing\Sdk\Generated\Enum\Status::from($x), $data['history']) : null,
+            status: \Easymailing\Sdk\Generated\Enum\FixtureStatus::from($data['status']),
+            priority: isset($data['priority']) ? \Easymailing\Sdk\Generated\Enum\FixturePriority::from($data['priority']) : null,
+            history: isset($data['history']) ? array_map(fn($x) => \Easymailing\Sdk\Generated\Enum\FixtureStatus::from($x), $data['history']) : null,
         );
     }
 

@@ -22,11 +22,12 @@ export class ContactFilterFieldsCollectionResource {
     return toPage(result);
   }
 
-  async get(fieldId: string): Promise<components["schemas"]["ContactFilterField-contact_filter_field.read"]> {
+  async get(fieldId: string, query?: NonNullable<operations["get_contact_filter_field"]["parameters"]["query"]>): Promise<components["schemas"]["ContactFilterField-contact_filter_field.read"]> {
     const result = await this.client.request<components["schemas"]["ContactFilterField-contact_filter_field.read"]>({
       method: "GET",
       path: pathWithParams("/contact_filter_fields/{fieldId}", { fieldId: fieldId }),
       pathTemplate: "/contact_filter_fields/{fieldId}",
+      query: query as Record<string, string | number | boolean> | undefined,
     });
     return result.data;
   }

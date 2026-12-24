@@ -110,6 +110,15 @@ export class PipelinesCollectionResource {
     return result.data;
   }
 
+  async getSummary(uuid: string): Promise<components["schemas"]["PipelineSummary-pipeline_summary.read"]> {
+    const result = await this.client.request<components["schemas"]["PipelineSummary-pipeline_summary.read"]>({
+      method: "GET",
+      path: pathWithParams("/pipelines/{uuid}/summary", { uuid: uuid }),
+      pathTemplate: "/pipelines/{uuid}/summary",
+    });
+    return result.data;
+  }
+
 }
 
 export type PipelinesResource = PipelinesCollectionResource & ((pipelineUuid: string) => PipelinesScopedResource);

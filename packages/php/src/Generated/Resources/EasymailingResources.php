@@ -8,8 +8,11 @@ namespace Easymailing\Sdk\Generated\Resources;
 
 trait EasymailingResources
 {
+    public readonly AccountMembersResource $accountMembers;
+    public readonly AccountTeamsResource $accountTeams;
     public readonly ActivitiesResource $activities;
     public readonly ActivityHistoryStatusResource $activityHistoryStatus;
+    public readonly AiAgentsResource $aiAgents;
     public readonly AsyncTasksResource $asyncTasks;
     public readonly AudiencesResource $audiences;
     public readonly AutomationsResource $automations;
@@ -22,6 +25,7 @@ trait EasymailingResources
     public readonly CampaignsResource $campaigns;
     public readonly CompaniesResource $companies;
     public readonly CompanyAttributesResource $companyAttributes;
+    public readonly CompanyFilterFieldsResource $companyFilterFields;
     public readonly CompanyIndustriesResource $companyIndustries;
     public readonly ContactAttributesResource $contactAttributes;
     public readonly ContactFilterFieldsResource $contactFilterFields;
@@ -44,7 +48,10 @@ trait EasymailingResources
     public readonly EmailSendersResource $emailSenders;
     public readonly EmailSendsResource $emailSends;
     public readonly EmailSequencesResource $emailSequences;
+    public readonly ExternalFormsResource $externalForms;
     public readonly FilesResource $files;
+    public readonly FormSubmissionsResource $formSubmissions;
+    public readonly InquiryFormsResource $inquiryForms;
     public readonly InvoicesResource $invoices;
     public readonly MasterTemplatesResource $masterTemplates;
     public readonly MeetingCalendarsResource $meetingCalendars;
@@ -55,6 +62,7 @@ trait EasymailingResources
     public readonly NotesResource $notes;
     public readonly OpportunitiesResource $opportunities;
     public readonly OpportunityAttributesResource $opportunityAttributes;
+    public readonly OpportunityFilterFieldsResource $opportunityFilterFields;
     public readonly PipelinesResource $pipelines;
     public readonly PipelineTemplatesResource $pipelineTemplates;
     public readonly SenderDomainsResource $senderDomains;
@@ -63,6 +71,8 @@ trait EasymailingResources
     public readonly SmsCampaignsResource $smsCampaigns;
     public readonly SmsSendersResource $smsSenders;
     public readonly StoresResource $stores;
+    public readonly SubscriptionFormsResource $subscriptionForms;
+    public readonly SubscriptionFormTemplatesResource $subscriptionFormTemplates;
     public readonly SupportResource $support;
     public readonly TaskAssigneesResource $taskAssignees;
     public readonly TasksResource $tasks;
@@ -74,13 +84,23 @@ trait EasymailingResources
     public readonly TreatmentPurposesResource $treatmentPurposes;
     public readonly UsableBookingPagesResource $usableBookingPages;
     public readonly WebhookConfigsResource $webhookConfigs;
+    public readonly WorkflowAnswerFieldsResource $workflowAnswerFields;
+    public readonly WorkflowPiecesResource $workflowPieces;
+    public readonly WorkflowRecordFilterFieldsResource $workflowRecordFilterFields;
+    public readonly WorkflowsResource $workflows;
 
     private function wireGeneratedResources(): void
     {
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->accountMembers = new AccountMembersResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->accountTeams = new AccountTeamsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->activities = new ActivitiesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->activityHistoryStatus = new ActivityHistoryStatusResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->aiAgents = new AiAgentsResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->asyncTasks = new AsyncTasksResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
@@ -105,6 +125,8 @@ trait EasymailingResources
         $this->companies = new CompaniesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->companyAttributes = new CompanyAttributesResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->companyFilterFields = new CompanyFilterFieldsResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->companyIndustries = new CompanyIndustriesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
@@ -150,7 +172,13 @@ trait EasymailingResources
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->emailSequences = new EmailSequencesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->externalForms = new ExternalFormsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->files = new FilesResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->formSubmissions = new FormSubmissionsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->inquiryForms = new InquiryFormsResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->invoices = new InvoicesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
@@ -172,6 +200,8 @@ trait EasymailingResources
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->opportunityAttributes = new OpportunityAttributesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->opportunityFilterFields = new OpportunityFilterFieldsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->pipelines = new PipelinesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->pipelineTemplates = new PipelineTemplatesResource($this);
@@ -187,6 +217,10 @@ trait EasymailingResources
         $this->smsSenders = new SmsSendersResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->stores = new StoresResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->subscriptionForms = new SubscriptionFormsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->subscriptionFormTemplates = new SubscriptionFormTemplatesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->support = new SupportResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
@@ -209,6 +243,19 @@ trait EasymailingResources
         $this->usableBookingPages = new UsableBookingPagesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->webhookConfigs = new WebhookConfigsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->workflowAnswerFields = new WorkflowAnswerFieldsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->workflowPieces = new WorkflowPiecesResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->workflowRecordFilterFields = new WorkflowRecordFilterFieldsResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->workflows = new WorkflowsResource($this);
+    }
+
+    public function aiAgents(string $uuid): AiAgentsScopedResource
+    {
+        return new AiAgentsScopedResource($this, $uuid);
     }
 
     public function audiences(string $audienceUuid): AudiencesScopedResource
@@ -224,6 +271,11 @@ trait EasymailingResources
     public function bookingPages(string $uuid): BookingPagesScopedResource
     {
         return new BookingPagesScopedResource($this, $uuid);
+    }
+
+    public function companyFilterFields(string $fieldId): CompanyFilterFieldsScopedResource
+    {
+        return new CompanyFilterFieldsScopedResource($this, $fieldId);
     }
 
     public function contactFilterFields(string $fieldId): ContactFilterFieldsScopedResource
@@ -259,5 +311,10 @@ trait EasymailingResources
     public function webhookConfigs(string $webhookUuid): WebhookConfigsScopedResource
     {
         return new WebhookConfigsScopedResource($this, $webhookUuid);
+    }
+
+    public function workflows(string $uuid): WorkflowsScopedResource
+    {
+        return new WorkflowsScopedResource($this, $uuid);
     }
 }

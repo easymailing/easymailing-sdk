@@ -28,6 +28,8 @@ enum WebhookEventType: string
     case MemberSmsBounced = 'member_sms_bounced';
     case MemberSmsClicked = 'member_sms_clicked';
     case MemberSmsReplied = 'member_sms_replied';
+    case MemberWhatsappSubscribed = 'member_whatsapp_subscribed';
+    case MemberWhatsappUnsubscribed = 'member_whatsapp_unsubscribed';
     case CrmContactCreated = 'crm_contact_created';
     case CrmContactUpdated = 'crm_contact_updated';
     case CrmContactDeleted = 'crm_contact_deleted';

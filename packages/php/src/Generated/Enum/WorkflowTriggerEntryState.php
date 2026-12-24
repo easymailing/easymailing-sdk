@@ -7,8 +7,8 @@ declare(strict_types=1);
 
 namespace Easymailing\Sdk\Generated\Enum;
 
-enum Status: string
+enum WorkflowTriggerEntryState: string
 {
-    case Active = 'active';
+    case Open = 'open';
     case Paused = 'paused';
 }

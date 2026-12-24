@@ -1,8 +1,11 @@
 // AUTO-GENERATED FROM EASYMAILING OPENAPI. DO NOT EDIT BY HAND.
 
 import type { Easymailing } from "../../client/Easymailing.js";
+import { createAccountMembersResource, type AccountMembersResource } from "./AccountMembersResource.js";
+import { createAccountTeamsResource, type AccountTeamsResource } from "./AccountTeamsResource.js";
 import { createActivitiesResource, type ActivitiesResource } from "./ActivitiesResource.js";
 import { createActivityHistoryStatusResource, type ActivityHistoryStatusResource } from "./ActivityHistoryStatusResource.js";
+import { createAiAgentsResource, type AiAgentsResource } from "./AiAgentsResource.js";
 import { createAsyncTasksResource, type AsyncTasksResource } from "./AsyncTasksResource.js";
 import { createAudiencesResource, type AudiencesResource } from "./AudiencesResource.js";
 import { createAutomationsResource, type AutomationsResource } from "./AutomationsResource.js";
@@ -15,6 +18,7 @@ import { createBookingPagesResource, type BookingPagesResource } from "./Booking
 import { createCampaignsResource, type CampaignsResource } from "./CampaignsResource.js";
 import { createCompaniesResource, type CompaniesResource } from "./CompaniesResource.js";
 import { createCompanyAttributesResource, type CompanyAttributesResource } from "./CompanyAttributesResource.js";
+import { createCompanyFilterFieldsResource, type CompanyFilterFieldsResource } from "./CompanyFilterFieldsResource.js";
 import { createCompanyIndustriesResource, type CompanyIndustriesResource } from "./CompanyIndustriesResource.js";
 import { createContactAttributesResource, type ContactAttributesResource } from "./ContactAttributesResource.js";
 import { createContactFilterFieldsResource, type ContactFilterFieldsResource } from "./ContactFilterFieldsResource.js";
@@ -37,7 +41,10 @@ import { createEmailSenderLimitsResource, type EmailSenderLimitsResource } from 
 import { createEmailSendersResource, type EmailSendersResource } from "./EmailSendersResource.js";
 import { createEmailSendsResource, type EmailSendsResource } from "./EmailSendsResource.js";
 import { createEmailSequencesResource, type EmailSequencesResource } from "./EmailSequencesResource.js";
+import { createExternalFormsResource, type ExternalFormsResource } from "./ExternalFormsResource.js";
 import { createFilesResource, type FilesResource } from "./FilesResource.js";
+import { createFormSubmissionsResource, type FormSubmissionsResource } from "./FormSubmissionsResource.js";
+import { createInquiryFormsResource, type InquiryFormsResource } from "./InquiryFormsResource.js";
 import { createInvoicesResource, type InvoicesResource } from "./InvoicesResource.js";
 import { createMasterTemplatesResource, type MasterTemplatesResource } from "./MasterTemplatesResource.js";
 import { createMeetingCalendarsResource, type MeetingCalendarsResource } from "./MeetingCalendarsResource.js";
@@ -48,6 +55,7 @@ import { createMySubscriptionResource, type MySubscriptionResource } from "./MyS
 import { createNotesResource, type NotesResource } from "./NotesResource.js";
 import { createOpportunitiesResource, type OpportunitiesResource } from "./OpportunitiesResource.js";
 import { createOpportunityAttributesResource, type OpportunityAttributesResource } from "./OpportunityAttributesResource.js";
+import { createOpportunityFilterFieldsResource, type OpportunityFilterFieldsResource } from "./OpportunityFilterFieldsResource.js";
 import { createPipelinesResource, type PipelinesResource } from "./PipelinesResource.js";
 import { createPipelineTemplatesResource, type PipelineTemplatesResource } from "./PipelineTemplatesResource.js";
 import { createSenderDomainsResource, type SenderDomainsResource } from "./SenderDomainsResource.js";
@@ -56,6 +64,8 @@ import { createSentEmailsResource, type SentEmailsResource } from "./SentEmailsR
 import { createSmsCampaignsResource, type SmsCampaignsResource } from "./SmsCampaignsResource.js";
 import { createSmsSendersResource, type SmsSendersResource } from "./SmsSendersResource.js";
 import { createStoresResource, type StoresResource } from "./StoresResource.js";
+import { createSubscriptionFormsResource, type SubscriptionFormsResource } from "./SubscriptionFormsResource.js";
+import { createSubscriptionFormTemplatesResource, type SubscriptionFormTemplatesResource } from "./SubscriptionFormTemplatesResource.js";
 import { createSupportResource, type SupportResource } from "./SupportResource.js";
 import { createTaskAssigneesResource, type TaskAssigneesResource } from "./TaskAssigneesResource.js";
 import { createTasksResource, type TasksResource } from "./TasksResource.js";
@@ -67,10 +77,17 @@ import { createThemeTypesResource, type ThemeTypesResource } from "./ThemeTypesR
 import { createTreatmentPurposesResource, type TreatmentPurposesResource } from "./TreatmentPurposesResource.js";
 import { createUsableBookingPagesResource, type UsableBookingPagesResource } from "./UsableBookingPagesResource.js";
 import { createWebhookConfigsResource, type WebhookConfigsResource } from "./WebhookConfigsResource.js";
+import { createWorkflowAnswerFieldsResource, type WorkflowAnswerFieldsResource } from "./WorkflowAnswerFieldsResource.js";
+import { createWorkflowPiecesResource, type WorkflowPiecesResource } from "./WorkflowPiecesResource.js";
+import { createWorkflowRecordFilterFieldsResource, type WorkflowRecordFilterFieldsResource } from "./WorkflowRecordFilterFieldsResource.js";
+import { createWorkflowsResource, type WorkflowsResource } from "./WorkflowsResource.js";
 
 export interface GeneratedResources {
+  accountMembers: AccountMembersResource;
+  accountTeams: AccountTeamsResource;
   activities: ActivitiesResource;
   activityHistoryStatus: ActivityHistoryStatusResource;
+  aiAgents: AiAgentsResource;
   asyncTasks: AsyncTasksResource;
   audiences: AudiencesResource;
   automations: AutomationsResource;
@@ -83,6 +100,7 @@ export interface GeneratedResources {
   campaigns: CampaignsResource;
   companies: CompaniesResource;
   companyAttributes: CompanyAttributesResource;
+  companyFilterFields: CompanyFilterFieldsResource;
   companyIndustries: CompanyIndustriesResource;
   contactAttributes: ContactAttributesResource;
   contactFilterFields: ContactFilterFieldsResource;
@@ -105,7 +123,10 @@ export interface GeneratedResources {
   emailSenders: EmailSendersResource;
   emailSends: EmailSendsResource;
   emailSequences: EmailSequencesResource;
+  externalForms: ExternalFormsResource;
   files: FilesResource;
+  formSubmissions: FormSubmissionsResource;
+  inquiryForms: InquiryFormsResource;
   invoices: InvoicesResource;
   masterTemplates: MasterTemplatesResource;
   meetingCalendars: MeetingCalendarsResource;
@@ -116,6 +137,7 @@ export interface GeneratedResources {
   notes: NotesResource;
   opportunities: OpportunitiesResource;
   opportunityAttributes: OpportunityAttributesResource;
+  opportunityFilterFields: OpportunityFilterFieldsResource;
   pipelines: PipelinesResource;
   pipelineTemplates: PipelineTemplatesResource;
   senderDomains: SenderDomainsResource;
@@ -124,6 +146,8 @@ export interface GeneratedResources {
   smsCampaigns: SmsCampaignsResource;
   smsSenders: SmsSendersResource;
   stores: StoresResource;
+  subscriptionForms: SubscriptionFormsResource;
+  subscriptionFormTemplates: SubscriptionFormTemplatesResource;
   support: SupportResource;
   taskAssignees: TaskAssigneesResource;
   tasks: TasksResource;
@@ -135,12 +159,19 @@ export interface GeneratedResources {
   treatmentPurposes: TreatmentPurposesResource;
   usableBookingPages: UsableBookingPagesResource;
   webhookConfigs: WebhookConfigsResource;
+  workflowAnswerFields: WorkflowAnswerFieldsResource;
+  workflowPieces: WorkflowPiecesResource;
+  workflowRecordFilterFields: WorkflowRecordFilterFieldsResource;
+  workflows: WorkflowsResource;
 }
 
 export function wireResources(client: Easymailing): GeneratedResources {
   return {
+    accountMembers: createAccountMembersResource(client),
+    accountTeams: createAccountTeamsResource(client),
     activities: createActivitiesResource(client),
     activityHistoryStatus: createActivityHistoryStatusResource(client),
+    aiAgents: createAiAgentsResource(client),
     asyncTasks: createAsyncTasksResource(client),
     audiences: createAudiencesResource(client),
     automations: createAutomationsResource(client),
@@ -153,6 +184,7 @@ export function wireResources(client: Easymailing): GeneratedResources {
     campaigns: createCampaignsResource(client),
     companies: createCompaniesResource(client),
     companyAttributes: createCompanyAttributesResource(client),
+    companyFilterFields: createCompanyFilterFieldsResource(client),
     companyIndustries: createCompanyIndustriesResource(client),
     contactAttributes: createContactAttributesResource(client),
     contactFilterFields: createContactFilterFieldsResource(client),
@@ -175,7 +207,10 @@ export function wireResources(client: Easymailing): GeneratedResources {
     emailSenders: createEmailSendersResource(client),
     emailSends: createEmailSendsResource(client),
     emailSequences: createEmailSequencesResource(client),
+    externalForms: createExternalFormsResource(client),
     files: createFilesResource(client),
+    formSubmissions: createFormSubmissionsResource(client),
+    inquiryForms: createInquiryFormsResource(client),
     invoices: createInvoicesResource(client),
     masterTemplates: createMasterTemplatesResource(client),
     meetingCalendars: createMeetingCalendarsResource(client),
@@ -186,6 +221,7 @@ export function wireResources(client: Easymailing): GeneratedResources {
     notes: createNotesResource(client),
     opportunities: createOpportunitiesResource(client),
     opportunityAttributes: createOpportunityAttributesResource(client),
+    opportunityFilterFields: createOpportunityFilterFieldsResource(client),
     pipelines: createPipelinesResource(client),
     pipelineTemplates: createPipelineTemplatesResource(client),
     senderDomains: createSenderDomainsResource(client),
@@ -194,6 +230,8 @@ export function wireResources(client: Easymailing): GeneratedResources {
     smsCampaigns: createSmsCampaignsResource(client),
     smsSenders: createSmsSendersResource(client),
     stores: createStoresResource(client),
+    subscriptionForms: createSubscriptionFormsResource(client),
+    subscriptionFormTemplates: createSubscriptionFormTemplatesResource(client),
     support: createSupportResource(client),
     taskAssignees: createTaskAssigneesResource(client),
     tasks: createTasksResource(client),
@@ -205,5 +243,9 @@ export function wireResources(client: Easymailing): GeneratedResources {
     treatmentPurposes: createTreatmentPurposesResource(client),
     usableBookingPages: createUsableBookingPagesResource(client),
     webhookConfigs: createWebhookConfigsResource(client),
+    workflowAnswerFields: createWorkflowAnswerFieldsResource(client),
+    workflowPieces: createWorkflowPiecesResource(client),
+    workflowRecordFilterFields: createWorkflowRecordFilterFieldsResource(client),
+    workflows: createWorkflowsResource(client),
   };
 }

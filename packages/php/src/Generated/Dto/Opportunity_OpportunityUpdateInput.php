@@ -22,6 +22,7 @@ final class Opportunity_OpportunityUpdateInput
         public readonly ?string $title = null,
         /** @var array<string,mixed>|null */
         public readonly ?array $value = null,
+        public readonly ?string $primary_contact = null,
     ) {
     }
 
@@ -38,6 +39,7 @@ final class Opportunity_OpportunityUpdateInput
             probability: $data['probability'] ?? null,
             title: $data['title'] ?? null,
             value: $data['value'] ?? null,
+            primary_contact: $data['primary_contact'] ?? null,
         );
     }
 
@@ -54,6 +56,7 @@ final class Opportunity_OpportunityUpdateInput
             'probability' => $this->probability,
             'title' => $this->title,
             'value' => $this->value,
+            'primary_contact' => $this->primary_contact,
         ];
     }
 
@@ -69,6 +72,7 @@ final class Opportunity_OpportunityUpdateInput
             probability: array_key_exists('probability', $fields) ? $fields['probability'] : $this->probability,
             title: array_key_exists('title', $fields) ? $fields['title'] : $this->title,
             value: array_key_exists('value', $fields) ? $fields['value'] : $this->value,
+            primary_contact: array_key_exists('primary_contact', $fields) ? $fields['primary_contact'] : $this->primary_contact,
         );
     }
 }

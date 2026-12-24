@@ -26,3 +26,17 @@ export function skipIfNoE2E(t) {
   }
   return makeE2EClient(env);
 }
+
+// Use a disposable account. The public API has no DELETE /audiences/{uuid}.
+export async function audienceInput(em, title) {
+  const { data } = await em.senders.list({ itemsPerPage: 100 });
+  const sender = data.find((s) => s.confirmed && s.iri);
+  if (!sender) throw new Error("The E2E account needs a confirmed sender.");
+  return {
+    title: `e2e-${title}-${Date.now()}`,
+    description: "Created by the Node SDK E2E suite",
+    currency: "EUR", timezone: "Europe/Madrid",
+    preferences: { from_name: "QA", from_email: sender.iri, reply_to: sender.iri },
+    list_gdpr: { enabled: false },
+  };
+}

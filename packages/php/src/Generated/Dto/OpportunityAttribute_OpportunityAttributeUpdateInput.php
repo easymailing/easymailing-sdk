@@ -15,6 +15,7 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
         public readonly ?string $name = null,
         /** @var list<array<string,mixed>>|null */
         public readonly ?array $options = null,
+        public readonly ?string $formula = null,
     ) {
     }
 
@@ -26,6 +27,7 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
             description: $data['description'] ?? null,
             name: $data['name'] ?? null,
             options: $data['options'] ?? null,
+            formula: $data['formula'] ?? null,
         );
     }
 
@@ -37,6 +39,7 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
             'description' => $this->description,
             'name' => $this->name,
             'options' => $this->options,
+            'formula' => $this->formula,
         ];
     }
 
@@ -47,6 +50,7 @@ final class OpportunityAttribute_OpportunityAttributeUpdateInput
             description: array_key_exists('description', $fields) ? $fields['description'] : $this->description,
             name: array_key_exists('name', $fields) ? $fields['name'] : $this->name,
             options: array_key_exists('options', $fields) ? $fields['options'] : $this->options,
+            formula: array_key_exists('formula', $fields) ? $fields['formula'] : $this->formula,
         );
     }
 }

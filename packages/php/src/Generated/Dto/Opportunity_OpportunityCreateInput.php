@@ -26,6 +26,7 @@ final class Opportunity_OpportunityCreateInput
         public readonly ?string $stage = null,
         /** @var array<string,mixed>|null */
         public readonly ?array $value = null,
+        public readonly ?string $primary_contact = null,
     ) {
     }
 
@@ -46,6 +47,7 @@ final class Opportunity_OpportunityCreateInput
             probability: $data['probability'] ?? null,
             stage: $data['stage'] ?? null,
             value: $data['value'] ?? null,
+            primary_contact: $data['primary_contact'] ?? null,
         );
     }
 
@@ -66,6 +68,7 @@ final class Opportunity_OpportunityCreateInput
             'probability' => $this->probability,
             'stage' => $this->stage,
             'value' => $this->value,
+            'primary_contact' => $this->primary_contact,
         ];
     }
 
@@ -85,6 +88,7 @@ final class Opportunity_OpportunityCreateInput
             probability: array_key_exists('probability', $fields) ? $fields['probability'] : $this->probability,
             stage: array_key_exists('stage', $fields) ? $fields['stage'] : $this->stage,
             value: array_key_exists('value', $fields) ? $fields['value'] : $this->value,
+            primary_contact: array_key_exists('primary_contact', $fields) ? $fields['primary_contact'] : $this->primary_contact,
         );
     }
 }

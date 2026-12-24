@@ -21,6 +21,7 @@ final class SupportTicket_support_ticket_read
         public readonly ?string $type = null,
         public readonly ?\DateTimeImmutable $updated_at = null,
         public readonly ?string $uuid = null,
+        public readonly ?string $reference = null,
     ) {
     }
 
@@ -38,6 +39,7 @@ final class SupportTicket_support_ticket_read
             type: $data['type'] ?? null,
             updated_at: isset($data['updated_at']) ? new \DateTimeImmutable($data['updated_at']) : null,
             uuid: $data['uuid'] ?? null,
+            reference: $data['reference'] ?? null,
         );
     }
 
@@ -55,6 +57,7 @@ final class SupportTicket_support_ticket_read
             'type' => $this->type,
             'updated_at' => $this->updated_at?->format(\DateTimeInterface::ATOM),
             'uuid' => $this->uuid,
+            'reference' => $this->reference,
         ];
     }
 
@@ -71,6 +74,7 @@ final class SupportTicket_support_ticket_read
             type: array_key_exists('type', $fields) ? $fields['type'] : $this->type,
             updated_at: array_key_exists('updated_at', $fields) ? $fields['updated_at'] : $this->updated_at,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            reference: array_key_exists('reference', $fields) ? $fields['reference'] : $this->reference,
         );
     }
 }

@@ -101,9 +101,28 @@ foreach ($schemas as $name => $schema) {
     file_put_contents($dtoDir . '/' . $className . '.php', $code);
 }
 
+/** Public PHP names and argument positions that predate a contract rename or addition. */
+function phpCompatibility(): array
+{
+    static $config;
+    return $config ??= json_decode(
+        file_get_contents(__DIR__ . '/../../contract/php-compatibility.json'),
+        true,
+        flags: JSON_THROW_ON_ERROR,
+    );
+}
+
 function phpName(string $name): string
 {
-    return preg_replace('/[^A-Za-z0-9_]/', '_', $name);
+    return phpCompatibility()['schemaNames'][$name] ?? preg_replace('/[^A-Za-z0-9_]/', '_', $name);
+}
+
+function nullableHint(string $type): string
+{
+    if ($type === 'mixed' || str_starts_with($type, '?') || str_ends_with($type, '|null')) {
+        return $type;
+    }
+    return str_contains($type, '|') ? $type . '|null' : '?' . $type;
 }
 
 /**
@@ -170,12 +189,19 @@ function analyzeProperty(array $schema, array $ctx): array
 
         if (isset($ctx['enums'][$refName])) {
             $fqn = '\\' . $ctx['enumNamespace'] . '\\' . $phpRef;
+            $previous = phpCompatibility()['previousEnums'][$refName] ?? null;
+            $legacy = $previous === null ? null : '\\' . $ctx['enumNamespace'] . '\\' . $previous;
+            $enumType = $legacy === null ? $fqn : $legacy . '|' . $fqn;
             return [
-                'typeHint' => ($explicitNullable ? '?' : '') . $fqn,
+                'typeHint' => $explicitNullable ? nullableHint($enumType) : $enumType,
                 'nullable' => $explicitNullable,
                 'docHint' => null,
-                'from' => function (string $key, bool $keyMayBeMissing) use ($fqn, $explicitNullable) {
+                'from' => function (string $key, bool $keyMayBeMissing) use ($fqn, $explicitNullable, $legacy) {
                     $inner = "{$fqn}::from(\$data['{$key}'])";
+                    // Existing matches and strict enum comparisons must keep working.
+                    if ($legacy !== null) {
+                        $inner = "({$legacy}::tryFrom(\$data['{$key}']) ?? {$inner})";
+                    }
                     // Either missing key (optional) or schema-nullable value → guard with isset (false on both missing and null).
                     if ($keyMayBeMissing || $explicitNullable) {
                         return "isset(\$data['{$key}']) ? {$inner} : null";
@@ -238,7 +264,7 @@ function analyzeProperty(array $schema, array $ctx): array
             }
 
             return [
-                'typeHint' => '?' . $innerHint,
+                'typeHint' => nullableHint($innerHint),
                 'nullable' => true,
                 'docHint' => $propagatedDocHint,
                 // The schema says null is allowed: always guard from with null check.
@@ -461,6 +487,12 @@ function generateClass(string $namespace, string $className, array $properties, 
 
     $requiredSet = array_flip($required);
 
+    // Keep positional callers on their published slots. New options go last.
+    $order = phpCompatibility()['propertyOrder'][$className] ?? [];
+    if ($order !== []) {
+        $properties = array_replace(array_intersect_key(array_flip($order), $properties), $properties);
+    }
+
     // Reorder properties: required first, then optional. Avoids PHP 8.1+ deprecation
     // ("optional parameter declared before required parameter") and is forward-compatible
     // with PHP 9 where it becomes an error.
@@ -490,7 +522,7 @@ function generateClass(string $namespace, string $className, array $properties, 
         if ($isMixed) {
             $typeHint = 'mixed';
         } elseif ($valueMayBeNull && !str_starts_with($typeHint, '?')) {
-            $typeHint = '?' . $typeHint;
+            $typeHint = nullableHint($typeHint);
         }
 
         if ($analysis['docHint'] !== null) {

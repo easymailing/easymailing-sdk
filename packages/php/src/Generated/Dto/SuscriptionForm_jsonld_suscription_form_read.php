@@ -33,6 +33,8 @@ final class SuscriptionForm_jsonld_suscription_form_read
         public readonly ?\DateTimeImmutable $updated_at = null,
         public readonly ?string $url = null,
         public readonly ?string $uuid = null,
+        public readonly ?\DateTimeImmutable $converted_at = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\SubscriptionFormGeneration $generation = null,
     ) {
     }
 
@@ -61,6 +63,8 @@ final class SuscriptionForm_jsonld_suscription_form_read
             updated_at: isset($data['updated_at']) ? new \DateTimeImmutable($data['updated_at']) : null,
             url: $data['url'] ?? null,
             uuid: $data['uuid'] ?? null,
+            converted_at: isset($data['converted_at']) ? new \DateTimeImmutable($data['converted_at']) : null,
+            generation: isset($data['generation']) ? \Easymailing\Sdk\Generated\Enum\SubscriptionFormGeneration::from($data['generation']) : null,
         );
     }
 
@@ -89,6 +93,8 @@ final class SuscriptionForm_jsonld_suscription_form_read
             'updated_at' => $this->updated_at?->format(\DateTimeInterface::ATOM),
             'url' => $this->url,
             'uuid' => $this->uuid,
+            'converted_at' => $this->converted_at?->format(\DateTimeInterface::ATOM),
+            'generation' => $this->generation?->value,
         ];
     }
 
@@ -116,6 +122,8 @@ final class SuscriptionForm_jsonld_suscription_form_read
             updated_at: array_key_exists('updated_at', $fields) ? $fields['updated_at'] : $this->updated_at,
             url: array_key_exists('url', $fields) ? $fields['url'] : $this->url,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            converted_at: array_key_exists('converted_at', $fields) ? $fields['converted_at'] : $this->converted_at,
+            generation: array_key_exists('generation', $fields) ? $fields['generation'] : $this->generation,
         );
     }
 }

@@ -169,4 +169,11 @@ final class CampaignsResource extends AbstractResource
         return \Easymailing\Sdk\Generated\Dto\Campaign_campaign_read::fromArray($data);
     }
 
+    public function getReport(string $uuid): \Easymailing\Sdk\Generated\Dto\CampaignReport_campaign_report_read
+    {
+        $result = $this->client->request('GET', $this->resolvePath('/campaigns/{uuid}/report', ['uuid' => $uuid]), pathTemplate: '/campaigns/{uuid}/report');
+        $data = is_array($result['data']) ? $result['data'] : [];
+        return \Easymailing\Sdk\Generated\Dto\CampaignReport_campaign_report_read::fromArray($data);
+    }
+
 }

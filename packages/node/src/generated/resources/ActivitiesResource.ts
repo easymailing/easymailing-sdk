@@ -16,7 +16,7 @@ export class ActivitiesResource {
       method: "GET",
       path: pathWithParams("/activities", {  }),
       pathTemplate: "/activities",
-      query: query as Record<string, string | number | boolean> | undefined,
+      query,
     });
     return toPage(result);
   }

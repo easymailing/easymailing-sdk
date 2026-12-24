@@ -46,6 +46,7 @@ export type {
 export { verifyWebhookSignature } from "./webhooks/verify.js";
 export {
   parseWebhookEvent,
+  parseWebhookBatch,
   type WebhookEvent,
   type WebhookEventBase,
   type KnownWebhookEvent,

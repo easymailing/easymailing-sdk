@@ -17,6 +17,7 @@ final class OpportunityAttribute_OpportunityAttributeCreateInput
         /** @var list<array<string,mixed>>|null */
         public readonly ?array $options = null,
         public readonly ?string $public_code = null,
+        public readonly ?string $formula = null,
     ) {
     }
 
@@ -30,6 +31,7 @@ final class OpportunityAttribute_OpportunityAttributeCreateInput
             description: $data['description'] ?? null,
             options: $data['options'] ?? null,
             public_code: $data['public_code'] ?? null,
+            formula: $data['formula'] ?? null,
         );
     }
 
@@ -43,6 +45,7 @@ final class OpportunityAttribute_OpportunityAttributeCreateInput
             'description' => $this->description,
             'options' => $this->options,
             'public_code' => $this->public_code,
+            'formula' => $this->formula,
         ];
     }
 
@@ -55,6 +58,7 @@ final class OpportunityAttribute_OpportunityAttributeCreateInput
             description: array_key_exists('description', $fields) ? $fields['description'] : $this->description,
             options: array_key_exists('options', $fields) ? $fields['options'] : $this->options,
             public_code: array_key_exists('public_code', $fields) ? $fields['public_code'] : $this->public_code,
+            formula: array_key_exists('formula', $fields) ? $fields['formula'] : $this->formula,
         );
     }
 }

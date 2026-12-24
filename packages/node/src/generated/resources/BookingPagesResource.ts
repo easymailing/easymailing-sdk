@@ -81,7 +81,7 @@ export class BookingPagesCollectionResource {
     return result.data;
   }
 
-  async getAvailability(uuid: string, query?: NonNullable<operations["get_booking_page_availability"]["parameters"]["query"]>): Promise<components["schemas"]["BookingPageAvailability-booking_page_availability.read"]> {
+  async getAvailability(uuid: string, query: NonNullable<operations["get_booking_page_availability"]["parameters"]["query"]>): Promise<components["schemas"]["BookingPageAvailability-booking_page_availability.read"]> {
     const result = await this.client.request<components["schemas"]["BookingPageAvailability-booking_page_availability.read"]>({
       method: "GET",
       path: pathWithParams("/booking_pages/{uuid}/availability", { uuid: uuid }),

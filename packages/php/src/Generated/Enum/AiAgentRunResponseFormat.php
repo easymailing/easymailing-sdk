@@ -7,9 +7,8 @@ declare(strict_types=1);
 
 namespace Easymailing\Sdk\Generated\Enum;
 
-enum Priority: int
+enum AiAgentRunResponseFormat: string
 {
-    case Value1 = 1;
-    case Value2 = 2;
-    case Value3 = 3;
+    case Text = 'text';
+    case Fields = 'fields';
 }

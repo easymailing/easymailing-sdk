@@ -51,6 +51,12 @@ final class WebhooksClient
         return EventParser::parse($payload);
     }
 
+    /** @return list<array{event_type: string, webhook_id?: string, data: mixed}> */
+    public function parseBatch(string $payload): array
+    {
+        return EventParser::parseBatch($payload);
+    }
+
     /**
      * @param array<string, mixed> $payload
      */

@@ -103,4 +103,11 @@ final class PipelinesResource extends AbstractResource
         return \Easymailing\Sdk\Generated\Dto\Pipeline_pipeline_list_pipeline_detail::fromArray($data);
     }
 
+    public function getSummary(string $uuid): \Easymailing\Sdk\Generated\Dto\PipelineSummary_pipeline_summary_read
+    {
+        $result = $this->client->request('GET', $this->resolvePath('/pipelines/{uuid}/summary', ['uuid' => $uuid]), pathTemplate: '/pipelines/{uuid}/summary');
+        $data = is_array($result['data']) ? $result['data'] : [];
+        return \Easymailing\Sdk\Generated\Dto\PipelineSummary_pipeline_summary_read::fromArray($data);
+    }
+
 }
