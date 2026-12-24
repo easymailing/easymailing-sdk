@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0-alpha.0](https://github.com/easymailing/easymailing-sdk/compare/v0.7.0-alpha.0...v0.8.0-alpha.0) (2026-12-24)
+
+
+### Features
+
+* **sdk:** sync form resources and preserve published client signatures ([9d2dfc3](https://github.com/easymailing/easymailing-sdk/commit/9d2dfc3440917797d87928e340ae8cd624937590))
+
 ## [0.7.0-alpha.0](https://github.com/easymailing/easymailing-sdk/compare/v0.6.1-alpha.0...v0.7.0-alpha.0) (2026-11-01)
 
 
