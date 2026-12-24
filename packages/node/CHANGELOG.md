@@ -1,5 +1,15 @@
 # @easymailing/sdk
 
+## 0.6.0
+
+### Minor Changes
+
+- [#20](https://github.com/easymailing/easymailing-sdk/pull/20) [`9d2dfc3`](https://github.com/easymailing/easymailing-sdk/commit/9d2dfc3440917797d87928e340ae8cd624937590) Thanks [@h3llr4iser](https://github.com/h3llr4iser)! - Add inquiry forms, connected website forms, form submissions and subscription form templates. The generated resources also cover the latest workflow, activity and CRM endpoints.
+
+  Use `webhooks.parseBatch(rawBody)` after verifying a delivery. It returns every event in order and exposes `event_data` through the existing `data` property. The single-event parser remains available.
+
+  Send repeated channel filters separately. TypeScript now checks mandatory query arguments such as form statistics dates. Review exhaustive switches for the new calendar, automation, activity and webhook values.
+
 ## 0.5.0
 
 ### Minor Changes
