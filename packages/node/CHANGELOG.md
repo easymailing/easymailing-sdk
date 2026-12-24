@@ -1,5 +1,11 @@
 # @easymailing/sdk
 
+## 0.7.0
+
+### Minor Changes
+
+- [#23](https://github.com/easymailing/easymailing-sdk/pull/23) [`2efce43`](https://github.com/easymailing/easymailing-sdk/commit/2efce43962624aaf1de009adfefd8da5bb693e97) Thanks [@h3llr4iser](https://github.com/h3llr4iser)! - Support typed contact attributes in external forms and string lists for multiple selections and submission-only answers.
+
 ## 0.6.0
 
 ### Minor Changes
