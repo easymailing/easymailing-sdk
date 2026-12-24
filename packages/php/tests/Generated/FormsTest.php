@@ -9,6 +9,8 @@ use Easymailing\Sdk\Generated\Dto\ExternalForm_ExternalFormSampleInput;
 use Easymailing\Sdk\Generated\Dto\FormSubmission_ExternalFormDeliveryInput;
 use Easymailing\Sdk\Generated\Dto\InquiryForm_InquiryFormDuplicateInput;
 use Easymailing\Sdk\Generated\Dto\InquiryForm_InquiryFormUpdateInput;
+use Easymailing\Sdk\Generated\Enum\ExternalFormAttributeType;
+use Easymailing\Sdk\Generated\Enum\ExternalFormTarget;
 use Easymailing\Sdk\Tests\Helpers\MockTransport;
 use PHPUnit\Framework\TestCase;
 
@@ -23,10 +25,18 @@ final class FormsTest extends TestCase
         $this->client = new Easymailing(apiKey: 'test-key', baseUrl: 'https://api.test', transport: $this->transport);
     }
 
+    public function testWebsiteFieldTypesIncludeOptionsAndRecordOnlyLists(): void
+    {
+        self::assertSame('enum', ExternalFormAttributeType::Enum->value);
+        self::assertSame('multi_enum', ExternalFormAttributeType::MultiEnum->value);
+        self::assertSame('money', ExternalFormAttributeType::Money->value);
+        self::assertSame('list', ExternalFormTarget::List->value);
+    }
+
     public function testWebsiteDeliveryOmitsUnsetFieldsButPreservesTypedValues(): void
     {
         $this->transport->enqueue(201, ['status' => 'received', 'received_at' => '2026-12-01T10:00:00Z']);
-        $answers = ['email' => 'a@example.test', 'guests' => 0, 'opt_in' => false, 'cost' => 1.5, 'postal_code' => '0123'];
+        $answers = ['email' => 'a@example.test', 'guests' => 0, 'opt_in' => false, 'cost' => 1.5, 'postal_code' => '0123', 'start' => '2028-02-29', 'topics' => ['CRM', 'SEO']];
         $receipt = $this->client->formSubmissions->create(new FormSubmission_ExternalFormDeliveryInput(
             answers: $answers,
             external_id: 'submission-1',

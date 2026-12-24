@@ -14,4 +14,17 @@ enum ExternalFormAttributeType: string
     case Integer = 'integer';
     case Decimal = 'decimal';
     case Boolean = 'boolean';
+    case Percentage = 'percentage';
+    case Money = 'money';
+    case Date = 'date';
+    case Birthday = 'birthday';
+    case Datetime = 'datetime';
+    case Enum = 'enum';
+    case MultiEnum = 'multi_enum';
+    case Email = 'email';
+    case Phone = 'phone';
+    case Url = 'url';
+    case Country = 'country';
+    case Language = 'language';
+    case Timezone = 'timezone';
 }

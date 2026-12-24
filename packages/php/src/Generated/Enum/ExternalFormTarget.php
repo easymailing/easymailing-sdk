@@ -19,5 +19,6 @@ enum ExternalFormTarget: string
     case Integer = 'integer';
     case Decimal = 'decimal';
     case Boolean = 'boolean';
+    case List = 'list';
     case Attribute = 'attribute';
 }

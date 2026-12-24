@@ -12,7 +12,7 @@ test("website submissions keep the delivery key in the header and preserve typed
   const { client, transport } = setup({ apiKey: "test-delivery-key" });
   const body = {
     form: "/external_forms/site", external_id: "submission-1",
-    answers: { email: "example@example.test", opt_in: false, guests: 0, cost: 1.5, postal_code: "0123" },
+    answers: { email: "example@example.test", opt_in: false, guests: 0, cost: 1.5, postal_code: "0123", start: "2028-02-29", topics: ["CRM", "SEO"] },
   };
   transport.enqueue({ status: 201, body: { status: "received", received_at: "2026-12-01T10:00:00Z" } });
   const receipt = await client.formSubmissions.create(body);
@@ -71,7 +71,7 @@ test("inquiry publication and website activation are separate operations", async
   transport.enqueue({ body: { title: "Inquiry" } });
   await client.inquiryForms.publish("inquiry");
   transport.enqueue({ body: { delivery_key: "test-form-key" } });
-  const body = { revision: "a".repeat(64), answers: { email: "a@example.test" } };
+  const body = { revision: "a".repeat(64), answers: { email: "a@example.test", topics: ["CRM"] } };
   const website = await client.externalForms.activate("web", body);
   assert.equal(website.delivery_key, "test-form-key");
   assert.equal(transport.received[0].url, "https://api.test/inquiry_forms/inquiry/actions/publish");
