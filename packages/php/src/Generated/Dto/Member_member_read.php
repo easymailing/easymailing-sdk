@@ -41,6 +41,10 @@ final class Member_member_read
         public readonly ?SuscriptionForm_member_read $suscription_form = null,
         public readonly ?\DateTimeImmutable $updated_at = null,
         public readonly ?string $uuid = null,
+        public readonly ?\DateTimeImmutable $whatsapp_opt_in_at = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\WhatsappOptInSource $whatsapp_opt_in_source = null,
+        public readonly ?\DateTimeImmutable $whatsapp_opt_out_at = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\SuscriberStatus $whatsapp_status = null,
     ) {
     }
 
@@ -77,6 +81,10 @@ final class Member_member_read
             suscription_form: isset($data['suscription_form']) ? SuscriptionForm_member_read::fromArray($data['suscription_form']) : null,
             updated_at: isset($data['updated_at']) ? new \DateTimeImmutable($data['updated_at']) : null,
             uuid: $data['uuid'] ?? null,
+            whatsapp_opt_in_at: isset($data['whatsapp_opt_in_at']) ? new \DateTimeImmutable($data['whatsapp_opt_in_at']) : null,
+            whatsapp_opt_in_source: isset($data['whatsapp_opt_in_source']) ? \Easymailing\Sdk\Generated\Enum\WhatsappOptInSource::from($data['whatsapp_opt_in_source']) : null,
+            whatsapp_opt_out_at: isset($data['whatsapp_opt_out_at']) ? new \DateTimeImmutable($data['whatsapp_opt_out_at']) : null,
+            whatsapp_status: isset($data['whatsapp_status']) ? \Easymailing\Sdk\Generated\Enum\SuscriberStatus::from($data['whatsapp_status']) : null,
         );
     }
 
@@ -113,6 +121,10 @@ final class Member_member_read
             'suscription_form' => $this->suscription_form?->toArray(),
             'updated_at' => $this->updated_at?->format(\DateTimeInterface::ATOM),
             'uuid' => $this->uuid,
+            'whatsapp_opt_in_at' => $this->whatsapp_opt_in_at?->format(\DateTimeInterface::ATOM),
+            'whatsapp_opt_in_source' => $this->whatsapp_opt_in_source?->value,
+            'whatsapp_opt_out_at' => $this->whatsapp_opt_out_at?->format(\DateTimeInterface::ATOM),
+            'whatsapp_status' => $this->whatsapp_status?->value,
         ];
     }
 
@@ -148,6 +160,10 @@ final class Member_member_read
             suscription_form: array_key_exists('suscription_form', $fields) ? $fields['suscription_form'] : $this->suscription_form,
             updated_at: array_key_exists('updated_at', $fields) ? $fields['updated_at'] : $this->updated_at,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            whatsapp_opt_in_at: array_key_exists('whatsapp_opt_in_at', $fields) ? $fields['whatsapp_opt_in_at'] : $this->whatsapp_opt_in_at,
+            whatsapp_opt_in_source: array_key_exists('whatsapp_opt_in_source', $fields) ? $fields['whatsapp_opt_in_source'] : $this->whatsapp_opt_in_source,
+            whatsapp_opt_out_at: array_key_exists('whatsapp_opt_out_at', $fields) ? $fields['whatsapp_opt_out_at'] : $this->whatsapp_opt_out_at,
+            whatsapp_status: array_key_exists('whatsapp_status', $fields) ? $fields['whatsapp_status'] : $this->whatsapp_status,
         );
     }
 }

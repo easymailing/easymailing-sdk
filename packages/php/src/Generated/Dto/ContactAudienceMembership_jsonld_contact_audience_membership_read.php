@@ -25,6 +25,9 @@ final class ContactAudienceMembership_jsonld_contact_audience_membership_read
         public readonly ?\Easymailing\Sdk\Generated\Enum\SuscriberStatus $sms_status = null,
         public readonly ?\Easymailing\Sdk\Generated\Enum\SuscriberStatus $status = null,
         public readonly ?string $uuid = null,
+        public readonly ?\DateTimeImmutable $whatsapp_opt_in_at = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\WhatsappOptInSource $whatsapp_opt_in_source = null,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\SuscriberStatus $whatsapp_status = null,
     ) {
     }
 
@@ -45,6 +48,9 @@ final class ContactAudienceMembership_jsonld_contact_audience_membership_read
             sms_status: isset($data['sms_status']) ? \Easymailing\Sdk\Generated\Enum\SuscriberStatus::from($data['sms_status']) : null,
             status: isset($data['status']) ? \Easymailing\Sdk\Generated\Enum\SuscriberStatus::from($data['status']) : null,
             uuid: $data['uuid'] ?? null,
+            whatsapp_opt_in_at: isset($data['whatsapp_opt_in_at']) ? new \DateTimeImmutable($data['whatsapp_opt_in_at']) : null,
+            whatsapp_opt_in_source: isset($data['whatsapp_opt_in_source']) ? \Easymailing\Sdk\Generated\Enum\WhatsappOptInSource::from($data['whatsapp_opt_in_source']) : null,
+            whatsapp_status: isset($data['whatsapp_status']) ? \Easymailing\Sdk\Generated\Enum\SuscriberStatus::from($data['whatsapp_status']) : null,
         );
     }
 
@@ -65,6 +71,9 @@ final class ContactAudienceMembership_jsonld_contact_audience_membership_read
             'sms_status' => $this->sms_status?->value,
             'status' => $this->status?->value,
             'uuid' => $this->uuid,
+            'whatsapp_opt_in_at' => $this->whatsapp_opt_in_at?->format(\DateTimeInterface::ATOM),
+            'whatsapp_opt_in_source' => $this->whatsapp_opt_in_source?->value,
+            'whatsapp_status' => $this->whatsapp_status?->value,
         ];
     }
 
@@ -84,6 +93,9 @@ final class ContactAudienceMembership_jsonld_contact_audience_membership_read
             sms_status: array_key_exists('sms_status', $fields) ? $fields['sms_status'] : $this->sms_status,
             status: array_key_exists('status', $fields) ? $fields['status'] : $this->status,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
+            whatsapp_opt_in_at: array_key_exists('whatsapp_opt_in_at', $fields) ? $fields['whatsapp_opt_in_at'] : $this->whatsapp_opt_in_at,
+            whatsapp_opt_in_source: array_key_exists('whatsapp_opt_in_source', $fields) ? $fields['whatsapp_opt_in_source'] : $this->whatsapp_opt_in_source,
+            whatsapp_status: array_key_exists('whatsapp_status', $fields) ? $fields['whatsapp_status'] : $this->whatsapp_status,
         );
     }
 }
