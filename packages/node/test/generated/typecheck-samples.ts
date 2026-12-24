@@ -13,8 +13,17 @@ em.audiences("AUD").members.addToGroup("MEMBER", "GROUP");
 em.formSubmissions.create({
   form: "/external_forms/FORM",
   external_id: "submission-1",
-  answers: { email: "user@example.test", subscribed: false, count: 0 },
+  answers: { email: "user@example.test", subscribed: false, count: 0, topics: ["CRM", "SEO"] },
 });
+em.externalForms.create({
+  title: "Course request",
+  fields: [
+    { key: "email", target: "email" },
+    { key: "topics", target: "attribute", attribute: { type: "multi_enum", uuid: "fb16053e-ab86-46f6-be7a-bbed8c913e23", version: 1 } },
+    { key: "requests", target: "list" },
+  ],
+});
+em.externalForms.validate("FORM", { revision: "a".repeat(64), answers: { email: "user@example.test", topics: ["CRM"] } });
 em.formSubmissions.list({ "cursor[gt]": "v1.example", needs_review: false });
 em.inquiryForms.getStatistics("FORM", { start: "2026-01-01", end: "2026-01-31" });
 em.subscriptionFormTemplates.list({ audience: "aud", type: "popup", "channels[]": ["email", "sms"] });
@@ -33,7 +42,10 @@ const additionalValues: Pick<components["schemas"], "ActivityChannel" | "Activit
 // @ts-expect-error -- a retryable submission requires an external ID
 em.formSubmissions.create({ form: "/external_forms/FORM", answers: { phone: "123" } });
 
-// @ts-expect-error -- answers must be scalar values
+// @ts-expect-error -- a selection is a flat list of strings
+em.formSubmissions.create({ form: "/external_forms/FORM", external_id: "id", answers: { topics: ["CRM", false] } });
+
+// @ts-expect-error -- nested answers are unsupported
 em.formSubmissions.create({ form: "/external_forms/FORM", external_id: "id", answers: { nested: {} } });
 
 // @ts-expect-error -- both statistics dates are mandatory
