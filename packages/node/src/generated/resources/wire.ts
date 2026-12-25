@@ -69,6 +69,9 @@ import { createSubscriptionFormTemplatesResource, type SubscriptionFormTemplates
 import { createSupportResource, type SupportResource } from "./SupportResource.js";
 import { createTaskAssigneesResource, type TaskAssigneesResource } from "./TaskAssigneesResource.js";
 import { createTasksResource, type TasksResource } from "./TasksResource.js";
+import { createTemplateImagesResource, type TemplateImagesResource } from "./TemplateImagesResource.js";
+import { createTemplateImageUploadLinksResource, type TemplateImageUploadLinksResource } from "./TemplateImageUploadLinksResource.js";
+import { createTemplateImageUploadsResource, type TemplateImageUploadsResource } from "./TemplateImageUploadsResource.js";
 import { createTemplatesResource, type TemplatesResource } from "./TemplatesResource.js";
 import { createTemplatesSchemaResource, type TemplatesSchemaResource } from "./TemplatesSchemaResource.js";
 import { createThemeIndustriesResource, type ThemeIndustriesResource } from "./ThemeIndustriesResource.js";
@@ -151,6 +154,9 @@ export interface GeneratedResources {
   support: SupportResource;
   taskAssignees: TaskAssigneesResource;
   tasks: TasksResource;
+  templateImages: TemplateImagesResource;
+  templateImageUploadLinks: TemplateImageUploadLinksResource;
+  templateImageUploads: TemplateImageUploadsResource;
   templates: TemplatesResource;
   templatesSchema: TemplatesSchemaResource;
   themeIndustries: ThemeIndustriesResource;
@@ -235,6 +241,9 @@ export function wireResources(client: Easymailing): GeneratedResources {
     support: createSupportResource(client),
     taskAssignees: createTaskAssigneesResource(client),
     tasks: createTasksResource(client),
+    templateImages: createTemplateImagesResource(client),
+    templateImageUploadLinks: createTemplateImageUploadLinksResource(client),
+    templateImageUploads: createTemplateImageUploadsResource(client),
     templates: createTemplatesResource(client),
     templatesSchema: createTemplatesSchemaResource(client),
     themeIndustries: createThemeIndustriesResource(client),
