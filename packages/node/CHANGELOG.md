@@ -1,5 +1,11 @@
 # @easymailing/sdk
 
+## 0.8.0
+
+### Minor Changes
+
+- [#26](https://github.com/easymailing/easymailing-sdk/pull/26) [`84eadbc`](https://github.com/easymailing/easymailing-sdk/commit/84eadbc91c456bb43bc12ae0b12e59e3c6fc934a) Thanks [@h3llr4iser](https://github.com/h3llr4iser)! - Upload template images from bytes or a public URL and create single-use upload links. Read plan limits, usage, grants and available SMS credits with `mySubscription.get()`.
+
 ## 0.7.0
 
 ### Minor Changes
