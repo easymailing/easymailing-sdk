@@ -14,9 +14,12 @@ final class TemplateImageUploadsResource extends AbstractResource
     {
     }
 
-    public function update(string $token): \Easymailing\Sdk\Generated\Dto\TemplateImage_template_image_read
+    public function update(string $token, string $bytes): \Easymailing\Sdk\Generated\Dto\TemplateImage_template_image_read
     {
-        $result = $this->client->request('PUT', $this->resolvePath('/template_image_uploads/{token}', ['token' => $token]), pathTemplate: '/template_image_uploads/{token}');
+        if (!preg_match('/^[A-Za-z0-9_-]+$/D', $token)) {
+            throw new \InvalidArgumentException('Invalid upload token');
+        }
+        $result = $this->client->request('PUT', $this->resolvePath('/template_image_uploads/{token}', ['token' => $token]), pathTemplate: '/template_image_uploads/{token}', bodyBytes: $bytes, singleUseLink: true);
         $data = is_array($result['data']) ? $result['data'] : [];
         return \Easymailing\Sdk\Generated\Dto\TemplateImage_template_image_read::fromArray($data);
     }

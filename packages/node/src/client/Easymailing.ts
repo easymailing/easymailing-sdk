@@ -61,6 +61,10 @@ export interface RequestArgs {
   path: string;
   query?: Record<string, string | number | boolean | readonly string[]>;
   body?: unknown;
+  /** Raw file payload, sent without JSON serialization. */
+  bodyBytes?: Uint8Array;
+  /** The link itself authorizes one request. Never send account credentials or replay it. */
+  singleUseLink?: boolean;
   headers?: Record<string, string>;
   /**
    * Stable path template for telemetry (`/audiences/{audienceUuid}/members/{uuid}`).
@@ -132,26 +136,30 @@ export class Easymailing {
   }
 
   async request<T = unknown>(args: RequestArgs): Promise<RequestResult<T>> {
+    if ("bodyBytes" in args && (!(args.bodyBytes instanceof Uint8Array) || args.body !== undefined)) {
+      throw new TypeError("An upload requires a Uint8Array and no JSON body");
+    }
+    const singleUse = args.singleUseLink === true;
+    const maxRetries = singleUse ? 0 : this.retryPolicy.maxRetries;
     const url = this.buildUrl(args.path, args.query);
-    const headers: Record<string, string> = { ...this.commonHeaders(), ...(args.headers ?? {}) };
+    const headers = singleUse ? this.commonHeaders(true) : { ...this.commonHeaders(), ...args.headers };
     const body = args.body === undefined ? undefined : JSON.stringify(args.body);
-    // RFC 7231 §3.1.1.5: clients SHOULD send Content-Type when the request has
-    // a payload body. The SDK always serialises bodies as JSON, so default to
-    // `application/json` unless the caller has explicitly set their own
-    // Content-Type (case-insensitive — HTTP headers are case-insensitive).
-    if (body !== undefined && !hasHeaderCi(headers, "content-type")) {
-      headers["Content-Type"] = "application/json";
+    if ((body !== undefined || args.bodyBytes !== undefined) && !hasHeaderCi(headers, "content-type")) {
+      headers["Content-Type"] = args.bodyBytes === undefined ? "application/json" : "application/octet-stream";
     }
     const request: TransportRequest = {
       method: args.method,
       url,
       headers,
       body,
+      ...(args.bodyBytes === undefined ? {} : { bodyBytes: args.bodyBytes }),
     };
 
     // Telemetry context: requestId correlates start → retry → end.
     const requestId = newRequestId();
-    const pathTemplate = args.pathTemplate ?? args.path;
+    const pathTemplate = args.pathTemplate ?? (singleUse ? "/{token}" : args.path);
+    const path = singleUse ? pathTemplate : args.path;
+    const debugUrl = singleUse ? pathTemplate : url;
     const startedAt = Date.now();
     const startEvent: RequestStartEvent = {
       v: 1,
@@ -159,7 +167,7 @@ export class Easymailing {
       timestamp: startedAt,
       requestId,
       method: args.method,
-      path: args.path,
+      path,
       pathTemplate,
     };
     this.emit(startEvent);
@@ -167,13 +175,13 @@ export class Easymailing {
     let attempt = 1;
     while (true) {
       let response: TransportResponse;
-      if (this.debug) console.error(`[easymailing] → ${args.method} ${url}`);
+      if (this.debug) console.error(`[easymailing] → ${args.method} ${debugUrl}`);
       try {
         response = await this.transport.send(request);
       } catch (err) {
         // Network error: count it as a final attempt failure for telemetry,
         // emit retry if we will retry, else emit end with error.
-        if (attempt - 1 < this.retryPolicy.maxRetries) {
+        if (attempt - 1 < maxRetries) {
           const delay = this.retryPolicy.computeDelay(attempt - 1, null);
           this.emit({
             v: 1,
@@ -181,7 +189,7 @@ export class Easymailing {
             timestamp: Date.now(),
             requestId,
             method: args.method,
-            path: args.path,
+            path,
             pathTemplate,
             attempt,
             reason: "network",
@@ -193,12 +201,12 @@ export class Easymailing {
         }
         const networkErr = new NetworkError("Network request failed", err);
         this.emit(this.buildEndEvent(
-          requestId, args.method, args.path, pathTemplate, startedAt,
-          0, attempt, undefined, networkErr, true,
+          requestId, args.method, path, pathTemplate, startedAt,
+          0, attempt, undefined, networkErr, !singleUse,
         ));
         throw networkErr;
       }
-      if (this.debug) console.error(`[easymailing] ← ${response.status} ${url}`);
+      if (this.debug) console.error(`[easymailing] ← ${response.status} ${debugUrl}`);
 
       if (response.status >= 200 && response.status < 300) {
         const rateLimit = parseRateLimit(response.headers);
@@ -214,7 +222,7 @@ export class Easymailing {
               err,
             );
             this.emit(this.buildEndEvent(
-              requestId, args.method, args.path, pathTemplate, startedAt,
+              requestId, args.method, path, pathTemplate, startedAt,
               response.status, attempt, rateLimit, malformed, false,
             ));
             throw malformed;
@@ -222,13 +230,13 @@ export class Easymailing {
         }
         const data = parseAsHydraIfPossible<T>(raw);
         this.emit(this.buildEndEvent(
-          requestId, args.method, args.path, pathTemplate, startedAt,
+          requestId, args.method, path, pathTemplate, startedAt,
           response.status, attempt, rateLimit, undefined, false,
         ));
         return { data, rateLimit, raw };
       }
 
-      if (attempt - 1 < this.retryPolicy.maxRetries && shouldRetry(args.method, response.status)) {
+      if (attempt - 1 < maxRetries && shouldRetry(args.method, response.status)) {
         const err = fromResponse(response);
         const retryAfter = err instanceof RateLimitError ? err.retryAfterSeconds : null;
         const delay = this.retryPolicy.computeDelay(attempt - 1, retryAfter);
@@ -240,7 +248,7 @@ export class Easymailing {
           timestamp: Date.now(),
           requestId,
           method: args.method,
-          path: args.path,
+          path,
           pathTemplate,
           attempt,
           reason,
@@ -256,8 +264,8 @@ export class Easymailing {
       const finalErr = fromResponse(response);
       const rateLimit = parseRateLimit(response.headers);
       this.emit(this.buildEndEvent(
-        requestId, args.method, args.path, pathTemplate, startedAt,
-        response.status, attempt, rateLimit, finalErr, false,
+        requestId, args.method, path, pathTemplate, startedAt,
+        response.status, attempt, rateLimit, singleUse ? new Error("Single-use upload failed") : finalErr, false,
       ));
       throw finalErr;
     }
@@ -307,10 +315,10 @@ export class Easymailing {
     };
   }
 
-  private commonHeaders(): Record<string, string> {
+  private commonHeaders(singleUse = false): Record<string, string> {
     return {
-      ...this.authHeader(),
-      Accept: "application/ld+json",
+      ...(singleUse ? {} : this.authHeader()),
+      Accept: singleUse ? "application/json" : "application/ld+json",
       "User-Agent": this.userAgent,
     };
   }

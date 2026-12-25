@@ -11,11 +11,14 @@ export class TemplateImageUploadsResource {
     protected readonly boundParams: Record<string, string> = {},
   ) {}
 
-  async update(token: string): Promise<components["schemas"]["TemplateImage-template_image.read"]> {
+  async update(token: string, bytes: Uint8Array): Promise<components["schemas"]["TemplateImage-template_image.read"]> {
+    if (typeof token !== "string" || !/^[A-Za-z0-9_-]+$/.test(token)) throw new TypeError("Invalid upload token");
     const result = await this.client.request<components["schemas"]["TemplateImage-template_image.read"]>({
       method: "PUT",
       path: pathWithParams("/template_image_uploads/{token}", { token: token }),
       pathTemplate: "/template_image_uploads/{token}",
+      bodyBytes: bytes,
+      singleUseLink: true,
     });
     return result.data;
   }

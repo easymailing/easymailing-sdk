@@ -11,6 +11,14 @@ aliases:
     canonical: webhookConfigs
 
 operations:
+  upload_template_image:
+    resource: templateImages
+    method: create
+    binaryUpload: direct
+  upload_template_image_with_link:
+    resource: templateImageUploads
+    method: update
+    binaryUpload: single-use
   create_campaign_revalidation:
     resource: campaigns
     method: createRevalidation

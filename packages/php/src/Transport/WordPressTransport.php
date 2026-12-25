@@ -52,7 +52,7 @@ final class WordPressTransport implements Transport
             'method' => $request->method,
             'headers' => $request->headers,
             'timeout' => $this->timeoutSeconds,
-            'redirection' => 5,
+            'redirection' => ($request->headers['Content-Type'] ?? '') === 'application/octet-stream' ? 0 : 5,
             'sslverify' => !$this->skipSslVerify,
             // Disable cookies/user_agent override — we set User-Agent in the
             // Easymailing client, WP would otherwise inject "WordPress/x.y".

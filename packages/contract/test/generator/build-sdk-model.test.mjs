@@ -9,6 +9,14 @@ import { buildSdkModel } from "../../scripts/generator/build-sdk-model.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name) => JSON.parse(readFileSync(resolve(here, "fixtures", name), "utf8"));
 
+test("a binary mapping cannot silently replace a JSON request", () => {
+  const ops = readOpenApiOperations(fixture("02-custom-operations.json"));
+  const operations = {
+    create_campaign_revalidation: { resource: "campaigns", method: "revalidate", binaryUpload: "direct" },
+  };
+  assert.throws(() => buildSdkModel(ops, { operations }), /Invalid binary upload mapping/);
+});
+
 test("explicit mappings attach custom operations to canonical resources", () => {
   const ops = readOpenApiOperations(fixture("02-custom-operations.json"));
   const model = buildSdkModel(ops, {

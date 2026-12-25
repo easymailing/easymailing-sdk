@@ -18,8 +18,6 @@ final class MySuscription_my_suscription_read
         public readonly ?int $automation_triggers = null,
         public readonly ?int $automations = null,
         public readonly ?bool $can_have_ai_overage = null,
-        /** @var list<array<string,mixed>>|null */
-        public readonly ?array $capabilities = null,
         public readonly ?int $credits = null,
         public readonly ?int $credits_used = null,
         public readonly ?string $domain = null,
@@ -29,7 +27,6 @@ final class MySuscription_my_suscription_read
         public readonly ?int $max_subscribers = null,
         public readonly ?bool $sms_campaigns_enabled = null,
         public readonly ?int $sms_credits = null,
-        public readonly ?int $sms_credits_available = null,
         public readonly ?int $sms_credits_remaining = null,
         public readonly ?int $sms_credits_used = null,
         public readonly ?int $subscribers_used = null,
@@ -37,6 +34,9 @@ final class MySuscription_my_suscription_read
         public readonly ?AuthenticatedUser_my_suscription_read $user = null,
         public readonly ?string $uuid = null,
         public readonly ?int $websites = null,
+        /** @var list<array<string,mixed>>|null */
+        public readonly ?array $capabilities = null,
+        public readonly ?int $sms_credits_available = null,
     ) {
     }
 
@@ -52,7 +52,6 @@ final class MySuscription_my_suscription_read
             automation_triggers: $data['automation_triggers'] ?? null,
             automations: $data['automations'] ?? null,
             can_have_ai_overage: $data['can_have_ai_overage'] ?? null,
-            capabilities: isset($data['capabilities']) ? $data['capabilities'] : null,
             credits: $data['credits'] ?? null,
             credits_used: $data['credits_used'] ?? null,
             domain: $data['domain'] ?? null,
@@ -62,7 +61,6 @@ final class MySuscription_my_suscription_read
             max_subscribers: $data['max_subscribers'] ?? null,
             sms_campaigns_enabled: $data['sms_campaigns_enabled'] ?? null,
             sms_credits: $data['sms_credits'] ?? null,
-            sms_credits_available: $data['sms_credits_available'] ?? null,
             sms_credits_remaining: $data['sms_credits_remaining'] ?? null,
             sms_credits_used: $data['sms_credits_used'] ?? null,
             subscribers_used: $data['subscribers_used'] ?? null,
@@ -70,6 +68,8 @@ final class MySuscription_my_suscription_read
             user: isset($data['user']) ? AuthenticatedUser_my_suscription_read::fromArray($data['user']) : null,
             uuid: $data['uuid'] ?? null,
             websites: $data['websites'] ?? null,
+            capabilities: isset($data['capabilities']) ? $data['capabilities'] : null,
+            sms_credits_available: $data['sms_credits_available'] ?? null,
         );
     }
 
@@ -85,7 +85,6 @@ final class MySuscription_my_suscription_read
             'automation_triggers' => $this->automation_triggers,
             'automations' => $this->automations,
             'can_have_ai_overage' => $this->can_have_ai_overage,
-            'capabilities' => $this->capabilities,
             'credits' => $this->credits,
             'credits_used' => $this->credits_used,
             'domain' => $this->domain,
@@ -95,7 +94,6 @@ final class MySuscription_my_suscription_read
             'max_subscribers' => $this->max_subscribers,
             'sms_campaigns_enabled' => $this->sms_campaigns_enabled,
             'sms_credits' => $this->sms_credits,
-            'sms_credits_available' => $this->sms_credits_available,
             'sms_credits_remaining' => $this->sms_credits_remaining,
             'sms_credits_used' => $this->sms_credits_used,
             'subscribers_used' => $this->subscribers_used,
@@ -103,6 +101,8 @@ final class MySuscription_my_suscription_read
             'user' => $this->user?->toArray(),
             'uuid' => $this->uuid,
             'websites' => $this->websites,
+            'capabilities' => $this->capabilities,
+            'sms_credits_available' => $this->sms_credits_available,
         ];
     }
 
@@ -117,7 +117,6 @@ final class MySuscription_my_suscription_read
             automation_triggers: array_key_exists('automation_triggers', $fields) ? $fields['automation_triggers'] : $this->automation_triggers,
             automations: array_key_exists('automations', $fields) ? $fields['automations'] : $this->automations,
             can_have_ai_overage: array_key_exists('can_have_ai_overage', $fields) ? $fields['can_have_ai_overage'] : $this->can_have_ai_overage,
-            capabilities: array_key_exists('capabilities', $fields) ? $fields['capabilities'] : $this->capabilities,
             credits: array_key_exists('credits', $fields) ? $fields['credits'] : $this->credits,
             credits_used: array_key_exists('credits_used', $fields) ? $fields['credits_used'] : $this->credits_used,
             domain: array_key_exists('domain', $fields) ? $fields['domain'] : $this->domain,
@@ -127,7 +126,6 @@ final class MySuscription_my_suscription_read
             max_subscribers: array_key_exists('max_subscribers', $fields) ? $fields['max_subscribers'] : $this->max_subscribers,
             sms_campaigns_enabled: array_key_exists('sms_campaigns_enabled', $fields) ? $fields['sms_campaigns_enabled'] : $this->sms_campaigns_enabled,
             sms_credits: array_key_exists('sms_credits', $fields) ? $fields['sms_credits'] : $this->sms_credits,
-            sms_credits_available: array_key_exists('sms_credits_available', $fields) ? $fields['sms_credits_available'] : $this->sms_credits_available,
             sms_credits_remaining: array_key_exists('sms_credits_remaining', $fields) ? $fields['sms_credits_remaining'] : $this->sms_credits_remaining,
             sms_credits_used: array_key_exists('sms_credits_used', $fields) ? $fields['sms_credits_used'] : $this->sms_credits_used,
             subscribers_used: array_key_exists('subscribers_used', $fields) ? $fields['subscribers_used'] : $this->subscribers_used,
@@ -135,6 +133,8 @@ final class MySuscription_my_suscription_read
             user: array_key_exists('user', $fields) ? $fields['user'] : $this->user,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
             websites: array_key_exists('websites', $fields) ? $fields['websites'] : $this->websites,
+            capabilities: array_key_exists('capabilities', $fields) ? $fields['capabilities'] : $this->capabilities,
+            sms_credits_available: array_key_exists('sms_credits_available', $fields) ? $fields['sms_credits_available'] : $this->sms_credits_available,
         );
     }
 }

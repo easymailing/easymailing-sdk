@@ -1465,8 +1465,8 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `create` | `em.templateImages.create()` | `POST` | `/template_images` | - | - | `TemplateImage-template_image.read` | `upload_template_image` |
 | `import` | `em.templateImages.import(body)` | `POST` | `/template_images/actions/import` | - | `TemplateImage.ImportTemplateImageInput-template_image.import` | `TemplateImage-template_image.read` | `import_template_image` |
+| `create` | `em.templateImages.create(bytes, filename)` | `POST` | `/template_images` | - | `application/octet-stream` | `TemplateImage-template_image.read` | `upload_template_image` |
 
 ### <a id="templateImageUploadLinks"></a>`templateImageUploadLinks`
 
@@ -1484,7 +1484,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `update` | `em.templateImageUploads.update("token")` | `PUT` | `/template_image_uploads/{token}` | - | - | `TemplateImage-template_image.read` | `upload_template_image_with_link` |
+| `update` | `em.templateImageUploads.update("token", bytes)` | `PUT` | `/template_image_uploads/{token}` | - | `application/octet-stream` | `TemplateImage-template_image.read` | `upload_template_image_with_link` |
 
 ### <a id="templates"></a>`templates`
 

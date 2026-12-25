@@ -8,6 +8,14 @@ declare const em: Easymailing;
 em.audiences.list({ page: 1 });
 em.audiences.list({ itemsPerPage: 50 });
 em.mySubscription.get();
+em.templateImages.create(new Uint8Array([0, 255]), "photo.png");
+em.templateImageUploads.update("TOKEN", Buffer.from([0, 255]));
+em.templateImageUploadLinks.create({ filename: null });
+em.templateImages.import({ url: "https://cdn.example.test/photo.png", filename: null });
+const plan: Awaited<ReturnType<typeof em.mySubscription.get>> = {
+  capabilities: [{ key: "crm", value: false, used: 0, breakdown: [{ amount: false, expires_at: null }] }],
+  sms_credits_available: 0,
+};
 em.audiences("AUD").members.subscribe("M", { channels: ["email"] });
 em.audiences("AUD").members.addToGroup("MEMBER", "GROUP");
 em.formSubmissions.create({
@@ -39,6 +47,11 @@ const additionalValues: Pick<components["schemas"], "ActivityChannel" | "Activit
 };
 
 // These should not compile.
+// @ts-expect-error -- an upload must include the raw image bytes
+em.templateImages.create();
+// @ts-expect-error -- JSON objects cannot be sent as image bytes
+em.templateImageUploads.update("TOKEN", { file: "photo.png" });
+
 // @ts-expect-error -- a retryable submission requires an external ID
 em.formSubmissions.create({ form: "/external_forms/FORM", answers: { phone: "123" } });
 

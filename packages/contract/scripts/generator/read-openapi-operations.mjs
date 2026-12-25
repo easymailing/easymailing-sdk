@@ -27,6 +27,8 @@ export function readOpenApiOperations(openapi) {
         pathParams: orderPathParams(path, params.filter((p) => p.in === "path")),
         queryParams: params.filter((p) => p.in === "query"),
         requestSchema: readRequestSchema(operation),
+        binaryBody: operation.requestBody?.content?.["application/octet-stream"]?.schema?.format === "binary",
+        filenameHeader: params.some(p => p.in === "header" && p.name === "X-File-Name"),
         responseSchema: readResponseSchema(operation),
         returnsPage: returnsPage(operation),
       };

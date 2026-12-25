@@ -34,6 +34,8 @@
     "EmailSender_jsonld_email_sender_read": ["address", "iri", "kind", "name", "owned", "signatures", "uuid"],
     "MeetingCalendar_meeting_calendar_read": ["account_email", "calendar_id", "connection_uuid", "iri", "name", "owned", "uuid", "writable"],
     "MeetingCalendar_jsonld_meeting_calendar_read": ["account_email", "calendar_id", "connection_uuid", "iri", "name", "owned", "uuid", "writable"],
+    "MySuscription_my_suscription_read": ["ai_cost_limit_cents", "ai_cost_used_cents", "ai_overage_limit_cents", "allow_ai_overage", "audiences", "automation_triggers", "automations", "can_have_ai_overage", "credits", "credits_used", "domain", "expiration_date", "iri", "locale", "max_subscribers", "sms_campaigns_enabled", "sms_credits", "sms_credits_remaining", "sms_credits_used", "subscribers_used", "tier", "user", "uuid", "websites"],
+    "MySuscription_jsonld_my_suscription_read": ["ai_cost_limit_cents", "ai_cost_used_cents", "ai_overage_limit_cents", "allow_ai_overage", "audiences", "automation_triggers", "automations", "can_have_ai_overage", "credits", "credits_used", "domain", "expiration_date", "iri", "locale", "max_subscribers", "sms_campaigns_enabled", "sms_credits", "sms_credits_remaining", "sms_credits_used", "subscribers_used", "tier", "user", "uuid", "websites"],
     "Opportunity": ["attributes", "closed_at", "company", "contacts", "created_at", "created_by", "description", "expected_close_date", "loss_note", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
     "Opportunity_opportunity_list": ["closed_at", "company", "contacts", "created_at", "created_by", "expected_close_date", "iri", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
     "Opportunity_opportunity_list_opportunity_detail": ["attributes", "closed_at", "company", "contacts", "created_at", "created_by", "description", "expected_close_date", "iri", "loss_note", "loss_reason", "owner", "pipeline", "probability", "probability_mode", "record_source", "reference_value", "stage", "stage_entered_at", "status", "title", "updated_at", "uuid", "value"],
@@ -65,7 +67,8 @@
     "InquiryForm.InquiryFormCreateInput",
     "InquiryForm.InquiryFormDuplicateInput",
     "InquiryForm.InquiryFormUpdateInput",
-    "InquiryForm.SubscriptionFormPopupBehaviorInput"
+    "InquiryForm.SubscriptionFormPopupBehaviorInput",
+    "TemplateImageUploadLink.CreateTemplateImageUploadLinkInput-template_image_upload_link.write"
   ],
   "previousEnums": {
     "BookingCalendarCheckStatus": "BookingPageCheckStatus"

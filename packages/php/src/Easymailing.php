@@ -113,6 +113,8 @@ final class Easymailing
      *   for metrics aggregation without UUID cardinality blow-up. Generated
      *   resources always set this; manual callers can pass it explicitly.
      *   Falls back to $path when omitted.
+     * @param ?string $bodyBytes Raw file payload, sent without JSON serialization.
+     * @param bool $singleUseLink The link itself authorizes one request. Never send account credentials or replay it.
      * @return array{data: mixed, rateLimit: RateLimitInfo, raw: mixed}
      */
     public function request(
@@ -122,20 +124,30 @@ final class Easymailing
         ?array $query = null,
         ?array $headers = null,
         ?string $pathTemplate = null,
+        ?string $bodyBytes = null,
+        bool $singleUseLink = false,
     ): array {
+        if ($bodyBytes !== null && $body !== null) {
+            throw new InvalidArgumentException('Cannot send a file and a JSON body together');
+        }
         $url = $this->buildUrl($path, $query);
-        $mergedHeaders = [...$this->commonHeaders(), ...($headers ?? [])];
-        $bodyJson = $body === null ? null : json_encode($body, JSON_THROW_ON_ERROR);
-        if ($bodyJson !== null && !self::hasHeaderCi($mergedHeaders, 'content-type')) {
-            $mergedHeaders['Content-Type'] = 'application/json';
+        $mergedHeaders = $singleUseLink ? $this->commonHeaders(true) : [...$this->commonHeaders(), ...($headers ?? [])];
+        $payload = $bodyBytes ?? ($body === null ? null : json_encode($body, JSON_THROW_ON_ERROR));
+        if ($payload !== null && !self::hasHeaderCi($mergedHeaders, 'content-type')) {
+            $mergedHeaders['Content-Type'] = $bodyBytes === null ? 'application/json' : 'application/octet-stream';
         }
         $req = new TransportRequest(
             method: $method,
             url: $url,
             headers: $mergedHeaders,
-            body: $bodyJson,
+            body: $payload,
         );
 
+        // Only the transport needs the real path. Debug output and events use the template.
+        if ($singleUseLink) {
+            $path = $url = $pathTemplate ?? '/{token}';
+        }
+        $maxRetries = $singleUseLink ? 0 : $this->retryPolicy->maxRetries;
         $requestId = \Easymailing\Sdk\Telemetry\SdkEvent::newRequestId();
         $effectiveTemplate = $pathTemplate ?? $path;
         $startedAtMs = (int) (microtime(true) * 1000);
@@ -156,7 +168,7 @@ final class Easymailing
             try {
                 $response = $this->transport->send($req);
             } catch (Throwable $err) {
-                if ($attempt - 1 < $this->retryPolicy->maxRetries) {
+                if ($attempt - 1 < $maxRetries) {
                     $delay = $this->retryPolicy->computeDelayMs($attempt - 1, null);
                     $this->emit(\Easymailing\Sdk\Telemetry\SdkEvent::create(
                         type: \Easymailing\Sdk\Telemetry\EventTypes::REQUEST_RETRY,
@@ -171,7 +183,7 @@ final class Easymailing
                     continue;
                 }
                 $netErr = new NetworkException('Network request failed', $err);
-                $this->emitRequestEnd($requestId, $method, $path, $effectiveTemplate, $startedAtMs, 0, $attempt, null, $netErr, true);
+                $this->emitRequestEnd($requestId, $method, $path, $effectiveTemplate, $startedAtMs, 0, $attempt, null, $netErr, !$singleUseLink);
                 throw $netErr;
             }
             if ($this->debug) fwrite(STDERR, "[easymailing] ← {$response->status} {$url}\n");
@@ -199,7 +211,7 @@ final class Easymailing
                 return ['data' => $data, 'rateLimit' => $rateLimit, 'raw' => $raw];
             }
 
-            if ($attempt - 1 < $this->retryPolicy->maxRetries && ShouldRetry::evaluate($method, $response->status)) {
+            if ($attempt - 1 < $maxRetries && ShouldRetry::evaluate($method, $response->status)) {
                 $err = ResponseToException::from($response);
                 $retryAfter = $err instanceof RateLimitException ? $err->retryAfterSeconds : null;
                 $delay = $this->retryPolicy->computeDelayMs($attempt - 1, $retryAfter);
@@ -225,7 +237,8 @@ final class Easymailing
 
             $rateLimit = RateLimitInfo::fromHeaders($response->headers);
             $finalErr = ResponseToException::from($response);
-            $this->emitRequestEnd($requestId, $method, $path, $effectiveTemplate, $startedAtMs, $response->status, $attempt, $rateLimit, $finalErr, false);
+            $eventError = $singleUseLink ? new \RuntimeException('Single-use upload failed') : $finalErr;
+            $this->emitRequestEnd($requestId, $method, $path, $effectiveTemplate, $startedAtMs, $response->status, $attempt, $rateLimit, $eventError, false);
             throw $finalErr;
         }
     }
@@ -290,11 +303,11 @@ final class Easymailing
     }
 
     /** @return array<string, string> */
-    private function commonHeaders(): array
+    private function commonHeaders(bool $singleUse = false): array
     {
         return [
-            ...($this->authHeader)(),
-            'Accept' => 'application/ld+json',
+            ...($singleUse ? [] : ($this->authHeader)()),
+            'Accept' => $singleUse ? 'application/json' : 'application/ld+json',
             'User-Agent' => $this->userAgent,
         ];
     }

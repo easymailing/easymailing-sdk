@@ -9,6 +9,8 @@ use Easymailing\Sdk\Generated\Dto\AutomationStep_AutomationStepDelay_automation_
 use Easymailing\Sdk\Generated\Dto\BookingPage_booking_page_read;
 use Easymailing\Sdk\Generated\Dto\MeetingCalendar_meeting_calendar_read;
 use Easymailing\Sdk\Generated\Dto\Member_member_action_member_subscribe;
+use Easymailing\Sdk\Generated\Dto\MySuscription_jsonld_my_suscription_read;
+use Easymailing\Sdk\Generated\Dto\MySuscription_my_suscription_read;
 use Easymailing\Sdk\Generated\Enum\ActivityChannel;
 use Easymailing\Sdk\Generated\Enum\ActivityReferenceKind;
 use Easymailing\Sdk\Generated\Enum\BookingCalendarCheckStatus;
@@ -69,6 +71,35 @@ final class PublishedSignaturesTest extends TestCase
         self::assertSame('uuid', $calendar->uuid);
         self::assertFalse($calendar->writable);
         self::assertNull($calendar->provider);
+    }
+
+    public function testSubscriptionKeepsThePublishedCreditAndSmsPositions(): void
+    {
+        foreach ([MySuscription_my_suscription_read::class, MySuscription_jsonld_my_suscription_read::class] as $class) {
+            $plan = new $class(
+                null, null, null, null, null, null, null, null, 100, 25, 'example.test', null,
+                null, 'es', null, true, 80, 60, 20, 10, 'pro', null, 'id', 3,
+            );
+            self::assertSame(100, $plan->credits);
+            self::assertSame(60, $plan->sms_credits_remaining);
+            self::assertSame(3, $plan->websites);
+            self::assertNull($plan->capabilities);
+            self::assertNull($plan->sms_credits_available);
+        }
+    }
+
+    public function testSubscriptionPreservesZeroUsageAndFeatureValues(): void
+    {
+        $limits = [
+            ['key' => 'audiences', 'value' => -1, 'used' => 0],
+            ['key' => 'crm', 'value' => false, 'used' => null, 'breakdown' => [
+                ['source' => 'plan', 'amount' => false, 'expires_at' => null],
+            ]],
+        ];
+        $this->transport->enqueue(200, ['capabilities' => $limits, 'sms_credits_available' => 0]);
+        $plan = $this->client->mySubscription->get();
+        self::assertSame($limits, $plan->toArray()['capabilities']);
+        self::assertSame(0, $plan->sms_credits_available);
     }
 
     public function testCalendarStatusRetainsEnumIdentityForPreviouslySupportedValues(): void

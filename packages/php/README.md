@@ -73,6 +73,24 @@ If that credential submits marketing permissions, include the original
 For form settings, typed inputs leave unset options out of the request.
 Pass an associative array to send an explicit `null` where allowed.
 
+## Template images
+
+Use the returned `url` as the image source in the email template.
+
+```php
+$bytes = file_get_contents('photo.png');
+if ($bytes === false) {
+    throw new RuntimeException('Cannot read photo.png');
+}
+$image = $em->templateImages->create($bytes, 'photo.png');
+$imported = $em->templateImages->import(['url' => 'https://example.com/photo.png']);
+```
+
+For a delegated upload, create a link with `$em->templateImageUploadLinks->create([])`.
+Keep its `upload_url` private. The recipient can PUT the file to that address
+without an API key. In the SDK, pass the last path segment as the token to
+`$em->templateImageUploads->update($token, $bytes)`. The SDK sends this request once.
+
 ## Generated resources
 
 Most API endpoints are exposed as generated resources on the client. The full
@@ -151,7 +169,8 @@ $em = new Easymailing(
 );
 ```
 
-Bodies are JSON-encoded automatically and the SDK sets
+Image uploads send raw bytes with `Content-Type: application/octet-stream`.
+For JSON requests, the SDK encodes the body and sets
 `Content-Type: application/json` on POST/PUT/PATCH/DELETE-with-body. If you pass
 your own `Content-Type` header (any casing) it wins — useful for
 `application/merge-patch+json` and similar.
