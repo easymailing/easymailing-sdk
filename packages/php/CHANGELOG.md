@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0-alpha.0](https://github.com/easymailing/easymailing-sdk/compare/v0.9.0-alpha.0...v0.10.0-alpha.0) (2026-12-25)
+
+
+### Features
+
+* **sdk:** upload template images and read plan limits and usage ([84eadbc](https://github.com/easymailing/easymailing-sdk/commit/84eadbc91c456bb43bc12ae0b12e59e3c6fc934a))
+
 ## [0.9.0-alpha.0](https://github.com/easymailing/easymailing-sdk/compare/v0.8.0-alpha.0...v0.9.0-alpha.0) (2026-12-24)
 
 
