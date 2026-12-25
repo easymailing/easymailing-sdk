@@ -9430,7 +9430,7 @@ export interface paths {
         };
         /**
          * Get plan and usage
-         * @description Returns the plan (tier) and expiry date of the account, its limits (subscribers, audiences, automations, triggers, landing pages) and what has been used so far, including credits, AI cost and SMS credits. A limit of `-1` means unlimited. When the call is made on behalf of a user, it also returns that user's name, email, role and time zone.
+         * @description Returns the plan (tier) and expiry date of the account, its limits (subscribers, audiences, automations, landing pages) and what has been used so far, including credits, AI cost and SMS credits. The limits are the ones the account is held to: what the plan includes plus what was bought or granted on top, so they can be higher than the ones of the tier. `capabilities` gives each limit and feature with its use and where it comes from. A limit of `-1` means unlimited. When the call is made on behalf of a user, it also returns that user's name, email, role and time zone.
          *
          *     **When to use:** To know whether the account is within its plan before creating something that counts against a limit, or to check that a key or token works and which account it belongs to.
          *
@@ -12243,6 +12243,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/template_image_upload_links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create an image upload link
+         * @description Returns a temporary address to upload ONE image file to the file manager of the account, the one of the template editor. Whoever has the link sends the file with a `PUT` and no API key; the answer of that upload has the public `url` of the image.
+         *
+         *     **When to use:** When the image is a file on a computer: run the returned `curl_command` with the path of the file, read `url` in its answer and put it in the `src` of the image in `create_template` or `update_template`. Create one link per image.
+         *
+         *     **When not to use:** If the image is already on a public address use `import_template_image`, which needs no upload. Without a terminal or another way to send a file, ask the user to upload it in the file manager of the template editor.
+         *
+         *     **Side effects:** None until the file is sent. The link lasts 15 minutes, stores a single image and works only while the credential that created it can create templates. Anyone with the link can use it, so do not share it. The file: PNG, JPEG, GIF or WebP, up to 5,000,000 bytes, 8,000 pixels per side and 40 megapixels.
+         *
+         *     **Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.
+         */
+        post: operations["create_template_image_upload_link"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/template_image_uploads/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload a template image with a link
+         * @description Stores an image in the file manager of the account through a single-use link of `create_template_image_upload_link`, and returns its public URL. The request body is the raw file, with any `Content-Type`; it needs no API key or token, because the link identifies the account.
+         *
+         *     **When to use:** To send the file of an upload link, for example with `curl -T`. Then put the returned `url` in the `src` of the image in `create_template` or `update_template`.
+         *
+         *     **When not to use:** With an API key at hand use `upload_template_image`. The link stores one image and lasts 15 minutes; if the image is refused, the same link can be used again.
+         *
+         *     **Side effects:** The image appears in the file manager of the template editor and anyone with its URL can see it. A stored file is never overwritten: if the name is taken by a different image the new one gets a number, and the same image with the same name returns the existing file. It cannot be deleted through the API. The link stops working.
+         *
+         *     **Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability. The permission is the one of the credential that created the link, checked again on every upload.
+         */
+        put: operations["upload_template_image_with_link"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/template_images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a template image
+         * @description Stores an image in the file manager of the account, the one of the template editor, and returns its public URL. The request body is the raw file, not JSON.
+         *
+         *     **When to use:** From an integration that has the file, before `create_template` or `update_template`: put the returned `url` in the `src` of the image.
+         *
+         *     **When not to use:** If the image is already on a public address use `import_template_image`; to let someone without the API key send the file use `create_template_image_upload_link`. Images of booking pages have their own operation.
+         *
+         *     **Side effects:** The image appears in the file manager of the template editor and anyone with its URL can see it. A stored file is never overwritten: if the name is taken by a different image the new one gets a number, and the same image with the same name returns the existing file. It cannot be deleted through the API.
+         *
+         *     **Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.
+         */
+        post: operations["upload_template_image"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/template_images/actions/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import a template image from a URL
+         * @description Downloads an image from a public `https://` address, stores a copy in the file manager of the account, the one of the template editor, and returns its public URL.
+         *
+         *     **When to use:** When the image is already on the internet (the website of the customer, a temporary link of an image generator, a stock photo) and it goes in an email. Put the returned `url` in the `src` of the image in `create_template` or `update_template`, so the email does not depend on another server.
+         *
+         *     **When not to use:** For a file on a computer use `create_template_image_upload_link`. An address that needs signing in, or a web page that shows the image instead of the image itself, does not work.
+         *
+         *     **Side effects:** The image appears in the file manager of the template editor and anyone with its URL can see it. A stored file is never overwritten: if the name is taken by a different image the new one gets a number, and the same image with the same name returns the existing file. It cannot be deleted through the API. The server of the address receives one request from Easymailing.
+         *
+         *     **Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.
+         */
+        post: operations["import_template_image"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/templates": {
         parameters: {
             query?: never;
@@ -12269,6 +12381,8 @@ export interface paths {
          * @description Saves a new email template. Send the design either as HTML in `content` (a custom-HTML template, `code_own`) or as `simple_json_code` (a visual-editor template, `be_editor`, whose HTML is generated for you).
          *
          *     Personalize the content with the merge tags of the audience (`list_audience_merge_tags`). Email templates must include the unsubscribe link `{{ link.campaign.unsuscribe }}`; other useful tags are `{{ link.list.update_profile }}`, `{{ text.list.suscriber.email }}` and `{{ text.list.company.name }}`.
+         *
+         *     Images need a public address: store them first with `import_template_image` (from a URL) or `create_template_image_upload_link` (from a file) and use the returned `url` in their `src`.
          *
          *     **When to use:** To store a design you wrote or generated so that campaigns and automations can use it. The result is referenced by its IRI (`/templates/{uuid}`).
          *
@@ -12334,6 +12448,8 @@ export interface paths {
         /**
          * Update a template
          * @description Changes the title and design of a template. A custom-HTML template (`code_own`) takes `content`; a visual-editor template (`be_editor`) takes `simple_json_code`.
+         *
+         *     New images need a public address: store them first with `import_template_image` or `create_template_image_upload_link`.
          *
          *     **When to use:** To fix or redesign a template. Campaigns that use it and have not been sent yet (draft, ready or scheduled) get the new design; sent campaigns keep theirs.
          *
@@ -65482,7 +65598,7 @@ export interface components {
             target_step?: string;
         };
         "MySuscription-my_suscription.read": {
-            /** @description AI cost limit in cents. -1 for unlimited */
+            /** @description AI cost limit in cents of the current period (plan plus grants), without the overage. -1 for unlimited */
             ai_cost_limit_cents?: number;
             /** @description AI cost used in cents */
             ai_cost_used_cents?: number;
@@ -65490,14 +65606,51 @@ export interface components {
             ai_overage_limit_cents?: number;
             /** @description Allow AI overage usage */
             allow_ai_overage?: boolean;
-            /** @description Max audiences. -1 for unlimited */
+            /** @description Max audiences of the account (plan plus grants). -1 for unlimited */
             audiences?: number;
-            /** @description Max automation triggers. */
+            /** @description Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited */
             automation_triggers?: number;
-            /** @description Max automations. -1 for unlimited */
+            /** @description Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited */
             automations?: number;
             /** @description Can have AI overage (only SUBSCRIBERS_MONTHLY plans) */
             can_have_ai_overage?: boolean;
+            /** @description Every limit and feature the account is held to, with its use and where it comes from. `null` for accounts still in the old panel. */
+            capabilities?: {
+                /** @description What adds up to `value`. */
+                breakdown?: {
+                    /**
+                     * @description What this part gives, of the same type as `value`.
+                     * @example 10
+                     */
+                    amount?: number | boolean | string | null;
+                    /**
+                     * Format: date-time
+                     * @description When this part ends. `null` when it has no end date.
+                     * @example 2027-01-31T00:00:00+00:00
+                     */
+                    expires_at?: string | null;
+                    /**
+                     * @description Where this part comes from: `plan`, or the origin of the grant (for example a purchase, a trial or a manual grant).
+                     * @example plan
+                     */
+                    source?: string;
+                }[];
+                /**
+                 * @description Limit or feature, for example `emails_automation_workflows`, `audiences`, `segments`, `users`, `crm` or `ai_budget_cents`.
+                 * @example emails_automation_workflows
+                 */
+                key?: string;
+                /**
+                 * @description How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage and company enrichments).
+                 * @example 5
+                 */
+                used?: number | null;
+                /**
+                 * @description What the account has: a number for a limit (`-1` is unlimited), `true` or `false` for a feature, a level for the CRM (`null` without it).
+                 * @example 10
+                 */
+                value?: number | boolean | string | null;
+            }[] | null;
             /** @description Credits available for the account. -1 for unlimited */
             credits?: number;
             /** @description Credits used for the account */
@@ -65515,11 +65668,16 @@ export interface components {
             locale?: string;
             /** @description Max subscribers for the account. -1 for unlimited */
             max_subscribers?: number;
-            /** @description Whether SMS campaigns feature is enabled for this subscription tier */
+            /** @description Whether the account can send SMS campaigns */
             sms_campaigns_enabled?: boolean;
             /** @description Total SMS credits available */
             sms_credits?: number;
-            /** @description SMS credits remaining (smsCredits - smsCreditsUsed) */
+            /**
+             * @description SMS credits that can be used now: `sms_credits_remaining` minus the ones reserved by sends in progress
+             * @example 95
+             */
+            sms_credits_available?: number;
+            /** @description SMS credits remaining (`sms_credits` minus `sms_credits_used`), including the ones reserved by sends in progress */
             sms_credits_remaining?: number;
             /** @description SMS credits consumed */
             sms_credits_used?: number;
@@ -65530,11 +65688,11 @@ export interface components {
             user?: components["schemas"]["AuthenticatedUser-my_suscription.read"] | null;
             /** @description Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID. */
             uuid?: string;
-            /** @description Max websites. -1 for unlimited */
+            /** @description Max published landing pages of the account (plan plus grants). -1 for unlimited */
             websites?: number;
         };
         "MySuscription.jsonld-my_suscription.read": {
-            /** @description AI cost limit in cents. -1 for unlimited */
+            /** @description AI cost limit in cents of the current period (plan plus grants), without the overage. -1 for unlimited */
             ai_cost_limit_cents?: number;
             /** @description AI cost used in cents */
             ai_cost_used_cents?: number;
@@ -65542,14 +65700,51 @@ export interface components {
             ai_overage_limit_cents?: number;
             /** @description Allow AI overage usage */
             allow_ai_overage?: boolean;
-            /** @description Max audiences. -1 for unlimited */
+            /** @description Max audiences of the account (plan plus grants). -1 for unlimited */
             audiences?: number;
-            /** @description Max automation triggers. */
+            /** @description Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited */
             automation_triggers?: number;
-            /** @description Max automations. -1 for unlimited */
+            /** @description Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited */
             automations?: number;
             /** @description Can have AI overage (only SUBSCRIBERS_MONTHLY plans) */
             can_have_ai_overage?: boolean;
+            /** @description Every limit and feature the account is held to, with its use and where it comes from. `null` for accounts still in the old panel. */
+            capabilities?: {
+                /** @description What adds up to `value`. */
+                breakdown?: {
+                    /**
+                     * @description What this part gives, of the same type as `value`.
+                     * @example 10
+                     */
+                    amount?: number | boolean | string | null;
+                    /**
+                     * Format: date-time
+                     * @description When this part ends. `null` when it has no end date.
+                     * @example 2027-01-31T00:00:00+00:00
+                     */
+                    expires_at?: string | null;
+                    /**
+                     * @description Where this part comes from: `plan`, or the origin of the grant (for example a purchase, a trial or a manual grant).
+                     * @example plan
+                     */
+                    source?: string;
+                }[];
+                /**
+                 * @description Limit or feature, for example `emails_automation_workflows`, `audiences`, `segments`, `users`, `crm` or `ai_budget_cents`.
+                 * @example emails_automation_workflows
+                 */
+                key?: string;
+                /**
+                 * @description How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage and company enrichments).
+                 * @example 5
+                 */
+                used?: number | null;
+                /**
+                 * @description What the account has: a number for a limit (`-1` is unlimited), `true` or `false` for a feature, a level for the CRM (`null` without it).
+                 * @example 10
+                 */
+                value?: number | boolean | string | null;
+            }[] | null;
             /** @description Credits available for the account. -1 for unlimited */
             credits?: number;
             /** @description Credits used for the account */
@@ -65567,11 +65762,16 @@ export interface components {
             locale?: string;
             /** @description Max subscribers for the account. -1 for unlimited */
             max_subscribers?: number;
-            /** @description Whether SMS campaigns feature is enabled for this subscription tier */
+            /** @description Whether the account can send SMS campaigns */
             sms_campaigns_enabled?: boolean;
             /** @description Total SMS credits available */
             sms_credits?: number;
-            /** @description SMS credits remaining (smsCredits - smsCreditsUsed) */
+            /**
+             * @description SMS credits that can be used now: `sms_credits_remaining` minus the ones reserved by sends in progress
+             * @example 95
+             */
+            sms_credits_available?: number;
+            /** @description SMS credits remaining (`sms_credits` minus `sms_credits_used`), including the ones reserved by sends in progress */
             sms_credits_remaining?: number;
             /** @description SMS credits consumed */
             sms_credits_used?: number;
@@ -65582,7 +65782,7 @@ export interface components {
             user?: components["schemas"]["AuthenticatedUser.jsonld-my_suscription.read"] | null;
             /** @description Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID. */
             uuid?: string;
-            /** @description Max websites. -1 for unlimited */
+            /** @description Max published landing pages of the account (plan plus grants). -1 for unlimited */
             websites?: number;
         };
         /**
@@ -81679,6 +81879,206 @@ export interface components {
             title: string;
         };
         /**
+         * @description The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)
+         *     and get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,
+         *     so the MCP servers hide them; an AI uses `import_template_image` or asks for a link with
+         *     `create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.
+         */
+        "TemplateImage-template_image.read": {
+            /**
+             * @description Height in pixels.
+             * @example 600
+             */
+            height?: number;
+            /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
+            iri?: string;
+            /**
+             * @description Type of the image, taken from its content: `image/png`, `image/jpeg`, `image/gif` or `image/webp`.
+             * @example image/png
+             */
+            mime_type?: string;
+            /**
+             * @description Final name of the file in the file manager; it can differ from the one you sent.
+             * @example summer-sale.png
+             */
+            name?: string;
+            /**
+             * @description Size of the file in bytes.
+             * @example 48213
+             */
+            size_bytes?: number;
+            /**
+             * Format: uri
+             * @description Public URL of the image. Put it as is in the `src` of the image of a template.
+             * @example https://s3.eu-west-1.amazonaws.com/easymailing-bee/images/acme/summer-sale.png
+             */
+            url?: string;
+            /** @description Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID. */
+            uuid?: string;
+            /**
+             * @description Width in pixels.
+             * @example 1200
+             */
+            width?: number;
+        };
+        /**
+         * @description The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)
+         *     and get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,
+         *     so the MCP servers hide them; an AI uses `import_template_image` or asks for a link with
+         *     `create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.
+         */
+        "TemplateImage.ImportTemplateImageInput-template_image.import": {
+            /**
+             * @description Name for the file in the file manager. If omitted, the one in the address. Unsafe characters are replaced and the extension is always the one of the real content.
+             * @example summer-sale.png
+             */
+            filename?: string | null;
+            /**
+             * Format: uri
+             * @description Public `https://` address of the image file itself, which must open without signing in.
+             * @example https://www.example.com/images/summer-sale.png
+             */
+            url: string;
+        };
+        /**
+         * @description The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)
+         *     and get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,
+         *     so the MCP servers hide them; an AI uses `import_template_image` or asks for a link with
+         *     `create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.
+         */
+        "TemplateImage.ImportTemplateImageInput.jsonld-template_image.import": {
+            /**
+             * @description Name for the file in the file manager. If omitted, the one in the address. Unsafe characters are replaced and the extension is always the one of the real content.
+             * @example summer-sale.png
+             */
+            filename?: string | null;
+            /**
+             * Format: uri
+             * @description Public `https://` address of the image file itself, which must open without signing in.
+             * @example https://www.example.com/images/summer-sale.png
+             */
+            url: string;
+        };
+        /**
+         * @description The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)
+         *     and get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,
+         *     so the MCP servers hide them; an AI uses `import_template_image` or asks for a link with
+         *     `create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.
+         */
+        "TemplateImage.jsonld-template_image.read": {
+            /**
+             * @description Height in pixels.
+             * @example 600
+             */
+            height?: number;
+            /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
+            iri?: string;
+            /**
+             * @description Type of the image, taken from its content: `image/png`, `image/jpeg`, `image/gif` or `image/webp`.
+             * @example image/png
+             */
+            mime_type?: string;
+            /**
+             * @description Final name of the file in the file manager; it can differ from the one you sent.
+             * @example summer-sale.png
+             */
+            name?: string;
+            /**
+             * @description Size of the file in bytes.
+             * @example 48213
+             */
+            size_bytes?: number;
+            /**
+             * Format: uri
+             * @description Public URL of the image. Put it as is in the `src` of the image of a template.
+             * @example https://s3.eu-west-1.amazonaws.com/easymailing-bee/images/acme/summer-sale.png
+             */
+            url?: string;
+            /** @description Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID. */
+            uuid?: string;
+            /**
+             * @description Width in pixels.
+             * @example 1200
+             */
+            width?: number;
+        };
+        /** @description `create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential. */
+        "TemplateImageUploadLink-template_image_upload_link.read": {
+            /**
+             * @description Command that sends the file: replace `/path/to/image.png` with its path. It prints a JSON with the public `url` of the image.
+             * @example curl -sS -T "/path/to/image.png" "https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA"
+             */
+            curl_command?: string;
+            /**
+             * Format: date-time
+             * @description When the link stops working, ISO 8601.
+             * @example 2026-12-01T10:15:00+00:00
+             */
+            expires_at?: string;
+            /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
+            iri?: string;
+            /**
+             * @description HTTP method of the upload, always `PUT`. The body is the raw file, not JSON or multipart.
+             * @default PUT
+             * @example PUT
+             */
+            upload_method: string;
+            /**
+             * Format: uri
+             * @description Address that accepts the file, once. It is a secret: do not share it.
+             * @example https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA
+             */
+            upload_url?: string;
+            /** @description Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID. */
+            uuid?: string;
+        };
+        /** @description `create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential. */
+        "TemplateImageUploadLink.CreateTemplateImageUploadLinkInput-template_image_upload_link.write": {
+            /**
+             * @description Name for the file in the file manager. If omitted, `image`. Unsafe characters are replaced and the extension is always the one of the real content.
+             * @example summer-sale.png
+             */
+            filename?: string | null;
+        };
+        /** @description `create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential. */
+        "TemplateImageUploadLink.CreateTemplateImageUploadLinkInput.jsonld-template_image_upload_link.write": {
+            /**
+             * @description Name for the file in the file manager. If omitted, `image`. Unsafe characters are replaced and the extension is always the one of the real content.
+             * @example summer-sale.png
+             */
+            filename?: string | null;
+        };
+        /** @description `create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential. */
+        "TemplateImageUploadLink.jsonld-template_image_upload_link.read": {
+            /**
+             * @description Command that sends the file: replace `/path/to/image.png` with its path. It prints a JSON with the public `url` of the image.
+             * @example curl -sS -T "/path/to/image.png" "https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA"
+             */
+            curl_command?: string;
+            /**
+             * Format: date-time
+             * @description When the link stops working, ISO 8601.
+             * @example 2026-12-01T10:15:00+00:00
+             */
+            expires_at?: string;
+            /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
+            iri?: string;
+            /**
+             * @description HTTP method of the upload, always `PUT`. The body is the raw file, not JSON or multipart.
+             * @default PUT
+             * @example PUT
+             */
+            upload_method: string;
+            /**
+             * Format: uri
+             * @description Address that accepts the file, once. It is a secret: do not share it.
+             * @example https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA
+             */
+            upload_url?: string;
+            /** @description Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID. */
+            uuid?: string;
+        };
+        /**
          * @description `get_template_preview`: cómo se ve una plantilla guardada (imagen del email entero a un ancho de escritorio o de
          *     móvil) y unas comprobaciones de su HTML. Es la forma de que una IA revise lo que ha diseñado: el diseño de una
          *     plantilla no se puede juzgar leyendo su JSON o su HTML.
@@ -90377,7 +90777,11 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The key or token does not have the role or capability listed under Permissions. Use one that does; the response does not say which permission is missing. */
+            /**
+             * @description The key or token does not have the role or capability listed under Permissions. Use one that does; the response does not say which permission is missing.
+             *
+             *     `audience_limit_reached`: The account already has as many audiences as its plan allows. Nothing was created. The extension `upgrade` carries the capability (`audiences`), how many are used and the limit. Use an existing audience, or the account owner has to upgrade.
+             */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -95400,7 +95804,11 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            /**
+             * @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.
+             *
+             *     `plan_upgrade_required`: Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks.
+             */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -95734,7 +96142,11 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            /**
+             * @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.
+             *
+             *     `plan_upgrade_required`: Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks.
+             */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -95825,7 +96237,11 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            /**
+             * @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.
+             *
+             *     `plan_upgrade_required`: Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks.
+             */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -105211,7 +105627,11 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The credentials cannot edit automations. Use a key or user with the author role or higher, or with the automations write capability. */
+            /**
+             * @description The credentials cannot edit automations. Use a key or user with the author role or higher, or with the automations write capability.
+             *
+             *     `automation_limit_reached`: The account already has as many automations in motion as its plan allows (active classic automations plus running workflows). Nothing changed. The extension `upgrade` carries the capability (`emails_automation_workflows`), how many are used and the limit. Pause another one with `pause_automation` or `pause_workflow`, or the account owner has to upgrade.
+             */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -105222,6 +105642,15 @@ export interface operations {
             };
             /** @description The automation does not exist. Find its uuid with `list_automations`. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -139658,6 +140087,385 @@ export interface operations {
             };
         };
     };
+    create_template_image_upload_link: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The new TemplateImageUploadLink resource */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateImageUploadLink.CreateTemplateImageUploadLinkInput-template_image_upload_link.write"];
+                "application/ld+json": components["schemas"]["TemplateImageUploadLink.CreateTemplateImageUploadLinkInput.jsonld-template_image_upload_link.write"];
+            };
+        };
+        responses: {
+            /** @description TemplateImageUploadLink resource created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateImageUploadLink-template_image_upload_link.read"];
+                    "application/ld+json": components["schemas"]["TemplateImageUploadLink.jsonld-template_image_upload_link.read"];
+                };
+            };
+            /** @description Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{"message": …}` as `application/json`; the other cases are problem+json with the reason in `detail`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthenticationError"];
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `filename` is longer than 255 characters or is not text. Fix it and retry. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ValidationError"];
+                };
+            };
+            /** @description `template_image_throttled`: The account is creating too many upload links (30 per minute). Wait the seconds given in the `Retry-After` header and repeat. */
+            429: {
+                headers: {
+                    /** @description When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone. */
+                    "Retry-After"?: string;
+                    /** @description Requests left in the current window of the API key. */
+                    "X-RateLimit-Remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `template_image_storage_unavailable`: The upload link could not be created right now. Nothing was stored; retry in a few seconds. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    upload_template_image_with_link: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description Token of the link. Use the whole `upload_url` returned by `create_template_image_upload_link`.
+                 * @example Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA
+                 */
+                token: string;
+            };
+            cookie?: never;
+        };
+        /** @description The bytes of the image: PNG, JPEG, GIF or WebP, up to 5,000,000 bytes, 8,000 pixels per side and 40 megapixels. Some versions of Outlook do not show WebP: prefer PNG or JPEG. */
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description TemplateImage resource updated */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateImage-template_image.read"];
+                };
+            };
+            /** @description Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{"message": …}` as `application/json`; the other cases are problem+json with the reason in `detail`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthenticationError"];
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `template_image_upload_link_invalid`: The upload link does not exist, has expired or was already used. Create another one with `create_template_image_upload_link`. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `template_image_upload_in_progress`: Another upload with the same link is in progress. Create a link per image. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /**
+             * @description `template_image_empty`: The image is empty. Send the bytes of the file.
+             *
+             *     `template_image_too_large`: The image is over 5,000,000 bytes. Compress or resize it and retry.
+             *
+             *     `template_image_type_unsupported`: The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.
+             *
+             *     `template_image_dimensions_invalid`: The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ValidationError"];
+                };
+            };
+            /** @description `template_image_throttled`: The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat. */
+            429: {
+                headers: {
+                    /** @description When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone. */
+                    "Retry-After"?: string;
+                    /** @description Requests left in the current window of the API key. */
+                    "X-RateLimit-Remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `template_image_storage_unavailable`: The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    upload_template_image: {
+        parameters: {
+            query?: never;
+            header: {
+                /**
+                 * @description Always `application/octet-stream`. Any other value is refused with 415 before the body is read.
+                 * @example application/octet-stream
+                 */
+                "Content-Type": "application/octet-stream";
+                /**
+                 * @description Name for the file, UTF-8 percent-encoded. If omitted, `image`. Unsafe characters are replaced and the extension is always the one of the real content.
+                 * @example summer%20sale.png
+                 */
+                "X-File-Name"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The bytes of the image: PNG, JPEG, GIF or WebP, up to 5,000,000 bytes, 8,000 pixels per side and 40 megapixels. Some versions of Outlook do not show WebP: prefer PNG or JPEG. */
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description TemplateImage resource created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateImage-template_image.read"];
+                    "application/ld+json": components["schemas"]["TemplateImage.jsonld-template_image.read"];
+                };
+            };
+            /** @description Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{"message": …}` as `application/json`; the other cases are problem+json with the reason in `detail`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthenticationError"];
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `template_image_media_type_unsupported`: The `Content-Type` header is not `application/octet-stream`. Nothing was read. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /**
+             * @description `template_image_empty`: The image is empty. Send the bytes of the file.
+             *
+             *     `template_image_too_large`: The image is over 5,000,000 bytes. Compress or resize it and retry.
+             *
+             *     `template_image_type_unsupported`: The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.
+             *
+             *     `template_image_dimensions_invalid`: The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ValidationError"];
+                };
+            };
+            /** @description `template_image_throttled`: The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat. */
+            429: {
+                headers: {
+                    /** @description When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone. */
+                    "Retry-After"?: string;
+                    /** @description Requests left in the current window of the API key. */
+                    "X-RateLimit-Remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `template_image_storage_unavailable`: The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    import_template_image: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The new TemplateImage resource */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateImage.ImportTemplateImageInput-template_image.import"];
+                "application/ld+json": components["schemas"]["TemplateImage.ImportTemplateImageInput.jsonld-template_image.import"];
+            };
+        };
+        responses: {
+            /** @description TemplateImage resource created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateImage-template_image.read"];
+                    "application/ld+json": components["schemas"]["TemplateImage.jsonld-template_image.read"];
+                };
+            };
+            /** @description Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{"message": …}` as `application/json`; the other cases are problem+json with the reason in `detail`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthenticationError"];
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /**
+             * @description `template_image_empty`: The image is empty. Send the bytes of the file.
+             *
+             *     `template_image_too_large`: The image is over 5,000,000 bytes. Compress or resize it and retry.
+             *
+             *     `template_image_type_unsupported`: The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.
+             *
+             *     `template_image_dimensions_invalid`: The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry.
+             *
+             *     `template_image_url_invalid`: The address, or one it redirects to, is not a public `https://` address on the standard port without user and password.
+             *
+             *     `template_image_url_blocked`: The address, or one it redirects to, points to a private or reserved network. Only public addresses can be imported.
+             *
+             *     `template_image_url_unreachable`: The image could not be downloaded: the server did not answer with it within 15 seconds or redirected more than 3 times. Check that the address opens without signing in, or upload the file with `create_template_image_upload_link`.
+             */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ValidationError"];
+                };
+            };
+            /** @description `template_image_throttled`: The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat. */
+            429: {
+                headers: {
+                    /** @description When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone. */
+                    "Retry-After"?: string;
+                    /** @description Requests left in the current window of the API key. */
+                    "X-RateLimit-Remaining"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+            /** @description `template_image_storage_unavailable`: The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     list_templates: {
         parameters: {
             query?: {
@@ -139831,7 +140639,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The title is empty, or the visual-editor JSON in `simple_json_code` does not follow the schema (see `get_template_schema`). Read `violations[].propertyPath` and `message`, fix it and retry. */
+            /** @description The title is empty, neither `content` nor `simple_json_code` was sent, or the visual-editor JSON in `simple_json_code` does not follow the schema (see `get_template_schema`). Read `violations[].propertyPath` and `message`, fix it and retry. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -141708,7 +142516,11 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            /**
+             * @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.
+             *
+             *     `plan_upgrade_required`: Webhooks are not included in the plan of the account. Nothing was changed. The account owner has to upgrade to create one. The extension `upgrade` names the capability (`webhooks`) the plan lacks.
+             */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -141859,7 +142671,11 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability. */
+            /**
+             * @description The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.
+             *
+             *     `plan_upgrade_required`: Webhooks are not included in the plan of the account. Nothing was changed. Only turning `active` on needs them: editing or turning off a webhook always works. The extension `upgrade` names the capability (`webhooks`) the plan lacks.
+             */
             403: {
                 headers: {
                     [name: string]: unknown;

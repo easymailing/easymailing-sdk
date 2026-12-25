@@ -17,7 +17,19 @@ export function buildSdkModel(extracted, sdkMap) {
     if (!operation) continue;
 
     const resource = ensureMappedResource(byId, operation, mapping.resource, sdkMap.aliases ?? {});
-    resource.methods.push(createMethod(operation, mapping.method, "custom"));
+    const method = createMethod(operation, mapping.method, "custom");
+    // Opt in per operation. Other binary endpoints have their own headers and published signatures.
+    if (mapping.binaryUpload !== undefined) {
+      if (!operation.binaryBody || operation.requestSchema || !["direct", "single-use"].includes(mapping.binaryUpload)) {
+        throw new Error(`Invalid binary upload mapping for ${operationId}`);
+      }
+      if (mapping.binaryUpload === "single-use" && (operation.pathParams.length !== 1 || operation.pathParams[0].name !== "token")) {
+        throw new Error(`A single-use upload needs a token path parameter: ${operationId}`);
+      }
+      method.binaryUpload = mapping.binaryUpload;
+      method.filenameHeader = operation.filenameHeader;
+    }
+    resource.methods.push(method);
     consumed.add(operationId);
   }
 

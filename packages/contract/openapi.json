@@ -68034,7 +68034,7 @@
         "description": "",
         "properties": {
           "ai_cost_limit_cents": {
-            "description": "AI cost limit in cents. -1 for unlimited",
+            "description": "AI cost limit in cents of the current period (plan plus grants), without the overage. -1 for unlimited",
             "type": "integer"
           },
           "ai_cost_used_cents": {
@@ -68050,20 +68050,108 @@
             "type": "boolean"
           },
           "audiences": {
-            "description": "Max audiences. -1 for unlimited",
+            "description": "Max audiences of the account (plan plus grants). -1 for unlimited",
             "type": "integer"
           },
           "automation_triggers": {
-            "description": "Max automation triggers.",
+            "description": "Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited",
             "type": "integer"
           },
           "automations": {
-            "description": "Max automations. -1 for unlimited",
+            "description": "Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited",
             "type": "integer"
           },
           "can_have_ai_overage": {
             "description": "Can have AI overage (only SUBSCRIBERS_MONTHLY plans)",
             "type": "boolean"
+          },
+          "capabilities": {
+            "description": "Every limit and feature the account is held to, with its use and where it comes from. `null` for accounts still in the old panel.",
+            "oneOf": [
+              {
+                "items": {
+                  "properties": {
+                    "breakdown": {
+                      "description": "What adds up to `value`.",
+                      "items": {
+                        "properties": {
+                          "amount": {
+                            "description": "What this part gives, of the same type as `value`.",
+                            "example": 10,
+                            "oneOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "expires_at": {
+                            "description": "When this part ends. `null` when it has no end date.",
+                            "example": "2027-01-31T00:00:00+00:00",
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "source": {
+                            "description": "Where this part comes from: `plan`, or the origin of the grant (for example a purchase, a trial or a manual grant).",
+                            "example": "plan",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "key": {
+                      "description": "Limit or feature, for example `emails_automation_workflows`, `audiences`, `segments`, `users`, `crm` or `ai_budget_cents`.",
+                      "example": "emails_automation_workflows",
+                      "type": "string"
+                    },
+                    "used": {
+                      "description": "How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage and company enrichments).",
+                      "example": 5,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "description": "What the account has: a number for a limit (`-1` is unlimited), `true` or `false` for a feature, a level for the CRM (`null` without it).",
+                      "example": 10,
+                      "oneOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "credits": {
             "description": "Credits available for the account. -1 for unlimited",
@@ -68095,15 +68183,20 @@
             "type": "integer"
           },
           "sms_campaigns_enabled": {
-            "description": "Whether SMS campaigns feature is enabled for this subscription tier",
+            "description": "Whether the account can send SMS campaigns",
             "type": "boolean"
           },
           "sms_credits": {
             "description": "Total SMS credits available",
             "type": "integer"
           },
+          "sms_credits_available": {
+            "description": "SMS credits that can be used now: `sms_credits_remaining` minus the ones reserved by sends in progress",
+            "example": 95,
+            "type": "integer"
+          },
           "sms_credits_remaining": {
-            "description": "SMS credits remaining (smsCredits - smsCreditsUsed)",
+            "description": "SMS credits remaining (`sms_credits` minus `sms_credits_used`), including the ones reserved by sends in progress",
             "type": "integer"
           },
           "sms_credits_used": {
@@ -68133,7 +68226,7 @@
             "type": "string"
           },
           "websites": {
-            "description": "Max websites. -1 for unlimited",
+            "description": "Max published landing pages of the account (plan plus grants). -1 for unlimited",
             "type": "integer"
           }
         },
@@ -68144,7 +68237,7 @@
         "description": "",
         "properties": {
           "ai_cost_limit_cents": {
-            "description": "AI cost limit in cents. -1 for unlimited",
+            "description": "AI cost limit in cents of the current period (plan plus grants), without the overage. -1 for unlimited",
             "type": "integer"
           },
           "ai_cost_used_cents": {
@@ -68160,20 +68253,108 @@
             "type": "boolean"
           },
           "audiences": {
-            "description": "Max audiences. -1 for unlimited",
+            "description": "Max audiences of the account (plan plus grants). -1 for unlimited",
             "type": "integer"
           },
           "automation_triggers": {
-            "description": "Max automation triggers.",
+            "description": "Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited",
             "type": "integer"
           },
           "automations": {
-            "description": "Max automations. -1 for unlimited",
+            "description": "Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited",
             "type": "integer"
           },
           "can_have_ai_overage": {
             "description": "Can have AI overage (only SUBSCRIBERS_MONTHLY plans)",
             "type": "boolean"
+          },
+          "capabilities": {
+            "description": "Every limit and feature the account is held to, with its use and where it comes from. `null` for accounts still in the old panel.",
+            "oneOf": [
+              {
+                "items": {
+                  "properties": {
+                    "breakdown": {
+                      "description": "What adds up to `value`.",
+                      "items": {
+                        "properties": {
+                          "amount": {
+                            "description": "What this part gives, of the same type as `value`.",
+                            "example": 10,
+                            "oneOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "expires_at": {
+                            "description": "When this part ends. `null` when it has no end date.",
+                            "example": "2027-01-31T00:00:00+00:00",
+                            "format": "date-time",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "source": {
+                            "description": "Where this part comes from: `plan`, or the origin of the grant (for example a purchase, a trial or a manual grant).",
+                            "example": "plan",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "key": {
+                      "description": "Limit or feature, for example `emails_automation_workflows`, `audiences`, `segments`, `users`, `crm` or `ai_budget_cents`.",
+                      "example": "emails_automation_workflows",
+                      "type": "string"
+                    },
+                    "used": {
+                      "description": "How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage and company enrichments).",
+                      "example": 5,
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "value": {
+                      "description": "What the account has: a number for a limit (`-1` is unlimited), `true` or `false` for a feature, a level for the CRM (`null` without it).",
+                      "example": 10,
+                      "oneOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "credits": {
             "description": "Credits available for the account. -1 for unlimited",
@@ -68205,15 +68386,20 @@
             "type": "integer"
           },
           "sms_campaigns_enabled": {
-            "description": "Whether SMS campaigns feature is enabled for this subscription tier",
+            "description": "Whether the account can send SMS campaigns",
             "type": "boolean"
           },
           "sms_credits": {
             "description": "Total SMS credits available",
             "type": "integer"
           },
+          "sms_credits_available": {
+            "description": "SMS credits that can be used now: `sms_credits_remaining` minus the ones reserved by sends in progress",
+            "example": 95,
+            "type": "integer"
+          },
           "sms_credits_remaining": {
-            "description": "SMS credits remaining (smsCredits - smsCreditsUsed)",
+            "description": "SMS credits remaining (`sms_credits` minus `sms_credits_used`), including the ones reserved by sends in progress",
             "type": "integer"
           },
           "sms_credits_used": {
@@ -68243,7 +68429,7 @@
             "type": "string"
           },
           "websites": {
-            "description": "Max websites. -1 for unlimited",
+            "description": "Max published landing pages of the account (plan plus grants). -1 for unlimited",
             "type": "integer"
           }
         },
@@ -90138,6 +90324,258 @@
         ],
         "type": "object"
       },
+      "TemplateImage-template_image.read": {
+        "deprecated": false,
+        "description": "The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)\nand get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,\nso the MCP servers hide them; an AI uses `import_template_image` or asks for a link with\n`create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.",
+        "properties": {
+          "height": {
+            "description": "Height in pixels.",
+            "example": 600,
+            "type": "integer"
+          },
+          "iri": {
+            "description": "Hydra IRI for this entity (e.g. \"/audiences/01HXXXX...\"). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships.",
+            "type": "string"
+          },
+          "mime_type": {
+            "description": "Type of the image, taken from its content: `image/png`, `image/jpeg`, `image/gif` or `image/webp`.",
+            "example": "image/png",
+            "type": "string"
+          },
+          "name": {
+            "description": "Final name of the file in the file manager; it can differ from the one you sent.",
+            "example": "summer-sale.png",
+            "type": "string"
+          },
+          "size_bytes": {
+            "description": "Size of the file in bytes.",
+            "example": 48213,
+            "type": "integer"
+          },
+          "url": {
+            "description": "Public URL of the image. Put it as is in the `src` of the image of a template.",
+            "example": "https://s3.eu-west-1.amazonaws.com/easymailing-bee/images/acme/summer-sale.png",
+            "format": "uri",
+            "type": "string"
+          },
+          "uuid": {
+            "description": "Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID.",
+            "type": "string"
+          },
+          "width": {
+            "description": "Width in pixels.",
+            "example": 1200,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "TemplateImage.ImportTemplateImageInput-template_image.import": {
+        "deprecated": false,
+        "description": "The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)\nand get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,\nso the MCP servers hide them; an AI uses `import_template_image` or asks for a link with\n`create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.",
+        "properties": {
+          "filename": {
+            "description": "Name for the file in the file manager. If omitted, the one in the address. Unsafe characters are replaced and the extension is always the one of the real content.",
+            "example": "summer-sale.png",
+            "maxLength": 255,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Public `https://` address of the image file itself, which must open without signing in.",
+            "example": "https://www.example.com/images/summer-sale.png",
+            "format": "uri",
+            "maxLength": 2048,
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "TemplateImage.ImportTemplateImageInput.jsonld-template_image.import": {
+        "deprecated": false,
+        "description": "The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)\nand get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,\nso the MCP servers hide them; an AI uses `import_template_image` or asks for a link with\n`create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.",
+        "properties": {
+          "filename": {
+            "description": "Name for the file in the file manager. If omitted, the one in the address. Unsafe characters are replaced and the extension is always the one of the real content.",
+            "example": "summer-sale.png",
+            "maxLength": 255,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "description": "Public `https://` address of the image file itself, which must open without signing in.",
+            "example": "https://www.example.com/images/summer-sale.png",
+            "format": "uri",
+            "maxLength": 2048,
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      },
+      "TemplateImage.jsonld-template_image.read": {
+        "deprecated": false,
+        "description": "The images of the templates: three ways to store one in the file manager of the account (the one of the template editor)\nand get the public URL for its `src`. `upload_template_image` and `upload_template_image_with_link` take the raw bytes,\nso the MCP servers hide them; an AI uses `import_template_image` or asks for a link with\n`create_template_image_upload_link` ({@see TemplateImageUploadLinkResource}) and sends the file with `curl`.",
+        "properties": {
+          "height": {
+            "description": "Height in pixels.",
+            "example": 600,
+            "type": "integer"
+          },
+          "iri": {
+            "description": "Hydra IRI for this entity (e.g. \"/audiences/01HXXXX...\"). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships.",
+            "type": "string"
+          },
+          "mime_type": {
+            "description": "Type of the image, taken from its content: `image/png`, `image/jpeg`, `image/gif` or `image/webp`.",
+            "example": "image/png",
+            "type": "string"
+          },
+          "name": {
+            "description": "Final name of the file in the file manager; it can differ from the one you sent.",
+            "example": "summer-sale.png",
+            "type": "string"
+          },
+          "size_bytes": {
+            "description": "Size of the file in bytes.",
+            "example": 48213,
+            "type": "integer"
+          },
+          "url": {
+            "description": "Public URL of the image. Put it as is in the `src` of the image of a template.",
+            "example": "https://s3.eu-west-1.amazonaws.com/easymailing-bee/images/acme/summer-sale.png",
+            "format": "uri",
+            "type": "string"
+          },
+          "uuid": {
+            "description": "Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID.",
+            "type": "string"
+          },
+          "width": {
+            "description": "Width in pixels.",
+            "example": 1200,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "TemplateImageUploadLink-template_image_upload_link.read": {
+        "deprecated": false,
+        "description": "`create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential.",
+        "properties": {
+          "curl_command": {
+            "description": "Command that sends the file: replace `/path/to/image.png` with its path. It prints a JSON with the public `url` of the image.",
+            "example": "curl -sS -T \"/path/to/image.png\" \"https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA\"",
+            "type": "string"
+          },
+          "expires_at": {
+            "description": "When the link stops working, ISO 8601.",
+            "example": "2026-12-01T10:15:00+00:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "iri": {
+            "description": "Hydra IRI for this entity (e.g. \"/audiences/01HXXXX...\"). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships.",
+            "type": "string"
+          },
+          "upload_method": {
+            "default": "PUT",
+            "description": "HTTP method of the upload, always `PUT`. The body is the raw file, not JSON or multipart.",
+            "example": "PUT",
+            "type": "string"
+          },
+          "upload_url": {
+            "description": "Address that accepts the file, once. It is a secret: do not share it.",
+            "example": "https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA",
+            "format": "uri",
+            "type": "string"
+          },
+          "uuid": {
+            "description": "Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "TemplateImageUploadLink.CreateTemplateImageUploadLinkInput-template_image_upload_link.write": {
+        "deprecated": false,
+        "description": "`create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential.",
+        "properties": {
+          "filename": {
+            "description": "Name for the file in the file manager. If omitted, `image`. Unsafe characters are replaced and the extension is always the one of the real content.",
+            "example": "summer-sale.png",
+            "maxLength": 255,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "TemplateImageUploadLink.CreateTemplateImageUploadLinkInput.jsonld-template_image_upload_link.write": {
+        "deprecated": false,
+        "description": "`create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential.",
+        "properties": {
+          "filename": {
+            "description": "Name for the file in the file manager. If omitted, `image`. Unsafe characters are replaced and the extension is always the one of the real content.",
+            "example": "summer-sale.png",
+            "maxLength": 255,
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "TemplateImageUploadLink.jsonld-template_image_upload_link.read": {
+        "deprecated": false,
+        "description": "`create_template_image_upload_link`: the way for an AI with a terminal to upload a local file without its credential.",
+        "properties": {
+          "curl_command": {
+            "description": "Command that sends the file: replace `/path/to/image.png` with its path. It prints a JSON with the public `url` of the image.",
+            "example": "curl -sS -T \"/path/to/image.png\" \"https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA\"",
+            "type": "string"
+          },
+          "expires_at": {
+            "description": "When the link stops working, ISO 8601.",
+            "example": "2026-12-01T10:15:00+00:00",
+            "format": "date-time",
+            "type": "string"
+          },
+          "iri": {
+            "description": "Hydra IRI for this entity (e.g. \"/audiences/01HXXXX...\"). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships.",
+            "type": "string"
+          },
+          "upload_method": {
+            "default": "PUT",
+            "description": "HTTP method of the upload, always `PUT`. The body is the raw file, not JSON or multipart.",
+            "example": "PUT",
+            "type": "string"
+          },
+          "upload_url": {
+            "description": "Address that accepts the file, once. It is a secret: do not share it.",
+            "example": "https://api.easymailing.com/template_image_uploads/Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA",
+            "format": "uri",
+            "type": "string"
+          },
+          "uuid": {
+            "description": "Trailing UUID segment of the entity IRI. Convenience derived from `iri`; absent when the IRI doesn't end in a UUID.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "TemplatePreview-template_preview.read": {
         "deprecated": false,
         "description": "`get_template_preview`: cómo se ve una plantilla guardada (imagen del email entero a un ancho de escritorio o de\nmóvil) y unas comprobaciones de su HTML. Es la forma de que una IA revise lo que ha diseñado: el diseño de una\nplantilla no se puede juzgar leyendo su JSON o su HTML.\n\nLa imagen viaja en base64 dentro de `image.parts`, en tramos de arriba abajo; el conector MCP los entrega como\nimágenes, no como texto (`mcp_server`, `ImageAttachment`).",
@@ -103613,7 +104051,7 @@
                 }
               }
             },
-            "description": "The key or token does not have the role or capability listed under Permissions. Use one that does; the response does not say which permission is missing."
+            "description": "The key or token does not have the role or capability listed under Permissions. Use one that does; the response does not say which permission is missing.\n\n`audience_limit_reached`: The account already has as many audiences as its plan allows. Nothing was created. The extension `upgrade` carries the capability (`audiences`), how many are used and the limit. Use an existing audience, or the account owner has to upgrade."
           },
           "422": {
             "content": {
@@ -103654,6 +104092,28 @@
         "summary": "Create an audience",
         "tags": [
           "Audiences"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The key or token does not have the role or capability listed under Permissions. Use one that does; the response does not say which permission is missing.",
+            "status": 403
+          },
+          {
+            "code": "audience_limit_reached",
+            "meaning": "The account already has as many audiences as its plan allows. Nothing was created. The extension `upgrade` carries the capability (`audiences`), how many are used and the limit. Use an existing audience, or the account owner has to upgrade.",
+            "status": 403
+          },
+          {
+            "code": null,
+            "meaning": "The body is not valid JSON or a field has the wrong type. Send a JSON object with the documented field types.",
+            "status": 400
+          },
+          {
+            "code": null,
+            "meaning": "Validation failed. Read `violations[].propertyPath` and `violations[].message`, fix those fields and send the request again.  If `notifications.sms_sender` is given, that SMS sender must be `active`, otherwise the message is \"The SMS sender must be active.\"",
+            "status": 422
+          }
         ],
         "x-mcp-keywords": {
           "en": [
@@ -113223,7 +113683,7 @@
                 }
               }
             },
-            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.\n\n`plan_upgrade_required`: Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks."
           },
           "404": {
             "content": {
@@ -113274,6 +113734,28 @@
         "summary": "Create a popup form",
         "tags": [
           "Classic forms"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "plan_upgrade_required",
+            "meaning": "Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks.",
+            "status": 403
+          },
+          {
+            "code": null,
+            "meaning": "The audience does not exist or belongs to another account. Check the identifier.",
+            "status": 404
+          },
+          {
+            "code": null,
+            "meaning": "Title or locale is missing, a channel is not `email` or `sms`, or SMS is enabled without a usable sender. Read `violations[].propertyPath`, fix it and retry.",
+            "status": 422
+          }
         ],
         "x-mcp-keywords": {
           "en": [
@@ -113795,7 +114277,7 @@
                 }
               }
             },
-            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.\n\n`plan_upgrade_required`: Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks."
           },
           "404": {
             "content": {
@@ -113846,6 +114328,33 @@
         "summary": "Publish a classic subscription form",
         "tags": [
           "Classic forms"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "plan_upgrade_required",
+            "meaning": "Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks.",
+            "status": 403
+          },
+          {
+            "code": null,
+            "meaning": "The form or audience does not exist or belongs to another account. Check the identifier.",
+            "status": 404
+          },
+          {
+            "code": null,
+            "meaning": "The form was created in the Customer App (`generation: current`) and this operation cannot change it. Use `publish_subscription_form`.",
+            "status": 409
+          },
+          {
+            "code": null,
+            "meaning": "The form cannot be published yet: it has no design, the audience has no default sender and reply-to emails (email channel), or no active SMS sender (SMS channel with double opt-in). The `detail` says which; fix it and retry.",
+            "status": 400
+          }
         ],
         "x-mcp-keywords": {
           "en": [
@@ -113950,7 +114459,7 @@
                 }
               }
             },
-            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.\n\n`plan_upgrade_required`: Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks."
           },
           "404": {
             "content": {
@@ -114001,6 +114510,33 @@
         "summary": "Resume a paused form",
         "tags": [
           "Classic forms"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "plan_upgrade_required",
+            "meaning": "Popup forms are not included in the plan of the account. Nothing was changed. Embedded forms work on any plan; to use popups the account owner has to upgrade, and the extension `upgrade` names the capability (`popup_forms`) the plan lacks.",
+            "status": 403
+          },
+          {
+            "code": null,
+            "meaning": "The form or audience does not exist or belongs to another account. Check the identifier.",
+            "status": 404
+          },
+          {
+            "code": null,
+            "meaning": "The form was created in the Customer App (`generation: current`) and this operation cannot change it. Use `resume_subscription_form`.",
+            "status": 409
+          },
+          {
+            "code": null,
+            "meaning": "The form is not published, so there is nothing to resume. Publish it with `publish_classic_form`.",
+            "status": 400
+          }
         ],
         "x-mcp-keywords": {
           "en": [
@@ -130574,7 +131110,7 @@
                 }
               }
             },
-            "description": "The credentials cannot edit automations. Use a key or user with the author role or higher, or with the automations write capability."
+            "description": "The credentials cannot edit automations. Use a key or user with the author role or higher, or with the automations write capability.\n\n`automation_limit_reached`: The account already has as many automations in motion as its plan allows (active classic automations plus running workflows). Nothing changed. The extension `upgrade` carries the capability (`emails_automation_workflows`), how many are used and the limit. Pause another one with `pause_automation` or `pause_workflow`, or the account owner has to upgrade."
           },
           "404": {
             "content": {
@@ -130585,6 +131121,16 @@
               }
             },
             "description": "The automation does not exist. Find its uuid with `list_automations`."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds."
           },
           "429": {
             "content": {
@@ -130625,6 +131171,33 @@
         "summary": "Activate an automation",
         "tags": [
           "Automations"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credentials cannot edit automations. Use a key or user with the author role or higher, or with the automations write capability.",
+            "status": 403
+          },
+          {
+            "code": "automation_limit_reached",
+            "meaning": "The account already has as many automations in motion as its plan allows (active classic automations plus running workflows). Nothing changed. The extension `upgrade` carries the capability (`emails_automation_workflows`), how many are used and the limit. Pause another one with `pause_automation` or `pause_workflow`, or the account owner has to upgrade.",
+            "status": 403
+          },
+          {
+            "code": "activation_busy",
+            "meaning": "Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds.",
+            "status": 409
+          },
+          {
+            "code": null,
+            "meaning": "The automation does not exist. Find its uuid with `list_automations`.",
+            "status": 404
+          },
+          {
+            "code": null,
+            "meaning": "The automation has no steps (or no triggers), so it cannot be activated. Add at least one step with a `create_automation_step_*` operation and retry. This currently comes back as a server error instead of a validation error.",
+            "status": 500
+          }
         ],
         "x-mcp-class": "destructive",
         "x-mcp-keywords": {
@@ -171314,7 +171887,7 @@
     "/my_suscription": {
       "get": {
         "deprecated": false,
-        "description": "Returns the plan (tier) and expiry date of the account, its limits (subscribers, audiences, automations, triggers, landing pages) and what has been used so far, including credits, AI cost and SMS credits. A limit of `-1` means unlimited. When the call is made on behalf of a user, it also returns that user's name, email, role and time zone.\n\n**When to use:** To know whether the account is within its plan before creating something that counts against a limit, or to check that a key or token works and which account it belongs to.\n\n**When not to use:** For invoices use `list_invoices`.\n\n**Permissions:** No specific permission.",
+        "description": "Returns the plan (tier) and expiry date of the account, its limits (subscribers, audiences, automations, landing pages) and what has been used so far, including credits, AI cost and SMS credits. The limits are the ones the account is held to: what the plan includes plus what was bought or granted on top, so they can be higher than the ones of the tier. `capabilities` gives each limit and feature with its use and where it comes from. A limit of `-1` means unlimited. When the call is made on behalf of a user, it also returns that user's name, email, role and time zone.\n\n**When to use:** To know whether the account is within its plan before creating something that counts against a limit, or to check that a key or token works and which account it belongs to.\n\n**When not to use:** For invoices use `list_invoices`.\n\n**Permissions:** No specific permission.",
         "operationId": "get_plan_and_usage",
         "parameters": [],
         "responses": {
@@ -197076,6 +197649,759 @@
         }
       }
     },
+    "/template_image_upload_links": {
+      "post": {
+        "deprecated": false,
+        "description": "Returns a temporary address to upload ONE image file to the file manager of the account, the one of the template editor. Whoever has the link sends the file with a `PUT` and no API key; the answer of that upload has the public `url` of the image.\n\n**When to use:** When the image is a file on a computer: run the returned `curl_command` with the path of the file, read `url` in its answer and put it in the `src` of the image in `create_template` or `update_template`. Create one link per image.\n\n**When not to use:** If the image is already on a public address use `import_template_image`, which needs no upload. Without a terminal or another way to send a file, ask the user to upload it in the file manager of the template editor.\n\n**Side effects:** None until the file is sent. The link lasts 15 minutes, stores a single image and works only while the credential that created it can create templates. Anyone with the link can use it, so do not share it. The file: PNG, JPEG, GIF or WebP, up to 5,000,000 bytes, 8,000 pixels per side and 40 megapixels.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.",
+        "operationId": "create_template_image_upload_link",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateImageUploadLink.CreateTemplateImageUploadLinkInput-template_image_upload_link.write"
+              }
+            },
+            "application/ld+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateImageUploadLink.CreateTemplateImageUploadLinkInput.jsonld-template_image_upload_link.write"
+              }
+            }
+          },
+          "description": "The new TemplateImageUploadLink resource",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateImageUploadLink-template_image_upload_link.read"
+                }
+              },
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateImageUploadLink.jsonld-template_image_upload_link.read"
+                }
+              }
+            },
+            "description": "TemplateImageUploadLink resource created",
+            "links": {}
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{\"message\": …}` as `application/json`; the other cases are problem+json with the reason in `detail`."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            },
+            "description": "`filename` is longer than 255 characters or is not text. Fix it and retry."
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_throttled`: The account is creating too many upload links (30 per minute). Wait the seconds given in the `Retry-After` header and repeat.",
+            "headers": {
+              "Retry-After": {
+                "description": "When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone.",
+                "schema": {
+                  "example": "30",
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in the current window of the API key.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_storage_unavailable`: The upload link could not be created right now. Nothing was stored; retry in a few seconds."
+          }
+        },
+        "summary": "Create an image upload link",
+        "tags": [
+          "Templates"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": null,
+            "meaning": "`filename` is longer than 255 characters or is not text. Fix it and retry.",
+            "status": 422
+          },
+          {
+            "code": "template_image_throttled",
+            "meaning": "The account is creating too many upload links (30 per minute). Wait the seconds given in the `Retry-After` header and repeat.",
+            "status": 429
+          },
+          {
+            "code": "template_image_storage_unavailable",
+            "meaning": "The upload link could not be created right now. Nothing was stored; retry in a few seconds.",
+            "status": 503
+          }
+        ],
+        "x-mcp-keywords": {
+          "en": [
+            "upload image",
+            "local file",
+            "attach image to email",
+            "image from computer",
+            "file manager"
+          ],
+          "es": [
+            "subir imagen",
+            "archivo local",
+            "imagen del ordenador",
+            "añadir imagen al email",
+            "gestor de archivos"
+          ]
+        }
+      }
+    },
+    "/template_image_uploads/{token}": {
+      "put": {
+        "deprecated": false,
+        "description": "Stores an image in the file manager of the account through a single-use link of `create_template_image_upload_link`, and returns its public URL. The request body is the raw file, with any `Content-Type`; it needs no API key or token, because the link identifies the account.\n\n**When to use:** To send the file of an upload link, for example with `curl -T`. Then put the returned `url` in the `src` of the image in `create_template` or `update_template`.\n\n**When not to use:** With an API key at hand use `upload_template_image`. The link stores one image and lasts 15 minutes; if the image is refused, the same link can be used again.\n\n**Side effects:** The image appears in the file manager of the template editor and anyone with its URL can see it. A stored file is never overwritten: if the name is taken by a different image the new one gets a number, and the same image with the same name returns the existing file. It cannot be deleted through the API. The link stops working.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability. The permission is the one of the credential that created the link, checked again on every upload.",
+        "operationId": "upload_template_image_with_link",
+        "parameters": [
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "description": "Token of the link. Use the whole `upload_url` returned by `create_template_image_upload_link`.",
+            "example": "Zk3v9QmT1xYb7RrN0aLcUe5HsWf2PjGd8KoVi4MtBqA",
+            "explode": false,
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "description": "The bytes of the image: PNG, JPEG, GIF or WebP, up to 5,000,000 bytes, 8,000 pixels per side and 40 megapixels. Some versions of Outlook do not show WebP: prefer PNG or JPEG.",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateImage-template_image.read"
+                }
+              }
+            },
+            "description": "TemplateImage resource updated",
+            "links": {}
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{\"message\": …}` as `application/json`; the other cases are problem+json with the reason in `detail`."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_upload_link_invalid`: The upload link does not exist, has expired or was already used. Create another one with `create_template_image_upload_link`."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_upload_in_progress`: Another upload with the same link is in progress. Create a link per image."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            },
+            "description": "`template_image_empty`: The image is empty. Send the bytes of the file.\n\n`template_image_too_large`: The image is over 5,000,000 bytes. Compress or resize it and retry.\n\n`template_image_type_unsupported`: The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.\n\n`template_image_dimensions_invalid`: The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry."
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_throttled`: The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat.",
+            "headers": {
+              "Retry-After": {
+                "description": "When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone.",
+                "schema": {
+                  "example": "30",
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in the current window of the API key.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_storage_unavailable`: The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`."
+          }
+        },
+        "summary": "Upload a template image with a link",
+        "tags": [
+          "Templates"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "template_image_upload_link_invalid",
+            "meaning": "The upload link does not exist, has expired or was already used. Create another one with `create_template_image_upload_link`.",
+            "status": 404
+          },
+          {
+            "code": "template_image_upload_in_progress",
+            "meaning": "Another upload with the same link is in progress. Create a link per image.",
+            "status": 409
+          },
+          {
+            "code": "template_image_empty",
+            "meaning": "The image is empty. Send the bytes of the file.",
+            "status": 422
+          },
+          {
+            "code": "template_image_too_large",
+            "meaning": "The image is over 5,000,000 bytes. Compress or resize it and retry.",
+            "status": 422
+          },
+          {
+            "code": "template_image_type_unsupported",
+            "meaning": "The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.",
+            "status": 422
+          },
+          {
+            "code": "template_image_dimensions_invalid",
+            "meaning": "The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry.",
+            "status": 422
+          },
+          {
+            "code": "template_image_throttled",
+            "meaning": "The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat.",
+            "status": 429
+          },
+          {
+            "code": "template_image_storage_unavailable",
+            "meaning": "The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`.",
+            "status": 503
+          }
+        ],
+        "x-mcp-keywords": {
+          "en": [
+            "upload link",
+            "send image file",
+            "curl upload"
+          ],
+          "es": [
+            "enlace de subida",
+            "enviar archivo de imagen",
+            "subir con curl"
+          ]
+        }
+      }
+    },
+    "/template_images": {
+      "post": {
+        "deprecated": false,
+        "description": "Stores an image in the file manager of the account, the one of the template editor, and returns its public URL. The request body is the raw file, not JSON.\n\n**When to use:** From an integration that has the file, before `create_template` or `update_template`: put the returned `url` in the `src` of the image.\n\n**When not to use:** If the image is already on a public address use `import_template_image`; to let someone without the API key send the file use `create_template_image_upload_link`. Images of booking pages have their own operation.\n\n**Side effects:** The image appears in the file manager of the template editor and anyone with its URL can see it. A stored file is never overwritten: if the name is taken by a different image the new one gets a number, and the same image with the same name returns the existing file. It cannot be deleted through the API.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.",
+        "operationId": "upload_template_image",
+        "parameters": [
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "description": "Always `application/octet-stream`. Any other value is refused with 415 before the body is read.",
+            "example": "application/octet-stream",
+            "explode": false,
+            "in": "header",
+            "name": "Content-Type",
+            "required": true,
+            "schema": {
+              "enum": [
+                "application/octet-stream"
+              ],
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "allowEmptyValue": false,
+            "allowReserved": false,
+            "deprecated": false,
+            "description": "Name for the file, UTF-8 percent-encoded. If omitted, `image`. Unsafe characters are replaced and the extension is always the one of the real content.",
+            "example": "summer%20sale.png",
+            "explode": false,
+            "in": "header",
+            "name": "X-File-Name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "format": "binary",
+                "type": "string"
+              }
+            }
+          },
+          "description": "The bytes of the image: PNG, JPEG, GIF or WebP, up to 5,000,000 bytes, 8,000 pixels per side and 40 megapixels. Some versions of Outlook do not show WebP: prefer PNG or JPEG.",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateImage-template_image.read"
+                }
+              },
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateImage.jsonld-template_image.read"
+                }
+              }
+            },
+            "description": "TemplateImage resource created",
+            "links": {}
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{\"message\": …}` as `application/json`; the other cases are problem+json with the reason in `detail`."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_media_type_unsupported`: The `Content-Type` header is not `application/octet-stream`. Nothing was read."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            },
+            "description": "`template_image_empty`: The image is empty. Send the bytes of the file.\n\n`template_image_too_large`: The image is over 5,000,000 bytes. Compress or resize it and retry.\n\n`template_image_type_unsupported`: The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.\n\n`template_image_dimensions_invalid`: The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry."
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_throttled`: The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat.",
+            "headers": {
+              "Retry-After": {
+                "description": "When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone.",
+                "schema": {
+                  "example": "30",
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in the current window of the API key.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_storage_unavailable`: The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`."
+          }
+        },
+        "summary": "Upload a template image",
+        "tags": [
+          "Templates"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "template_image_media_type_unsupported",
+            "meaning": "The `Content-Type` header is not `application/octet-stream`. Nothing was read.",
+            "status": 415
+          },
+          {
+            "code": "template_image_empty",
+            "meaning": "The image is empty. Send the bytes of the file.",
+            "status": 422
+          },
+          {
+            "code": "template_image_too_large",
+            "meaning": "The image is over 5,000,000 bytes. Compress or resize it and retry.",
+            "status": 422
+          },
+          {
+            "code": "template_image_type_unsupported",
+            "meaning": "The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.",
+            "status": 422
+          },
+          {
+            "code": "template_image_dimensions_invalid",
+            "meaning": "The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry.",
+            "status": 422
+          },
+          {
+            "code": "template_image_throttled",
+            "meaning": "The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat.",
+            "status": 429
+          },
+          {
+            "code": "template_image_storage_unavailable",
+            "meaning": "The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`.",
+            "status": 503
+          }
+        ],
+        "x-mcp-keywords": {
+          "en": [
+            "upload image",
+            "email image",
+            "template picture",
+            "file manager"
+          ],
+          "es": [
+            "subir imagen",
+            "imagen de la plantilla",
+            "foto del email",
+            "gestor de archivos"
+          ]
+        }
+      }
+    },
+    "/template_images/actions/import": {
+      "post": {
+        "deprecated": false,
+        "description": "Downloads an image from a public `https://` address, stores a copy in the file manager of the account, the one of the template editor, and returns its public URL.\n\n**When to use:** When the image is already on the internet (the website of the customer, a temporary link of an image generator, a stock photo) and it goes in an email. Put the returned `url` in the `src` of the image in `create_template` or `update_template`, so the email does not depend on another server.\n\n**When not to use:** For a file on a computer use `create_template_image_upload_link`. An address that needs signing in, or a web page that shows the image instead of the image itself, does not work.\n\n**Side effects:** The image appears in the file manager of the template editor and anyone with its URL can see it. A stored file is never overwritten: if the name is taken by a different image the new one gets a number, and the same image with the same name returns the existing file. It cannot be deleted through the API. The server of the address receives one request from Easymailing.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.",
+        "operationId": "import_template_image",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateImage.ImportTemplateImageInput-template_image.import"
+              }
+            },
+            "application/ld+json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateImage.ImportTemplateImageInput.jsonld-template_image.import"
+              }
+            }
+          },
+          "description": "The new TemplateImage resource",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateImage-template_image.read"
+                }
+              },
+              "application/ld+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateImage.jsonld-template_image.read"
+                }
+              }
+            },
+            "description": "TemplateImage resource created",
+            "links": {}
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationError"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing, invalid, expired or deactivated credentials, or the account is not active, suspended or expired. An unknown API key or token answers `{\"message\": …}` as `application/json`; the other cases are problem+json with the reason in `detail`."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            },
+            "description": "`template_image_empty`: The image is empty. Send the bytes of the file.\n\n`template_image_too_large`: The image is over 5,000,000 bytes. Compress or resize it and retry.\n\n`template_image_type_unsupported`: The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.\n\n`template_image_dimensions_invalid`: The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry.\n\n`template_image_url_invalid`: The address, or one it redirects to, is not a public `https://` address on the standard port without user and password.\n\n`template_image_url_blocked`: The address, or one it redirects to, points to a private or reserved network. Only public addresses can be imported.\n\n`template_image_url_unreachable`: The image could not be downloaded: the server did not answer with it within 15 seconds or redirected more than 3 times. Check that the address opens without signing in, or upload the file with `create_template_image_upload_link`."
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_throttled`: The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat.",
+            "headers": {
+              "Retry-After": {
+                "description": "When to retry: seconds to wait for the error of this operation listed with a code; for the limit of the API key, a moment as `Y-m-d H:i:s` in the server time zone.",
+                "schema": {
+                  "example": "30",
+                  "type": "string"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests left in the current window of the API key.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`template_image_storage_unavailable`: The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`."
+          }
+        },
+        "summary": "Import a template image from a URL",
+        "tags": [
+          "Templates"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "template_image_empty",
+            "meaning": "The image is empty. Send the bytes of the file.",
+            "status": 422
+          },
+          {
+            "code": "template_image_too_large",
+            "meaning": "The image is over 5,000,000 bytes. Compress or resize it and retry.",
+            "status": 422
+          },
+          {
+            "code": "template_image_type_unsupported",
+            "meaning": "The content is not a valid PNG, JPEG, GIF or WebP image; the extension and the declared type are not used. SVG is not accepted because email clients do not show it: convert it to PNG. An address must return the image itself, not a web page that shows it.",
+            "status": 422
+          },
+          {
+            "code": "template_image_dimensions_invalid",
+            "meaning": "The image is over 8,000 pixels on a side or over 40 megapixels. Resize it and retry.",
+            "status": 422
+          },
+          {
+            "code": "template_image_throttled",
+            "meaning": "The account is adding template images too fast (30 per minute, 500 per day and 2 imports at once). Wait the seconds given in the `Retry-After` header and repeat.",
+            "status": 429
+          },
+          {
+            "code": "template_image_storage_unavailable",
+            "meaning": "The file manager did not answer. The image was not stored; repeat the request after the seconds in `Retry-After`.",
+            "status": 503
+          },
+          {
+            "code": "template_image_url_invalid",
+            "meaning": "The address, or one it redirects to, is not a public `https://` address on the standard port without user and password.",
+            "status": 422
+          },
+          {
+            "code": "template_image_url_blocked",
+            "meaning": "The address, or one it redirects to, points to a private or reserved network. Only public addresses can be imported.",
+            "status": 422
+          },
+          {
+            "code": "template_image_url_unreachable",
+            "meaning": "The image could not be downloaded: the server did not answer with it within 15 seconds or redirected more than 3 times. Check that the address opens without signing in, or upload the file with `create_template_image_upload_link`.",
+            "status": 422
+          }
+        ],
+        "x-mcp-keywords": {
+          "en": [
+            "image from url",
+            "copy image",
+            "host image",
+            "add picture to email",
+            "download image"
+          ],
+          "es": [
+            "importar imagen",
+            "imagen desde url",
+            "alojar imagen",
+            "añadir foto al email",
+            "copiar imagen de la web"
+          ]
+        },
+        "x-mcp-open-world-hint": true
+      }
+    },
     "/templates": {
       "get": {
         "deprecated": false,
@@ -197381,7 +198707,7 @@
       },
       "post": {
         "deprecated": false,
-        "description": "Saves a new email template. Send the design either as HTML in `content` (a custom-HTML template, `code_own`) or as `simple_json_code` (a visual-editor template, `be_editor`, whose HTML is generated for you).\n\nPersonalize the content with the merge tags of the audience (`list_audience_merge_tags`). Email templates must include the unsubscribe link `{{ link.campaign.unsuscribe }}`; other useful tags are `{{ link.list.update_profile }}`, `{{ text.list.suscriber.email }}` and `{{ text.list.company.name }}`.\n\n**When to use:** To store a design you wrote or generated so that campaigns and automations can use it. The result is referenced by its IRI (`/templates/{uuid}`).\n\n**When not to use:** To copy a ready-made design use `create_template_from_master` or `create_template_from_theme`; to save a design made in a Beefree session use `create_template_from_bee_session`.\n\n**Side effects:** A thumbnail image of the template is generated in the background.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.",
+        "description": "Saves a new email template. Send the design either as HTML in `content` (a custom-HTML template, `code_own`) or as `simple_json_code` (a visual-editor template, `be_editor`, whose HTML is generated for you).\n\nPersonalize the content with the merge tags of the audience (`list_audience_merge_tags`). Email templates must include the unsubscribe link `{{ link.campaign.unsuscribe }}`; other useful tags are `{{ link.list.update_profile }}`, `{{ text.list.suscriber.email }}` and `{{ text.list.company.name }}`.\n\nImages need a public address: store them first with `import_template_image` (from a URL) or `create_template_image_upload_link` (from a file) and use the returned `url` in their `src`.\n\n**When to use:** To store a design you wrote or generated so that campaigns and automations can use it. The result is referenced by its IRI (`/templates/{uuid}`).\n\n**When not to use:** To copy a ready-made design use `create_template_from_master` or `create_template_from_theme`; to save a design made in a Beefree session use `create_template_from_bee_session`.\n\n**Side effects:** A thumbnail image of the template is generated in the background.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.",
         "operationId": "create_template",
         "parameters": [],
         "requestBody": {
@@ -197460,7 +198786,7 @@
                 }
               }
             },
-            "description": "The title is empty, or the visual-editor JSON in `simple_json_code` does not follow the schema (see `get_template_schema`). Read `violations[].propertyPath` and `message`, fix it and retry."
+            "description": "The title is empty, neither `content` nor `simple_json_code` was sent, or the visual-editor JSON in `simple_json_code` does not follow the schema (see `get_template_schema`). Read `violations[].propertyPath` and `message`, fix it and retry."
           },
           "429": {
             "content": {
@@ -197881,7 +199207,7 @@
       },
       "put": {
         "deprecated": false,
-        "description": "Changes the title and design of a template. A custom-HTML template (`code_own`) takes `content`; a visual-editor template (`be_editor`) takes `simple_json_code`.\n\n**When to use:** To fix or redesign a template. Campaigns that use it and have not been sent yet (draft, ready or scheduled) get the new design; sent campaigns keep theirs.\n\n**When not to use:** To change a visual-editor template from a Beefree session use `create_template_from_bee_session` with `em_template_id`. A template cannot change type: create a new one instead.\n\n**Side effects:** Campaigns using the template that are still draft, ready or scheduled are refreshed with the new design. A new version is saved in the history of a visual-editor template. The thumbnail is regenerated in the background.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.",
+        "description": "Changes the title and design of a template. A custom-HTML template (`code_own`) takes `content`; a visual-editor template (`be_editor`) takes `simple_json_code`.\n\nNew images need a public address: store them first with `import_template_image` or `create_template_image_upload_link`.\n\n**When to use:** To fix or redesign a template. Campaigns that use it and have not been sent yet (draft, ready or scheduled) get the new design; sent campaigns keep theirs.\n\n**When not to use:** To change a visual-editor template from a Beefree session use `create_template_from_bee_session` with `em_template_id`. A template cannot change type: create a new one instead.\n\n**Side effects:** Campaigns using the template that are still draft, ready or scheduled are refreshed with the new design. A new version is saved in the history of a visual-editor template. The thumbnail is regenerated in the background.\n\n**Permissions:** Requires the author role or higher, or the `marketing.templates.write` capability.",
         "operationId": "update_template",
         "parameters": [
           {
@@ -201068,7 +202394,7 @@
                 }
               }
             },
-            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.\n\n`plan_upgrade_required`: Webhooks are not included in the plan of the account. Nothing was changed. The account owner has to upgrade to create one. The extension `upgrade` names the capability (`webhooks`) the plan lacks."
           },
           "404": {
             "content": {
@@ -201119,6 +202445,28 @@
         "summary": "Create a webhook",
         "tags": [
           "Webhooks"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "plan_upgrade_required",
+            "meaning": "Webhooks are not included in the plan of the account. Nothing was changed. The account owner has to upgrade to create one. The extension `upgrade` names the capability (`webhooks`) the plan lacks.",
+            "status": 403
+          },
+          {
+            "code": null,
+            "meaning": "The audience does not exist or belongs to another account. Check the identifier.",
+            "status": 404
+          },
+          {
+            "code": null,
+            "meaning": "A required field is missing, an event type is not valid or does not belong to the scope, or `audience` is missing (`marketing`) or sent (`crm`). Read `violations[].propertyPath`, fix it and retry.",
+            "status": 422
+          }
         ],
         "x-mcp-class": "destructive",
         "x-mcp-keywords": {
@@ -201443,7 +202791,7 @@
                 }
               }
             },
-            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability."
+            "description": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.\n\n`plan_upgrade_required`: Webhooks are not included in the plan of the account. Nothing was changed. Only turning `active` on needs them: editing or turning off a webhook always works. The extension `upgrade` names the capability (`webhooks`) the plan lacks."
           },
           "404": {
             "content": {
@@ -201494,6 +202842,28 @@
         "summary": "Update a webhook",
         "tags": [
           "Webhooks"
+        ],
+        "x-errors": [
+          {
+            "code": null,
+            "meaning": "The credential is not allowed to do this (see Permissions). Use a key or token with a higher role or the required capability.",
+            "status": 403
+          },
+          {
+            "code": "plan_upgrade_required",
+            "meaning": "Webhooks are not included in the plan of the account. Nothing was changed. Only turning `active` on needs them: editing or turning off a webhook always works. The extension `upgrade` names the capability (`webhooks`) the plan lacks.",
+            "status": 403
+          },
+          {
+            "code": null,
+            "meaning": "The webhook or audience does not exist or belongs to another account. Check the identifier.",
+            "status": 404
+          },
+          {
+            "code": null,
+            "meaning": "A required field is missing, an event type is not valid or does not belong to the scope, `audience` does not fit the scope, or `scope` was changed. Read `violations[].propertyPath`, fix it and retry.",
+            "status": 422
+          }
         ],
         "x-mcp-class": "destructive",
         "x-mcp-keywords": {

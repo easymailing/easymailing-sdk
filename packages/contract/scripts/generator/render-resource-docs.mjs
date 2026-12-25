@@ -64,7 +64,7 @@ export function renderResourceReference(model, language) {
         cell(code(method.httpMethod)),
         cell(code(method.pathTemplate)),
         cell(paramsList(method.queryParams)),
-        cell(method.requestSchema ? code(method.requestSchema) : "-"),
+        cell(method.binaryUpload ? code("application/octet-stream") : method.requestSchema ? code(method.requestSchema) : "-"),
         cell(code(returnType(method))),
         cell(code(method.operationId)),
       ].join(" | ").replace(/^/, "| ").replace(/$/, " |"));
@@ -146,6 +146,8 @@ function methodArgs(resource, method, language) {
   const args = localPathParams.map((param) => literalParam(param, language));
 
   if (method.requestSchema) args.push(language === "php" ? "$body" : "body");
+  if (method.binaryUpload) args.push(language === "php" ? "$bytes" : "bytes");
+  if (method.filenameHeader) args.push(language === "php" ? "$filename" : "filename");
 
   if (language === "php") {
     if (method.kind === "list") {

@@ -72,6 +72,22 @@ with the appropriate permissions to list submissions or link a contact.
 If that credential submits marketing permissions, include the original
 `form_revision` shown to the person. Never retry using a newer revision.
 
+## Template images
+
+Use the returned `url` as the image source in the email template.
+
+```ts
+import { readFile } from "node:fs/promises";
+
+const image = await em.templateImages.create(await readFile("photo.png"), "photo.png");
+const imported = await em.templateImages.import({ url: "https://example.com/photo.png" });
+```
+
+For a delegated upload, create a link with `em.templateImageUploadLinks.create({})`.
+Keep its `upload_url` private. The recipient can PUT the file to that address
+without an API key. In the SDK, pass the last path segment as the token to
+`em.templateImageUploads.update(token, bytes)`. The SDK sends this request once.
+
 ## Generated resources
 
 Most API endpoints are exposed as generated resources on the client. The full
@@ -157,7 +173,8 @@ const em = new Easymailing({
 
 A `MockTransport` is exported from the test helpers for unit tests.
 
-Bodies are JSON-encoded automatically and the SDK sets
+For image uploads, custom transports must send `request.bodyBytes` as raw bytes
+with the supplied headers. For JSON requests, the SDK encodes `request.body` and sets
 `Content-Type: application/json` on POST/PUT/PATCH/DELETE-with-body. If you pass
 your own `Content-Type` header (any casing) it wins — useful for
 `application/merge-patch+json` and similar.

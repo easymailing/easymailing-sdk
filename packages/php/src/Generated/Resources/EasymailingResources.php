@@ -76,6 +76,9 @@ trait EasymailingResources
     public readonly SupportResource $support;
     public readonly TaskAssigneesResource $taskAssignees;
     public readonly TasksResource $tasks;
+    public readonly TemplateImagesResource $templateImages;
+    public readonly TemplateImageUploadLinksResource $templateImageUploadLinks;
+    public readonly TemplateImageUploadsResource $templateImageUploads;
     public readonly TemplatesResource $templates;
     public readonly TemplatesSchemaResource $templatesSchema;
     public readonly ThemeIndustriesResource $themeIndustries;
@@ -227,6 +230,12 @@ trait EasymailingResources
         $this->taskAssignees = new TaskAssigneesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->tasks = new TasksResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->templateImages = new TemplateImagesResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->templateImageUploadLinks = new TemplateImageUploadLinksResource($this);
+        /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
+        $this->templateImageUploads = new TemplateImageUploadsResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */
         $this->templates = new TemplatesResource($this);
         /** @phpstan-ignore-next-line property.readOnlyAssignNotInConstructor */

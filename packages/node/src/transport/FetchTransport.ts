@@ -20,7 +20,8 @@ export class FetchTransport implements Transport {
     const response = await this.fetchImpl(request.url, {
       method: request.method,
       headers: request.headers,
-      body: request.body,
+      body: request.bodyBytes === undefined ? request.body : Uint8Array.from(request.bodyBytes),
+      ...(request.bodyBytes === undefined ? {} : { redirect: "error" as const }),
       signal: request.signal,
     });
 

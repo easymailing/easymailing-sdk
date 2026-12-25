@@ -5,6 +5,8 @@ export interface TransportRequest {
   url: string;
   headers: Record<string, string>;
   body?: string;
+  /** Raw octets for uploads. Mutually exclusive with the JSON string in body. */
+  bodyBytes?: Uint8Array;
   signal?: AbortSignal;
 }
 

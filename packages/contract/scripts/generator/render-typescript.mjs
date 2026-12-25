@@ -195,6 +195,8 @@ function renderTsMethod(method, resource) {
     ...localPathParams.map((param) => `${paramName(param)}: string`),
   ];
   if (method.requestSchema) params.push(`body: ${schemaType(method.requestSchema)}`);
+  if (method.binaryUpload) params.push("bytes: Uint8Array");
+  if (method.filenameHeader) params.push("filename?: string");
   const hasQuery = method.queryParams.length > 0 || method.kind === "list";
   if (hasQuery) {
     const optional = method.queryParams.some((param) => param.required) ? "" : "?";
@@ -212,6 +214,9 @@ function renderTsMethod(method, resource) {
       : `query: query as ${QUERY_TYPE} | undefined,`);
   }
   if (method.requestSchema) requestLines.push("body,");
+  if (method.binaryUpload) requestLines.push("bodyBytes: bytes,");
+  if (method.filenameHeader) requestLines.push('headers: filename === undefined ? {} : { "X-File-Name": encodeURIComponent(filename) },');
+  if (method.binaryUpload === "single-use") requestLines.push("singleUseLink: true,");
 
   const dataType = method.responseSchema ? schemaType(method.responseSchema) : "unknown";
   const requestType = method.returnsPage ? "unknown" : dataType;
@@ -222,8 +227,11 @@ function renderTsMethod(method, resource) {
       ? "return;"
       : "return result.data;";
 
+  const guard = method.binaryUpload === "single-use"
+    ? 'if (typeof token !== "string" || !/^[A-Za-z0-9_-]+$/.test(token)) throw new TypeError("Invalid upload token");\n  '
+    : "";
   return `async ${method.publicName}(${params.join(", ")}): ${returnType} {
-  const result = await this.client.request<${requestType}>({
+  ${guard}const result = await this.client.request<${requestType}>({
 ${indent(requestLines.join("\n"), 4)}
   });
   ${resultReturn}

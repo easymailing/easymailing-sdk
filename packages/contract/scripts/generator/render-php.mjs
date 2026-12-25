@@ -179,6 +179,8 @@ function renderPhpMethod(method, resource) {
   const localPathParams = method.pathParams.filter((param) => !boundNames.has(param.name));
   const params = localPathParams.map((param) => `string $${paramName(param)}`);
   if (method.requestSchema) params.push(`array|${phpDtoType(method.requestSchema)} $body`);
+  if (method.binaryUpload) params.push("string $bytes");
+  if (method.filenameHeader) params.push("?string $filename = null");
   const explicitQueryParams = method.kind !== "list" ? [...method.queryParams] : [];
   const order = compatibility.queryOrder[method.operationId];
   if (order) {
@@ -220,7 +222,10 @@ function renderPhpMethod(method, resource) {
       .join(", ");
     requestArgs.push(`query: array_filter([${queryEntries}], static fn($value): bool => $value !== null)`);
   }
+  if (method.filenameHeader) requestArgs.push("headers: $filename === null ? [] : ['X-File-Name' => rawurlencode($filename)]");
   requestArgs.push(`pathTemplate: '${method.pathTemplate}'`);
+  if (method.binaryUpload) requestArgs.push("bodyBytes: $bytes");
+  if (method.binaryUpload === "single-use") requestArgs.push("singleUseLink: true");
 
   const responseType = method.responseSchema ? phpDtoType(method.responseSchema) : "array";
   const returnType = method.returnsPage ? "Page" : method.kind === "delete" ? "void" : responseType;
@@ -247,9 +252,12 @@ function renderPhpMethod(method, resource) {
       ? `$this->client->request(${requestArgs.join(", ")});`
       : `$result = $this->client->request(${requestArgs.join(", ")});\n$data = is_array($result['data']) ? $result['data'] : [];\n${method.responseSchema ? `return ${responseType}::fromArray($data);` : "return $data;"}`;
 
+  const guard = method.binaryUpload === "single-use"
+    ? `if (!preg_match('/^[A-Za-z0-9_-]+$/D', $token)) {\n    throw new \\InvalidArgumentException('Invalid upload token');\n}\n`
+    : "";
   return `${docBlock}public function ${method.publicName}(${params.join(", ")}): ${returnType}
 {
-${indent(body, 4)}
+${indent(guard + body, 4)}
 }`;
 }
 

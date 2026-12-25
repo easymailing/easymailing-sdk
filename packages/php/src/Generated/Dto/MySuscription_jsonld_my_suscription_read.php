@@ -34,6 +34,9 @@ final class MySuscription_jsonld_my_suscription_read
         public readonly ?AuthenticatedUser_jsonld_my_suscription_read $user = null,
         public readonly ?string $uuid = null,
         public readonly ?int $websites = null,
+        /** @var list<array<string,mixed>>|null */
+        public readonly ?array $capabilities = null,
+        public readonly ?int $sms_credits_available = null,
     ) {
     }
 
@@ -65,6 +68,8 @@ final class MySuscription_jsonld_my_suscription_read
             user: isset($data['user']) ? AuthenticatedUser_jsonld_my_suscription_read::fromArray($data['user']) : null,
             uuid: $data['uuid'] ?? null,
             websites: $data['websites'] ?? null,
+            capabilities: isset($data['capabilities']) ? $data['capabilities'] : null,
+            sms_credits_available: $data['sms_credits_available'] ?? null,
         );
     }
 
@@ -96,6 +101,8 @@ final class MySuscription_jsonld_my_suscription_read
             'user' => $this->user?->toArray(),
             'uuid' => $this->uuid,
             'websites' => $this->websites,
+            'capabilities' => $this->capabilities,
+            'sms_credits_available' => $this->sms_credits_available,
         ];
     }
 
@@ -126,6 +133,8 @@ final class MySuscription_jsonld_my_suscription_read
             user: array_key_exists('user', $fields) ? $fields['user'] : $this->user,
             uuid: array_key_exists('uuid', $fields) ? $fields['uuid'] : $this->uuid,
             websites: array_key_exists('websites', $fields) ? $fields['websites'] : $this->websites,
+            capabilities: array_key_exists('capabilities', $fields) ? $fields['capabilities'] : $this->capabilities,
+            sms_credits_available: array_key_exists('sms_credits_available', $fields) ? $fields['sms_credits_available'] : $this->sms_credits_available,
         );
     }
 }

@@ -92,6 +92,17 @@ namespace Easymailing\Sdk\Transport {
             self::assertSame('easymailing-sdk/1.0', $captured['args']['user-agent']);
         }
 
+        public function testUploadKeepsBytesAndDoesNotFollowRedirects(): void
+        {
+            $GLOBALS['__wp_remote_request'] = static function (string $url, array $args): array {
+                self::assertSame("\0\xff", $args['body']);
+                self::assertSame(0, $args['redirection']);
+                return ['response' => ['code' => 201], 'body' => '{}'];
+            };
+            $request = new TransportRequest('POST', 'https://api.test/template_images', ['Content-Type' => 'application/octet-stream'], "\0\xff");
+            self::assertSame(201, (new WordPressTransport())->send($request)->status);
+        }
+
         public function testWpErrorWrappedAsNetworkException(): void
         {
             $GLOBALS['__wp_remote_request'] = static fn() => new \WP_Error('cURL error 28: timeout');

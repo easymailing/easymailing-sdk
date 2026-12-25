@@ -4,7 +4,7 @@
 
 This file lists every generated public SDK resource and method. It is generated from `packages/contract/openapi.json` and `packages/contract/sdk-map.yml`.
 
-Generated resources expose 115 resource groups and 550 non-deprecated API operations.
+Generated resources expose 118 resource groups and 554 non-deprecated API operations.
 
 Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
@@ -120,6 +120,9 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | [support](#support) | `$em->support` | 2 | `/support` |
 | [taskAssignees](#taskAssignees) | `$em->taskAssignees` | 1 | `/task_assignees` |
 | [tasks](#tasks) | `$em->tasks` | 8 | `/tasks` |
+| [templateImages](#templateImages) | `$em->templateImages` | 2 | `/template_images` |
+| [templateImageUploadLinks](#templateImageUploadLinks) | `$em->templateImageUploadLinks` | 1 | `/template_image_upload_links` |
+| [templateImageUploads](#templateImageUploads) | `$em->templateImageUploads` | 1 | `/template_image_uploads` |
 | [templates](#templates) | `$em->templates` | 9 | `/templates` |
 | [templatesSchema](#templatesSchema) | `$em->templatesSchema` | 1 | `/templates_schema` |
 | [themeIndustries](#themeIndustries) | `$em->themeIndustries` | 1 | `/theme_industries` |
@@ -1454,6 +1457,34 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 | `assign` | `$em->tasks->assign('uuid', $body)` | `PUT` | `/tasks/{uuid}/actions/assign` | - | `Task.TaskAssignInput` | `Task-task.read` | `assign_task` |
 | `complete` | `$em->tasks->complete('uuid', $body)` | `PUT` | `/tasks/{uuid}/actions/complete` | - | `Task.TaskVersionInput` | `Task-task.read` | `complete_task` |
 | `reopen` | `$em->tasks->reopen('uuid', $body)` | `PUT` | `/tasks/{uuid}/actions/reopen` | - | `Task.TaskReopenInput` | `Task-task.read` | `reopen_task` |
+
+### <a id="templateImages"></a>`templateImages`
+
+- Access: `$em->templateImages`
+- API path: `/template_images`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `import` | `$em->templateImages->import($body)` | `POST` | `/template_images/actions/import` | - | `TemplateImage.ImportTemplateImageInput-template_image.import` | `TemplateImage-template_image.read` | `import_template_image` |
+| `create` | `$em->templateImages->create($bytes, $filename)` | `POST` | `/template_images` | - | `application/octet-stream` | `TemplateImage-template_image.read` | `upload_template_image` |
+
+### <a id="templateImageUploadLinks"></a>`templateImageUploadLinks`
+
+- Access: `$em->templateImageUploadLinks`
+- API path: `/template_image_upload_links`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `create` | `$em->templateImageUploadLinks->create($body)` | `POST` | `/template_image_upload_links` | - | `TemplateImageUploadLink.CreateTemplateImageUploadLinkInput-template_image_upload_link.write` | `TemplateImageUploadLink-template_image_upload_link.read` | `create_template_image_upload_link` |
+
+### <a id="templateImageUploads"></a>`templateImageUploads`
+
+- Access: `$em->templateImageUploads`
+- API path: `/template_image_uploads`
+
+| Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
+|---|---|---|---|---|---|---|---|
+| `update` | `$em->templateImageUploads->update('token', $bytes)` | `PUT` | `/template_image_uploads/{token}` | - | `application/octet-stream` | `TemplateImage-template_image.read` | `upload_template_image_with_link` |
 
 ### <a id="templates"></a>`templates`
 
