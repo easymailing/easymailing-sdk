@@ -13229,7 +13229,7 @@ export interface paths {
          *
          *     **When not to use:** To stop it for a while use `pause_workflow`; to stop only new entries, `set_workflow_entry_state`. To remove one step or trigger, change the draft with `update_workflow`. Classic automations are deleted with `delete_automation`.
          *
-         *     **Side effects:** It cannot be undone: there is no archive nor recovery. Its entries close at once and the executions still running or waiting are cancelled in the background shortly after, without taking any further step; its history keeps its name as evidence. The records it created or changed, and the emails it already sent, are not touched. It frees its slot in the plan limit of automations, and its responsible is not needed.
+         *     **Side effects:** It cannot be undone: there is no archive nor recovery. Its entries close at once and the executions still running or waiting are cancelled in the background shortly after, without taking any further step; its history keeps its name as evidence. The records it created or changed, and the emails it already sent, are not touched. Its responsible is not needed.
          *
          *     **Permissions:** Requires the `automations.manage` capability.
          */
@@ -13252,11 +13252,11 @@ export interface paths {
          * Pause a workflow as a whole
          * @description Pauses a published workflow as a whole and answers it as `get_workflow` reads it, with `paused_at` set. It has no body.
          *
-         *     **When to use:** To stop a workflow for a while without deleting it: while fixing a problem, during a campaign or holidays, or to free its slot in the plan limit of automations. Start it again with `resume_workflow`.
+         *     **When to use:** To stop a workflow for a while without deleting it: while fixing a problem, or during a campaign or holidays. Start it again with `resume_workflow`.
          *
          *     **When not to use:** To stop only new entries and let what is inside go on, use `set_workflow_entry_state` with `paused`. To remove it for good use `delete_workflow`. Classic automations are paused with `pause_automation`.
          *
-         *     **Side effects:** Nobody enters the workflow and no execution moves on to its next step (a step already started is let finish); the waits stop counting until it is resumed, so nothing goes out in a burst then. The entries keep their state and its responsible is not needed. It frees one automation of the plan limit. Pausing it again changes nothing.
+         *     **Side effects:** Nobody enters the workflow and no execution moves on to its next step (a step already started is let finish); the waits stop counting until it is resumed, so nothing goes out in a burst then. The entries keep their state and its responsible is not needed. Pausing it again changes nothing.
          *
          *     **Permissions:** Requires the `automations.manage` capability.
          */
@@ -13284,9 +13284,9 @@ export interface paths {
          *
          *     **When not to use:** To save changes without running them use `update_workflow`. To start it again after `pause_workflow` use `resume_workflow`, and to reopen its entries `set_workflow_entry_state`: publishing does not lift either. Classic automations of an audience are switched on with `activate_automation`.
          *
-         *     **Side effects:** The first publish opens the entries of the workflow: from then on every new event of its triggers starts an execution that can send emails and SMS, create or change records, call webhooks and use AI credits, on behalf of its responsible. Nothing that happened before publishing enters. Publishing again replaces the published version only for the executions that start afterwards: those already inside go on, to the end, with the version they entered with; a trigger whose entries are paused stays paused if the new version keeps it (same `uuid`). Each «Send marketing email» or «Send SMS» step gets its own campaign of the account, created in the same publish. The first publish takes one automation of the plan limit (active classic automations plus published workflows that are not paused); publishing again does not. Publishing increments `draft_version`: to publish again later, send the one in this answer (or the last one you read) as `expected_draft_version`.
+         *     **Side effects:** The first publish opens the entries of the workflow: from then on every new event of its triggers starts an execution that can send emails and SMS, create or change records, call webhooks and use AI credits, on behalf of its responsible. Nothing that happened before publishing enters. Publishing again replaces the published version only for the executions that start afterwards: those already inside go on, to the end, with the version they entered with; a trigger whose entries are paused stays paused if the new version keeps it (same `uuid`). Each «Send marketing email» or «Send SMS» step gets its own campaign of the account, created in the same publish. Workflows do not count against the plan limit of automations, which is only for classic ones. Publishing increments `draft_version`: to publish again later, send the one in this answer (or the last one you read) as `expected_draft_version`.
          *
-         *     **Permissions:** Requires the `automations.manage` capability. The account must also have a plan with CRM and room in its plan limit of automations for a first publish.
+         *     **Permissions:** Requires the `automations.manage` capability. The account must also have a plan with CRM.
          */
         post: operations["publish_workflow"];
         delete?: never;
@@ -13312,9 +13312,9 @@ export interface paths {
          *
          *     **When not to use:** If only its entries were paused (`entries_open` false, `paused_at` null), reopen them with `set_workflow_entry_state`. A workflow under commercial review (`status` `commercial-paused`) is reviewed and reactivated in Easymailing › Automations. A draft never published is started with `publish_workflow`.
          *
-         *     **Side effects:** Each wait in progress moves forward by what the pause lasted (its remaining time is kept), and what fell due during the pause goes out staggered, never in a burst; the executions go on from where they stopped and new entries are admitted again as the entries were last set. It takes one automation of the plan limit again. With many waits (more than 5,000) the request moves part of them and the rest moves in the background: the answer has `resuming` true and keeps `paused_at` until it ends, and resuming again meanwhile is safe. Resuming one that is not paused changes nothing.
+         *     **Side effects:** Each wait in progress moves forward by what the pause lasted (its remaining time is kept), and what fell due during the pause goes out staggered, never in a burst; the executions go on from where they stopped and new entries are admitted again as the entries were last set. With many waits (more than 5,000) the request moves part of them and the rest moves in the background: the answer has `resuming` true and keeps `paused_at` until it ends, and resuming again meanwhile is safe. Resuming one that is not paused changes nothing.
          *
-         *     **Permissions:** Requires the `automations.manage` capability. The account must also have room in its plan limit of automations.
+         *     **Permissions:** Requires the `automations.manage` capability.
          */
         post: operations["resume_workflow"];
         delete?: never;
@@ -13339,7 +13339,7 @@ export interface paths {
          *
          *     **When not to use:** To also stop the executions already inside, use `pause_workflow`. To remove a trigger for good, remove it from the draft with `update_workflow` and publish.
          *
-         *     **Side effects:** `paused`: no new record enters through those entries, what is already inside goes on to the end, and the events that arrive meanwhile are not kept for later (reopening does not replay them). `open`: new events enter again from now on. Pausing the entries of the whole workflow prevails over each trigger. Pausing entries does not free a slot of the plan limit of automations (`pause_workflow` does), and it does not need a responsible who can act; opening does. Repeating the current state changes nothing.
+         *     **Side effects:** `paused`: no new record enters through those entries, what is already inside goes on to the end, and the events that arrive meanwhile are not kept for later (reopening does not replay them). `open`: new events enter again from now on. Pausing the entries of the whole workflow prevails over each trigger. Pausing entries does not need a responsible who can act; opening does. Repeating the current state changes nothing.
          *
          *     **Permissions:** Requires the `automations.manage` capability.
          */
@@ -65610,7 +65610,7 @@ export interface components {
             audiences?: number;
             /** @description Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited */
             automation_triggers?: number;
-            /** @description Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited */
+            /** @description Max active classic automations of the account: -1 (unlimited) in paid plans, 0 in Free and prepaid plans unless the account has a grant. Workflows (`list_workflows`) are not limited either: they need CRM in the plan */
             automations?: number;
             /** @description Can have AI overage (only SUBSCRIBERS_MONTHLY plans) */
             can_have_ai_overage?: boolean;
@@ -65704,7 +65704,7 @@ export interface components {
             audiences?: number;
             /** @description Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited */
             automation_triggers?: number;
-            /** @description Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited */
+            /** @description Max active classic automations of the account: -1 (unlimited) in paid plans, 0 in Free and prepaid plans unless the account has a grant. Workflows (`list_workflows`) are not limited either: they need CRM in the plan */
             automations?: number;
             /** @description Can have AI overage (only SUBSCRIBERS_MONTHLY plans) */
             can_have_ai_overage?: boolean;
@@ -84699,7 +84699,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85048,7 +85048,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85148,7 +85148,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85366,7 +85366,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85696,7 +85696,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85775,7 +85775,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85854,7 +85854,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85886,7 +85886,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85918,7 +85918,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85944,7 +85944,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85970,7 +85970,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86054,7 +86054,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86138,7 +86138,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86489,7 +86489,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86589,7 +86589,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86807,7 +86807,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -105630,7 +105630,7 @@ export interface operations {
             /**
              * @description The credentials cannot edit automations. Use a key or user with the author role or higher, or with the automations write capability.
              *
-             *     `automation_limit_reached`: The account already has as many automations in motion as its plan allows (active classic automations plus running workflows). Nothing changed. The extension `upgrade` carries the capability (`emails_automation_workflows`), how many are used and the limit. Pause another one with `pause_automation` or `pause_workflow`, or the account owner has to upgrade.
+             *     `automation_limit_reached`: The plan of the account does not include another active automation. Paid plans have no limit; Free and prepaid plans include none. Nothing changed. The extension `upgrade` carries the capability (`emails_automation_workflows`), how many are used and the limit. The account owner has to upgrade.
              */
             403: {
                 headers: {
@@ -105649,7 +105649,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description `activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds. */
+            /** @description `activation_busy`: Another activation of an automation of this account was in progress (they take turns), and nothing changed. Retry the same request in a few seconds. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -144250,8 +144250,6 @@ export interface operations {
              *     `automation_crm_required`: The account needs a plan with CRM for workflows of the new automation engine. Nothing changed and reads keep working; an administrator has to upgrade the plan.
              *
              *     `tenant_account_not_migrated`: The account still uses the previous Easymailing panel. Available once it moves to the new panel; retrying does not help.
-             *
-             *     `workflow_limit_reached`: A first publish puts one more automation in motion and the account already has as many as its plan allows (active classic automations plus published workflows that are not paused). Nothing was published. `upgrade` gives `capability`, `used` and `limit`. Pause another one (`pause_workflow`, or `pause_automation` for a classic automation) or upgrade the plan, then publish again.
              */
             403: {
                 headers: {
@@ -144272,8 +144270,6 @@ export interface operations {
             };
             /**
              * @description `draft_version_conflict`: Someone changed the workflow after you read it, and nothing was published. Read it again with `get_workflow`, check its `definition` and publish it with its current `draft_version` as `expected_draft_version`.
-             *
-             *     `activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds.
              *
              *     `responsible_unavailable`: The member responsible for the workflow cannot act anymore (removed from the account, deactivated or without access), so the draft cannot be published; nothing was published. Someone has to take over as its responsible in Easymailing › Automations (this API does not change the responsible); then publish again.
              *
@@ -144371,8 +144367,6 @@ export interface operations {
              *     `automation_crm_required`: The account needs a plan with CRM for workflows of the new automation engine. Nothing changed and reads keep working; an administrator has to upgrade the plan.
              *
              *     `tenant_account_not_migrated`: The account still uses the previous Easymailing panel. Available once it moves to the new panel; retrying does not help.
-             *
-             *     `workflow_limit_reached`: Resuming puts one more automation in motion and the account already has as many as its plan allows. Nothing changed: it stays paused. `upgrade` gives `capability`, `used` and `limit`. Pause another one (`pause_workflow`, or `pause_automation` for a classic automation) or upgrade the plan, then resume it again.
              */
             403: {
                 headers: {
@@ -144393,8 +144387,6 @@ export interface operations {
             };
             /**
              * @description `workflow_state_conflict`: The workflow cannot be resumed now, and nothing changed: it was never published (publish it first with `publish_workflow`), or its pause cannot be lifted in its current state. Read it with `get_workflow`.
-             *
-             *     `activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds.
              *
              *     `responsible_unavailable`: The member responsible for the workflow cannot act anymore (removed from the account, deactivated or without access), so it cannot be resumed; it stays paused. Someone has to take over as its responsible in Easymailing › Automations (this API does not change the responsible); then resume it again.
              *
