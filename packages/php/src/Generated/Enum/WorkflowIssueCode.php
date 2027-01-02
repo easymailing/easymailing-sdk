@@ -29,6 +29,7 @@ enum WorkflowIssueCode: string
     case InvalidShape = 'invalid_shape';
     case ConditionStructureLocked = 'condition_structure_locked';
     case RootSubjectMismatch = 'root_subject_mismatch';
+    case MeetingContentRequiresResponsible = 'meeting_content_requires_responsible';
     case UnknownPiece = 'unknown_piece';
     case PieceUnavailable = 'piece_unavailable';
     case MissingConfiguration = 'missing_configuration';
@@ -65,6 +66,10 @@ enum WorkflowIssueCode: string
     case ExitFilterUnsupported = 'exit_filter_unsupported';
     case WebhookWithoutDuplicateKey = 'webhook_without_duplicate_key';
     case WritesListenedField = 'writes_listened_field';
+    case AgentDataChangesContact = 'agent_data_changes_contact';
+    case AgentDataLeaves = 'agent_data_leaves';
+    case AgentReadsCrmFromOutside = 'agent_reads_crm_from_outside';
+    case AgentTeamToolsAutomatic = 'agent_team_tools_automatic';
     case InstructionsTooLong = 'instructions_too_long';
     case TaskTooLong = 'task_too_long';
     case TextTooLong = 'text_too_long';
