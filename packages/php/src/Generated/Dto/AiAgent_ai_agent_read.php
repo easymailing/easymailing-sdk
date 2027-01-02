@@ -10,6 +10,7 @@ namespace Easymailing\Sdk\Generated\Dto;
 final class AiAgent_ai_agent_read
 {
     public function __construct(
+        public readonly \Easymailing\Sdk\Generated\Enum\AiAgentKind $kind,
         public readonly ?\Easymailing\Sdk\Generated\Enum\AiAgentAccess $access = null,
         public readonly ?\DateTimeImmutable $archived_at = null,
         public readonly ?\DateTimeImmutable $created_at = null,
@@ -42,6 +43,7 @@ final class AiAgent_ai_agent_read
     public static function fromArray(array $data): self
     {
         return new self(
+            kind: \Easymailing\Sdk\Generated\Enum\AiAgentKind::from($data['kind']),
             access: isset($data['access']) ? \Easymailing\Sdk\Generated\Enum\AiAgentAccess::from($data['access']) : null,
             archived_at: isset($data['archived_at']) ? new \DateTimeImmutable($data['archived_at']) : null,
             created_at: isset($data['created_at']) ? new \DateTimeImmutable($data['created_at']) : null,
@@ -69,6 +71,7 @@ final class AiAgent_ai_agent_read
     public function toArray(): array
     {
         return [
+            'kind' => $this->kind->value,
             'access' => $this->access?->value,
             'archived_at' => $this->archived_at?->format(\DateTimeInterface::ATOM),
             'created_at' => $this->created_at?->format(\DateTimeInterface::ATOM),
@@ -95,6 +98,7 @@ final class AiAgent_ai_agent_read
     public function with(mixed ...$fields): self
     {
         return new self(
+            kind: array_key_exists('kind', $fields) ? $fields['kind'] : $this->kind,
             access: array_key_exists('access', $fields) ? $fields['access'] : $this->access,
             archived_at: array_key_exists('archived_at', $fields) ? $fields['archived_at'] : $this->archived_at,
             created_at: array_key_exists('created_at', $fields) ? $fields['created_at'] : $this->created_at,

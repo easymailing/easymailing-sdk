@@ -167,6 +167,7 @@ export interface paths {
          *
          *     **Filters:** All filters are optional and combine with AND.
          *     - `search`: part of the name, case-insensitive; surrounding spaces are ignored (up to 120 characters).
+         *     - `kind`: `conversation` for customer channels or `automation` for workflows and API tasks.
          *     - `status`: only agents in that state. Without it the list has every agent except the archived ones; send `archived` to see those.
          *     Sorting: fixed, last changed first; there is no `order` parameter.
          *     Pagination: `page` and `itemsPerPage` (default 25, maximum 100), like the rest of the API; the response gives the total in `hydra:totalItems`.
@@ -177,15 +178,15 @@ export interface paths {
         put?: never;
         /**
          * Create an AI agent as a draft
-         * @description Creates an AI agent as a DRAFT: it is saved, but nothing runs from it and no automation can use it until it is published with `publish_ai_agent`. Everything is optional; what is not sent takes its default (no instructions, no tools, limits of 10 tool calls, 120 seconds and 0.25 EUR per task, access for the whole team, no own cap).
+         * @description Creates an AI agent as a DRAFT: it is saved, but nothing runs from it and no automation can use it until it is published with `publish_ai_agent`. Choose `kind` first. Use `conversation` to answer customers on channels and `automation` for workflow steps or API tasks. The kind is permanent. Other fields take their defaults when omitted (no instructions, no tools, limits of 10 tool calls, 120 seconds and 0.25 EUR per task, access for the whole team, no own cap).
          *
          *     **When to use:** To save a new agent. To start from an idea, call `propose_ai_agent` first and send its answer here (it has the same keys). To improve an agent that already exists, use `update_ai_agent`.
          *
-         *     **When not to use:** Do not create a second agent when `list_ai_agents` shows one with the same purpose: improve that one. Creating does not publish and does not spend anything; to try the draft use `run_ai_agent` with `version: draft`.
+         *     **When not to use:** Do not create a second agent when `list_ai_agents` shows one with the same purpose: improve that one. Creating does not publish and does not spend anything; use `run_ai_agent` with `version: draft` for automation agents only. Try a conversation agent in the Easymailing editor.
          *
          *     **Side effects:** The agent appears in Settings › AI agents of Easymailing as a draft, created by the person who owns the token. Nothing is published, sent or charged. When Maia makes the request, it cannot set a tool that writes in `auto` (automatic) mode (see the errors).
          *
-         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). The account must also have CRM Pro.
+         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). Conversation agents require Conversations or CRM Pro. Automation agents require CRM Pro. Without CRM Pro, `draft.tools` can only add `read_page`, `files` and `mcp` (without `contact_field`).
          */
         post: operations["create_ai_agent"];
         delete?: never;
@@ -205,7 +206,7 @@ export interface paths {
         put?: never;
         /**
          * Propose an AI agent from a description
-         * @description Turns a description into a proposal of agent: name, description, icon, instructions, tools and limits. THE PROPOSAL IS NOT SAVED: nothing is created. It has the same keys as the body of `create_ai_agent`, so it can be sent there as it is, or after changing it.
+         * @description Proposes an agent for the selected `kind` and description. Choose `conversation` for a customer channel or `automation` for a workflow or an API task. THE PROPOSAL IS NOT SAVED: nothing is created. It has the same keys as the body of `create_ai_agent`, so it can be sent there as it is, or after changing it.
          *
          *     The proposal is cleaned before it is returned: it only has tools that exist, with valid values, and never connects anything or uploads files. If the description needs something the account cannot do (for example, writing to an external app), the answer says so in `warnings` and leaves it out.
          *
@@ -215,7 +216,7 @@ export interface paths {
          *
          *     **Side effects:** IT SPENDS AI BALANCE: one AI call, charged to the shared balance of the account (and to the cap of agents, if there is one) and shown as authoring help in the breakdown of the period. The balance is checked before the call. A call that fails is not charged. Nothing else changes.
          *
-         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). The account must also have CRM Pro.
+         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). Automation requires CRM Pro. With Conversations alone it proposes a conversation agent without tools.
          */
         post: operations["propose_ai_agent"];
         delete?: never;
@@ -254,7 +255,7 @@ export interface paths {
          *
          *     **Side effects:** Saves the draft; nothing else. No version is created, no automation changes and nothing is charged. There is no version check: if two people save at the same time, the last write wins. Changes to `access` and `period_cap` apply at once, not on publishing. When Maia makes the request, it cannot set a tool that writes in `auto` (automatic) mode (see the errors).
          *
-         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). The account must also have CRM Pro.
+         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). Conversation agents require Conversations or CRM Pro. Automation agents require CRM Pro. Without CRM Pro, `draft.tools` can only add `read_page`, `files` and `mcp` (without `contact_field`).
          */
         put: operations["update_ai_agent"];
         post?: never;
@@ -283,7 +284,7 @@ export interface paths {
          *
          *     **Side effects:** THE AUTOMATIONS THAT USE THE AGENT STOP: every execution that reaches an «AI agent» step with this agent is blocked with the cause `agent_unavailable` until someone changes the step or the agent is restored in Easymailing. Runs started with `run_ai_agent` that are still going are not interrupted. Nothing is deleted and nothing is charged.
          *
-         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). The account must also have CRM Pro. When Maia asks, the person confirms it first in the chat.
+         *     **Permissions:** Requires the `automations.manage` capability. It needs neither AI in the plan nor Conversations or CRM Pro: an account that lost them can still archive its agents. When Maia asks, the person confirms it first in the chat.
          */
         post: operations["archive_ai_agent"];
         delete?: never;
@@ -313,7 +314,7 @@ export interface paths {
          *
          *     **Side effects:** Creates a version and changes what `run_ai_agent` uses. It does not touch running or published automations, sends nothing and charges nothing. It cannot be undone, but the previous version stays in `list_ai_agent_versions` and can be copied back into the draft and published again. When Maia makes the request, it is refused if the draft sets a tool that writes in `auto` (automatic) mode, even when a person set it (see the errors).
          *
-         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). The account must also have CRM Pro. When Maia asks, the person confirms it first in the chat.
+         *     **Permissions:** Requires the `automations.manage` capability. It also needs AI in the plan (`maia.access`). The account must also have Conversations or CRM Pro. The tools of CRM Pro that the draft keeps do not stop it: without CRM Pro they are published and stay off. When Maia asks, the person confirms it first in the chat.
          */
         post: operations["publish_ai_agent"];
         delete?: never;
@@ -348,7 +349,7 @@ export interface paths {
         put?: never;
         /**
          * Ask an AI agent to do a task
-         * @description Gives a task to a published agent and starts it. It is ASYNCHRONOUS: the answer is immediate with the run in `queued` state (202); the agent works in the background, searching, reading pages and reading the CRM within its limits, and the result is read with `get_ai_agent_run` until `state` is `completed` or `stopped`. A task usually takes under two minutes.
+         * @description Starts an asynchronous task for an agent whose `kind` is `automation`. The current published version runs by default. Choose `version: draft` to try its draft. The API returns a queued run (202) immediately. Poll `get_ai_agent_run` until the state is `completed` or `stopped`. The agent can search, read pages and consult the CRM within its limits. A task usually takes under two minutes.
          *
          *     The answer is free text, or, with `response_format: fields`, one validated value per field you define. The agent always gives the sources it used and the tools it called.
          *
@@ -358,7 +359,7 @@ export interface paths {
          *
          *     **Side effects:** IT SPENDS AI BALANCE. The agent is charged after each turn, in the same shared balance as Maia and the automations, up to `limits.max_cost` for this task, up to the cap of the agent (`period_cap`) and up to the cap for all agents of the account; extra spending is used only up to its limit. Before starting, the balance, the caps and the plan are checked, and there must be at least `max_cost` left. A run of the draft is charged as a test. The agent only reads: searching the web and opening pages sends nothing to anyone and writes nothing in the CRM. Its tools that write never write in a run asked through the API, whatever their mode: as in the «Test» panel of Easymailing, they say what they would have done (in `tools_used`), and the run never waits for an approval. Runs are kept for 30 days. At most 5 agents work at the same time per account; the rest wait in `queued`.
          *
-         *     **Permissions:** Requires the `automations.read` capability. It also needs AI in the plan (`maia.access`) and CRM Pro, and the person must be allowed to use the agent: with access `team`, the `automations.work` capability; with access `managers`, `automations.manage`. `version: draft` always needs `automations.manage`. The agent works with the permissions of the person who owns the token (never more): with `crm_read` it only sees the records that person can see.
+         *     **Permissions:** Requires the `automations.read` capability. It also needs AI in the plan (`maia.access`) and CRM Pro (Conversations is not enough), and the person must be allowed to use the agent: with access `team`, the `automations.work` capability; with access `managers`, `automations.manage`. `version: draft` always needs `automations.manage`. The agent works with the permissions of the person who owns the token (never more): with `crm_read` it only sees the records that person can see.
          */
         post: operations["run_ai_agent"];
         delete?: never;
@@ -8618,7 +8619,7 @@ export interface paths {
          *
          *     **When to use:** Before uploading a large file, or when `create_file` answers `crm_file_quota_exceeded`, to tell the user how much space is left.
          *
-         *     **When not to use:** To see which files take the space, use `list_files` on each record. Storage used by email attachments or by Marketing images is not counted here: only files attached to CRM records.
+         *     **When not to use:** To see which files take the space, use `list_files` on each record. Marketing images are not counted here. The same space also holds the attachments of CRM email drafts and of sequences, and what the AI agents know (their files, links and websites).
          *
          *     **Permissions:** Requires a CRM seat and the `crm.contacts_companies.read` capability.
          */
@@ -13229,7 +13230,7 @@ export interface paths {
          *
          *     **When not to use:** To stop it for a while use `pause_workflow`; to stop only new entries, `set_workflow_entry_state`. To remove one step or trigger, change the draft with `update_workflow`. Classic automations are deleted with `delete_automation`.
          *
-         *     **Side effects:** It cannot be undone: there is no archive nor recovery. Its entries close at once and the executions still running or waiting are cancelled in the background shortly after, without taking any further step; its history keeps its name as evidence. The records it created or changed, and the emails it already sent, are not touched. It frees its slot in the plan limit of automations, and its responsible is not needed.
+         *     **Side effects:** It cannot be undone: there is no archive nor recovery. Its entries close at once and the executions still running or waiting are cancelled in the background shortly after, without taking any further step; its history keeps its name as evidence. The records it created or changed, and the emails it already sent, are not touched. Its responsible is not needed.
          *
          *     **Permissions:** Requires the `automations.manage` capability.
          */
@@ -13252,11 +13253,11 @@ export interface paths {
          * Pause a workflow as a whole
          * @description Pauses a published workflow as a whole and answers it as `get_workflow` reads it, with `paused_at` set. It has no body.
          *
-         *     **When to use:** To stop a workflow for a while without deleting it: while fixing a problem, during a campaign or holidays, or to free its slot in the plan limit of automations. Start it again with `resume_workflow`.
+         *     **When to use:** To stop a workflow for a while without deleting it: while fixing a problem, or during a campaign or holidays. Start it again with `resume_workflow`.
          *
          *     **When not to use:** To stop only new entries and let what is inside go on, use `set_workflow_entry_state` with `paused`. To remove it for good use `delete_workflow`. Classic automations are paused with `pause_automation`.
          *
-         *     **Side effects:** Nobody enters the workflow and no execution moves on to its next step (a step already started is let finish); the waits stop counting until it is resumed, so nothing goes out in a burst then. The entries keep their state and its responsible is not needed. It frees one automation of the plan limit. Pausing it again changes nothing.
+         *     **Side effects:** Nobody enters the workflow and no execution moves on to its next step (a step already started is let finish); the waits stop counting until it is resumed, so nothing goes out in a burst then. The entries keep their state and its responsible is not needed. Pausing it again changes nothing.
          *
          *     **Permissions:** Requires the `automations.manage` capability.
          */
@@ -13284,9 +13285,9 @@ export interface paths {
          *
          *     **When not to use:** To save changes without running them use `update_workflow`. To start it again after `pause_workflow` use `resume_workflow`, and to reopen its entries `set_workflow_entry_state`: publishing does not lift either. Classic automations of an audience are switched on with `activate_automation`.
          *
-         *     **Side effects:** The first publish opens the entries of the workflow: from then on every new event of its triggers starts an execution that can send emails and SMS, create or change records, call webhooks and use AI credits, on behalf of its responsible. Nothing that happened before publishing enters. Publishing again replaces the published version only for the executions that start afterwards: those already inside go on, to the end, with the version they entered with; a trigger whose entries are paused stays paused if the new version keeps it (same `uuid`). Each «Send marketing email» or «Send SMS» step gets its own campaign of the account, created in the same publish. The first publish takes one automation of the plan limit (active classic automations plus published workflows that are not paused); publishing again does not. Publishing increments `draft_version`: to publish again later, send the one in this answer (or the last one you read) as `expected_draft_version`.
+         *     **Side effects:** The first publish opens the entries of the workflow: from then on every new event of its triggers starts an execution that can send emails and SMS, create or change records, call webhooks and use AI credits, on behalf of its responsible. Nothing that happened before publishing enters. Publishing again replaces the published version only for the executions that start afterwards: those already inside go on, to the end, with the version they entered with; a trigger whose entries are paused stays paused if the new version keeps it (same `uuid`). Each «Send marketing email» or «Send SMS» step gets its own campaign of the account, created in the same publish. Workflows do not count against the plan limit of automations, which is only for classic ones. Publishing increments `draft_version`: to publish again later, send the one in this answer (or the last one you read) as `expected_draft_version`.
          *
-         *     **Permissions:** Requires the `automations.manage` capability. The account must also have a plan with CRM and room in its plan limit of automations for a first publish.
+         *     **Permissions:** Requires the `automations.manage` capability. The account must also have a plan with CRM.
          */
         post: operations["publish_workflow"];
         delete?: never;
@@ -13312,9 +13313,9 @@ export interface paths {
          *
          *     **When not to use:** If only its entries were paused (`entries_open` false, `paused_at` null), reopen them with `set_workflow_entry_state`. A workflow under commercial review (`status` `commercial-paused`) is reviewed and reactivated in Easymailing › Automations. A draft never published is started with `publish_workflow`.
          *
-         *     **Side effects:** Each wait in progress moves forward by what the pause lasted (its remaining time is kept), and what fell due during the pause goes out staggered, never in a burst; the executions go on from where they stopped and new entries are admitted again as the entries were last set. It takes one automation of the plan limit again. With many waits (more than 5,000) the request moves part of them and the rest moves in the background: the answer has `resuming` true and keeps `paused_at` until it ends, and resuming again meanwhile is safe. Resuming one that is not paused changes nothing.
+         *     **Side effects:** Each wait in progress moves forward by what the pause lasted (its remaining time is kept), and what fell due during the pause goes out staggered, never in a burst; the executions go on from where they stopped and new entries are admitted again as the entries were last set. With many waits (more than 5,000) the request moves part of them and the rest moves in the background: the answer has `resuming` true and keeps `paused_at` until it ends, and resuming again meanwhile is safe. Resuming one that is not paused changes nothing.
          *
-         *     **Permissions:** Requires the `automations.manage` capability. The account must also have room in its plan limit of automations.
+         *     **Permissions:** Requires the `automations.manage` capability.
          */
         post: operations["resume_workflow"];
         delete?: never;
@@ -13339,7 +13340,7 @@ export interface paths {
          *
          *     **When not to use:** To also stop the executions already inside, use `pause_workflow`. To remove a trigger for good, remove it from the draft with `update_workflow` and publish.
          *
-         *     **Side effects:** `paused`: no new record enters through those entries, what is already inside goes on to the end, and the events that arrive meanwhile are not kept for later (reopening does not replay them). `open`: new events enter again from now on. Pausing the entries of the whole workflow prevails over each trigger. Pausing entries does not free a slot of the plan limit of automations (`pause_workflow` does), and it does not need a responsible who can act; opening does. Repeating the current state changes nothing.
+         *     **Side effects:** `paused`: no new record enters through those entries, what is already inside goes on to the end, and the events that arrive meanwhile are not kept for later (reopening does not replay them). `open`: new events enter again from now on. Pausing the entries of the whole workflow prevails over each trigger. Pausing entries does not need a responsible who can act; opening does. Repeating the current state changes nothing.
          *
          *     **Permissions:** Requires the `automations.manage` capability.
          */
@@ -18749,6 +18750,7 @@ export interface components {
             icon?: string;
             /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
             iri?: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Name of the agent, up to 120 characters. Empty while the draft has no name; publishing needs one.
              * @example Investigador de empresas
@@ -18854,9 +18856,9 @@ export interface components {
              */
             description?: string;
             /**
-             * @description The definition of the agent, with three keys, all optional on write (what is missing takes its default):
+             * @description The definition of the agent. Conversation agents accept only customer-facing tools and may ask the customer to confirm. Automation agents use internal tools, without customer confirmation or identity from a channel. Fields are optional on write (what is missing takes its default):
              *     - `instructions` (string, up to 8,000 characters): who the agent is and how it works: role, goal, method and what it never does. It does NOT describe one task: the task is given each time the agent is asked.
-             *     - `tools` (list): `{type, config, mode}`. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is an optional list of up to 20 domains, lowercase, without scheme, port or path; empty = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode}`, up to 20 in all; `read` for tools of the app that only read). Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings.
+             *     - `tools` (list): `{type, config, mode, who}`. `who` says who can ask for the tool while the agent answers a customer in Conversations, and is only returned when it is not the default of the tool. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources; only in internal work, never while the agent answers a customer), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is a list of up to 20 domains, lowercase, without scheme, port or path; it is required while a customer can use the tool, that is, unless `who` is `team`, only in internal work; empty with `team` = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender. While it answers a customer it only reads the record of that customer: first name, last name, job title and company, and what is chosen in `config`: `attributes`, UUIDs of up to 50 contact attributes; `opportunities`, any of `title`, `stage`, `close_date` and `amount`; `history`, any of `emails`, `notes`, `calls`, `messages` and `tasks`. Nothing is chosen by default, and until the customer proves who they are it only reads their first name), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode, who, when, inputs, tells}`, up to 100 in all). Without asking for permission, `mode` is `read` for tools of the app that only read and `auto` for the rest; `approval` (the team) and `confirm` (the customer, only in a conversation) go with any of them. `who` says who can ask for it while the agent answers a customer: `anyone`, `identified`, `verified` or `team` (only in internal work, the default). `inputs` lists the arguments the agent does not decide, which it neither sees nor can change: `{name, from}` with `from` `verified_email` or `phone` (of the customer who writes), `contact_field` (with `field`: `first_name`, `last_name`, `email`, `job_title` or the UUID of a contact attribute; needs CRM Pro) or `fixed` (with `value`). A field of the record that the agent itself can write with `crm_create_contact` or `crm_update_contact` is not accepted: it does not say whose data it is. `tells` lists the values of the answer the agent can tell, as paths like `/order/status` or `/lines/*\/name`; `null` is everything and an empty list nothing, and it is required unless `who` is `team`. A path that the declared answer of the app rules out is not accepted. Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings. An account with Conversations and without CRM Pro can only add `read_page`, `files` and `mcp` (without `contact_field`); the tools of CRM Pro it already had stay in the definition, off until the account has CRM Pro.
              *     - `limits` (per task): `max_tool_calls` (integer 1-30, default 10), `max_seconds` (integer 10-600, default 120; counts only the agent's own work, not queues or waits) and `max_cost` (`{amount, currency}` in EUR, from 0.01 to 5.00, default 0.25).
              *     Unknown keys, unknown tool types, repeated tools and out-of-range values are rejected, never corrected silently.
              * @example {
@@ -18880,10 +18882,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -18898,6 +18905,7 @@ export interface components {
             icon?: string;
             /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
             iri?: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Name of the agent, up to 120 characters. Empty while the draft has no name; publishing needs one.
              * @example Investigador de empresas
@@ -18993,7 +19001,7 @@ export interface components {
             /**
              * @description The definition of the agent, with three keys, all optional on write (what is missing takes its default):
              *     - `instructions` (string, up to 8,000 characters): who the agent is and how it works: role, goal, method and what it never does. It does NOT describe one task: the task is given each time the agent is asked.
-             *     - `tools` (list): `{type, config, mode}`. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is an optional list of up to 20 domains, lowercase, without scheme, port or path; empty = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode}`, up to 20 in all; `read` for tools of the app that only read). Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings.
+             *     - `tools` (list): `{type, config, mode, who}`. `who` says who can ask for the tool while the agent answers a customer in Conversations, and is only returned when it is not the default of the tool. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources; only in internal work, never while the agent answers a customer), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is a list of up to 20 domains, lowercase, without scheme, port or path; it is required while a customer can use the tool, that is, unless `who` is `team`, only in internal work; empty with `team` = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender. While it answers a customer it only reads the record of that customer: first name, last name, job title and company, and what is chosen in `config`: `attributes`, UUIDs of up to 50 contact attributes; `opportunities`, any of `title`, `stage`, `close_date` and `amount`; `history`, any of `emails`, `notes`, `calls`, `messages` and `tasks`. Nothing is chosen by default, and until the customer proves who they are it only reads their first name), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode, who, when, inputs, tells}`, up to 100 in all). Without asking for permission, `mode` is `read` for tools of the app that only read and `auto` for the rest; `approval` (the team) and `confirm` (the customer, only in a conversation) go with any of them. `who` says who can ask for it while the agent answers a customer: `anyone`, `identified`, `verified` or `team` (only in internal work, the default). `inputs` lists the arguments the agent does not decide, which it neither sees nor can change: `{name, from}` with `from` `verified_email` or `phone` (of the customer who writes), `contact_field` (with `field`: `first_name`, `last_name`, `email`, `job_title` or the UUID of a contact attribute; needs CRM Pro) or `fixed` (with `value`). A field of the record that the agent itself can write with `crm_create_contact` or `crm_update_contact` is not accepted: it does not say whose data it is. `tells` lists the values of the answer the agent can tell, as paths like `/order/status` or `/lines/*\/name`; `null` is everything and an empty list nothing, and it is required unless `who` is `team`. A path that the declared answer of the app rules out is not accepted. Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings. An account with Conversations and without CRM Pro can only add `read_page`, `files` and `mcp` (without `contact_field`); the tools of CRM Pro it already had stay in the definition, off until the account has CRM Pro.
              *     - `limits` (per task): `max_tool_calls` (integer 1-30, default 10), `max_seconds` (integer 10-600, default 120; counts only the agent's own work, not queues or waits) and `max_cost` (`{amount, currency}` in EUR, from 0.01 to 5.00, default 0.25).
              *     Unknown keys, unknown tool types, repeated tools and out-of-range values are rejected, never corrected silently.
              * @example {
@@ -19017,10 +19025,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -19034,6 +19047,7 @@ export interface components {
              * @example agent-spark
              */
             icon: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Name of the agent, up to 120 characters. Surrounding spaces are removed. A draft can be saved without name, but publishing needs one.
              * @example Investigador de empresas
@@ -19072,7 +19086,7 @@ export interface components {
             /**
              * @description The definition of the agent, with three keys, all optional on write (what is missing takes its default):
              *     - `instructions` (string, up to 8,000 characters): who the agent is and how it works: role, goal, method and what it never does. It does NOT describe one task: the task is given each time the agent is asked.
-             *     - `tools` (list): `{type, config, mode}`. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is an optional list of up to 20 domains, lowercase, without scheme, port or path; empty = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode}`, up to 20 in all; `read` for tools of the app that only read). Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings.
+             *     - `tools` (list): `{type, config, mode, who}`. `who` says who can ask for the tool while the agent answers a customer in Conversations, and is only returned when it is not the default of the tool. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources; only in internal work, never while the agent answers a customer), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is a list of up to 20 domains, lowercase, without scheme, port or path; it is required while a customer can use the tool, that is, unless `who` is `team`, only in internal work; empty with `team` = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender. While it answers a customer it only reads the record of that customer: first name, last name, job title and company, and what is chosen in `config`: `attributes`, UUIDs of up to 50 contact attributes; `opportunities`, any of `title`, `stage`, `close_date` and `amount`; `history`, any of `emails`, `notes`, `calls`, `messages` and `tasks`. Nothing is chosen by default, and until the customer proves who they are it only reads their first name), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode, who, when, inputs, tells}`, up to 100 in all). Without asking for permission, `mode` is `read` for tools of the app that only read and `auto` for the rest; `approval` (the team) and `confirm` (the customer, only in a conversation) go with any of them. `who` says who can ask for it while the agent answers a customer: `anyone`, `identified`, `verified` or `team` (only in internal work, the default). `inputs` lists the arguments the agent does not decide, which it neither sees nor can change: `{name, from}` with `from` `verified_email` or `phone` (of the customer who writes), `contact_field` (with `field`: `first_name`, `last_name`, `email`, `job_title` or the UUID of a contact attribute; needs CRM Pro) or `fixed` (with `value`). A field of the record that the agent itself can write with `crm_create_contact` or `crm_update_contact` is not accepted: it does not say whose data it is. `tells` lists the values of the answer the agent can tell, as paths like `/order/status` or `/lines/*\/name`; `null` is everything and an empty list nothing, and it is required unless `who` is `team`. A path that the declared answer of the app rules out is not accepted. Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings. An account with Conversations and without CRM Pro can only add `read_page`, `files` and `mcp` (without `contact_field`); the tools of CRM Pro it already had stay in the definition, off until the account has CRM Pro.
              *     - `limits` (per task): `max_tool_calls` (integer 1-30, default 10), `max_seconds` (integer 10-600, default 120; counts only the agent's own work, not queues or waits) and `max_cost` (`{amount, currency}` in EUR, from 0.01 to 5.00, default 0.25).
              *     Unknown keys, unknown tool types, repeated tools and out-of-range values are rejected, never corrected silently.
              * @example {
@@ -19096,10 +19110,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -19113,6 +19132,7 @@ export interface components {
              * @example agent-spark
              */
             icon: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Name of the agent, up to 120 characters. Surrounding spaces are removed. A draft can be saved without name, but publishing needs one.
              * @example Investigador de empresas
@@ -19152,7 +19172,7 @@ export interface components {
              *
              *     The definition of the agent, with three keys, all optional on write (what is missing takes its default):
              *     - `instructions` (string, up to 8,000 characters): who the agent is and how it works: role, goal, method and what it never does. It does NOT describe one task: the task is given each time the agent is asked.
-             *     - `tools` (list): `{type, config, mode}`. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is an optional list of up to 20 domains, lowercase, without scheme, port or path; empty = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode}`, up to 20 in all; `read` for tools of the app that only read). Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings.
+             *     - `tools` (list): `{type, config, mode, who}`. `who` says who can ask for the tool while the agent answers a customer in Conversations, and is only returned when it is not the default of the tool. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources; only in internal work, never while the agent answers a customer), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is a list of up to 20 domains, lowercase, without scheme, port or path; it is required while a customer can use the tool, that is, unless `who` is `team`, only in internal work; empty with `team` = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender. While it answers a customer it only reads the record of that customer: first name, last name, job title and company, and what is chosen in `config`: `attributes`, UUIDs of up to 50 contact attributes; `opportunities`, any of `title`, `stage`, `close_date` and `amount`; `history`, any of `emails`, `notes`, `calls`, `messages` and `tasks`. Nothing is chosen by default, and until the customer proves who they are it only reads their first name), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode, who, when, inputs, tells}`, up to 100 in all). Without asking for permission, `mode` is `read` for tools of the app that only read and `auto` for the rest; `approval` (the team) and `confirm` (the customer, only in a conversation) go with any of them. `who` says who can ask for it while the agent answers a customer: `anyone`, `identified`, `verified` or `team` (only in internal work, the default). `inputs` lists the arguments the agent does not decide, which it neither sees nor can change: `{name, from}` with `from` `verified_email` or `phone` (of the customer who writes), `contact_field` (with `field`: `first_name`, `last_name`, `email`, `job_title` or the UUID of a contact attribute; needs CRM Pro) or `fixed` (with `value`). A field of the record that the agent itself can write with `crm_create_contact` or `crm_update_contact` is not accepted: it does not say whose data it is. `tells` lists the values of the answer the agent can tell, as paths like `/order/status` or `/lines/*\/name`; `null` is everything and an empty list nothing, and it is required unless `who` is `team`. A path that the declared answer of the app rules out is not accepted. Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings. An account with Conversations and without CRM Pro can only add `read_page`, `files` and `mcp` (without `contact_field`); the tools of CRM Pro it already had stay in the definition, off until the account has CRM Pro.
              *     - `limits` (per task): `max_tool_calls` (integer 1-30, default 10), `max_seconds` (integer 10-600, default 120; counts only the agent's own work, not queues or waits) and `max_cost` (`{amount, currency}` in EUR, from 0.01 to 5.00, default 0.25).
              *     Unknown keys, unknown tool types, repeated tools and out-of-range values are rejected, never corrected silently.
              * @example {
@@ -19176,10 +19196,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -19231,7 +19256,7 @@ export interface components {
              *
              *     The definition of the agent, with three keys, all optional on write (what is missing takes its default):
              *     - `instructions` (string, up to 8,000 characters): who the agent is and how it works: role, goal, method and what it never does. It does NOT describe one task: the task is given each time the agent is asked.
-             *     - `tools` (list): `{type, config, mode}`. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is an optional list of up to 20 domains, lowercase, without scheme, port or path; empty = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode}`, up to 20 in all; `read` for tools of the app that only read). Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings.
+             *     - `tools` (list): `{type, config, mode, who}`. `who` says who can ask for the tool while the agent answers a customer in Conversations, and is only returned when it is not the default of the tool. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources; only in internal work, never while the agent answers a customer), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is a list of up to 20 domains, lowercase, without scheme, port or path; it is required while a customer can use the tool, that is, unless `who` is `team`, only in internal work; empty with `team` = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender. While it answers a customer it only reads the record of that customer: first name, last name, job title and company, and what is chosen in `config`: `attributes`, UUIDs of up to 50 contact attributes; `opportunities`, any of `title`, `stage`, `close_date` and `amount`; `history`, any of `emails`, `notes`, `calls`, `messages` and `tasks`. Nothing is chosen by default, and until the customer proves who they are it only reads their first name), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode, who, when, inputs, tells}`, up to 100 in all). Without asking for permission, `mode` is `read` for tools of the app that only read and `auto` for the rest; `approval` (the team) and `confirm` (the customer, only in a conversation) go with any of them. `who` says who can ask for it while the agent answers a customer: `anyone`, `identified`, `verified` or `team` (only in internal work, the default). `inputs` lists the arguments the agent does not decide, which it neither sees nor can change: `{name, from}` with `from` `verified_email` or `phone` (of the customer who writes), `contact_field` (with `field`: `first_name`, `last_name`, `email`, `job_title` or the UUID of a contact attribute; needs CRM Pro) or `fixed` (with `value`). A field of the record that the agent itself can write with `crm_create_contact` or `crm_update_contact` is not accepted: it does not say whose data it is. `tells` lists the values of the answer the agent can tell, as paths like `/order/status` or `/lines/*\/name`; `null` is everything and an empty list nothing, and it is required unless `who` is `team`. A path that the declared answer of the app rules out is not accepted. Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings. An account with Conversations and without CRM Pro can only add `read_page`, `files` and `mcp` (without `contact_field`); the tools of CRM Pro it already had stay in the definition, off until the account has CRM Pro.
              *     - `limits` (per task): `max_tool_calls` (integer 1-30, default 10), `max_seconds` (integer 10-600, default 120; counts only the agent's own work, not queues or waits) and `max_cost` (`{amount, currency}` in EUR, from 0.01 to 5.00, default 0.25).
              *     Unknown keys, unknown tool types, repeated tools and out-of-range values are rejected, never corrected silently.
              * @example {
@@ -19255,10 +19280,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -19330,6 +19360,7 @@ export interface components {
             icon?: string;
             /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
             iri?: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Name of the agent, up to 120 characters. Empty while the draft has no name; publishing needs one.
              * @example Investigador de empresas
@@ -19435,9 +19466,9 @@ export interface components {
              */
             description?: string;
             /**
-             * @description The definition of the agent, with three keys, all optional on write (what is missing takes its default):
+             * @description The definition of the agent. Conversation agents accept only customer-facing tools and may ask the customer to confirm. Automation agents use internal tools, without customer confirmation or identity from a channel. Fields are optional on write (what is missing takes its default):
              *     - `instructions` (string, up to 8,000 characters): who the agent is and how it works: role, goal, method and what it never does. It does NOT describe one task: the task is given each time the agent is asked.
-             *     - `tools` (list): `{type, config, mode}`. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is an optional list of up to 20 domains, lowercase, without scheme, port or path; empty = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode}`, up to 20 in all; `read` for tools of the app that only read). Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings.
+             *     - `tools` (list): `{type, config, mode, who}`. `who` says who can ask for the tool while the agent answers a customer in Conversations, and is only returned when it is not the default of the tool. Each type at most once, except `mcp`, once per connection. Reading tools (`mode` is `read`, the only one they have): `web_search` (search the internet, with sources; only in internal work, never while the agent answers a customer), `read_page` (open public https pages that appear in the task, in a search result or in a record it read; `config.allowed_domains` is a list of up to 20 domains, lowercase, without scheme, port or path; it is required while a customer can use the tool, that is, unless `who` is `team`, only in internal work; empty with `team` = any public domain), `crm_read` (search and read contacts, companies, opportunities, tasks, notes and their activity, with the permissions of whoever asks; of emails only subject, date and sender. While it answers a customer it only reads the record of that customer: first name, last name, job title and company, and what is chosen in `config`: `attributes`, UUIDs of up to 50 contact attributes; `opportunities`, any of `title`, `stage`, `close_date` and `amount`; `history`, any of `emails`, `notes`, `calls`, `messages` and `tasks`. Nothing is chosen by default, and until the customer proves who they are it only reads their first name), `business_context` (deprecated: the business context now reaches every agent; the tool is still accepted and ignored), `files` (`config.files`: UUIDs of up to 20 files uploaded to the agent in Easymailing) and `calendar_availability` (free slots of a booking page, `config.booking_page`: its UUID). Tools that write, with `mode` `approval` (ask for approval, the default) or `auto` (automatic): `crm_create_note`, `crm_create_task`, `crm_update_opportunity`, `crm_move_opportunity` and `email_draft` (a draft, never sent). `mcp` uses an app connected in Easymailing: `config.connection` (its UUID) and `config.tools` (`{name, fingerprint, mode, who, when, inputs, tells}`, up to 100 in all). Without asking for permission, `mode` is `read` for tools of the app that only read and `auto` for the rest; `approval` (the team) and `confirm` (the customer, only in a conversation) go with any of them. `who` says who can ask for it while the agent answers a customer: `anyone`, `identified`, `verified` or `team` (only in internal work, the default). `inputs` lists the arguments the agent does not decide, which it neither sees nor can change: `{name, from}` with `from` `verified_email` or `phone` (of the customer who writes), `contact_field` (with `field`: `first_name`, `last_name`, `email`, `job_title` or the UUID of a contact attribute; needs CRM Pro) or `fixed` (with `value`). A field of the record that the agent itself can write with `crm_create_contact` or `crm_update_contact` is not accepted: it does not say whose data it is. `tells` lists the values of the answer the agent can tell, as paths like `/order/status` or `/lines/*\/name`; `null` is everything and an empty list nothing, and it is required unless `who` is `team`. A path that the declared answer of the app rules out is not accepted. Writing tools only write inside automations: in a run started with `run_ai_agent` they never write (see there). `config` is `{}` for the tools without settings. An account with Conversations and without CRM Pro can only add `read_page`, `files` and `mcp` (without `contact_field`); the tools of CRM Pro it already had stay in the definition, off until the account has CRM Pro.
              *     - `limits` (per task): `max_tool_calls` (integer 1-30, default 10), `max_seconds` (integer 10-600, default 120; counts only the agent's own work, not queues or waits) and `max_cost` (`{amount, currency}` in EUR, from 0.01 to 5.00, default 0.25).
              *     Unknown keys, unknown tool types, repeated tools and out-of-range values are rejected, never corrected silently.
              * @example {
@@ -19461,10 +19492,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -19479,6 +19515,7 @@ export interface components {
             icon?: string;
             /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
             iri?: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Name of the agent, up to 120 characters. Empty while the draft has no name; publishing needs one.
              * @example Investigador de empresas
@@ -19558,6 +19595,13 @@ export interface components {
          */
         AiAgentAccess: "team" | "managers";
         /**
+         * @description Choose how the agent will be used when creating it. This choice cannot be changed.
+         *     * `conversation` - Respond to customers on messaging channels
+         *     * `automation` - Run workflow steps or API tasks
+         * @enum {string}
+         */
+        AiAgentKind: "conversation" | "automation";
+        /**
          * @description `propose_ai_agent` (ADR-0195): a proposal of agent from a description, never saved. Generated from the approved proposal (2026-11-16) by trabajo/2026-11-15-agentes-ia/fase-4-api-publica/tools/gen_ai_agents_api.py;
          *     the texts are the proposal's, with the deviations the code imposes (notas.md § 10).
          *     A POST that answers 200: it creates nothing, so the proposal has no identifier.
@@ -19596,10 +19640,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -19614,6 +19663,7 @@ export interface components {
             icon?: string;
             /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
             iri?: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Proposed name.
              * @example Investigador de empresas
@@ -19651,6 +19701,7 @@ export interface components {
              * @example Que investigue las empresas que entran por el formulario web: a qué se dedican, tamaño, novedades recientes y si encajan con lo que vendemos. Que cite siempre las fuentes.
              */
             description: string;
+            kind: components["schemas"]["AiAgentKind"];
         };
         /**
          * @description `propose_ai_agent` (ADR-0195): a proposal of agent from a description, never saved. Generated from the approved proposal (2026-11-16) by trabajo/2026-11-15-agentes-ia/fase-4-api-publica/tools/gen_ai_agents_api.py;
@@ -19663,6 +19714,7 @@ export interface components {
              * @example Que investigue las empresas que entran por el formulario web: a qué se dedican, tamaño, novedades recientes y si encajan con lo que vendemos. Que cite siempre las fuentes.
              */
             description: string;
+            kind: components["schemas"]["AiAgentKind"];
         };
         /**
          * @description `propose_ai_agent` (ADR-0195): a proposal of agent from a description, never saved. Generated from the approved proposal (2026-11-16) by trabajo/2026-11-15-agentes-ia/fase-4-api-publica/tools/gen_ai_agents_api.py;
@@ -19703,10 +19755,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -19721,6 +19778,7 @@ export interface components {
             icon?: string;
             /** @description Hydra IRI for this entity (e.g. "/audiences/01HXXXX..."). Populated by the SDK from the response `@id`; consumers can use it to deep-link or correlate cross-resource relationships. */
             iri?: string;
+            kind: components["schemas"]["AiAgentKind"];
             /**
              * @description Proposed name.
              * @example Investigador de empresas
@@ -20268,10 +20326,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -20330,10 +20393,15 @@ export interface components {
              *             "allowed_domains": []
              *           },
              *           "mode": "read",
-             *           "type": "read_page"
+             *           "type": "read_page",
+             *           "who": "team"
              *         },
              *         {
-             *           "config": {},
+             *           "config": {
+             *             "attributes": [],
+             *             "history": [],
+             *             "opportunities": []
+             *           },
              *           "mode": "read",
              *           "type": "crm_read"
              *         }
@@ -35471,7 +35539,7 @@ export interface components {
              */
             readonly primary_domain?: string | null;
             /**
-             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`. It never changes.
+             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`, `whatsapp`. It never changes.
              * @example api
              */
             readonly record_source?: components["schemas"]["CrmRecordSource"];
@@ -35702,7 +35770,7 @@ export interface components {
              */
             readonly primary_domain?: string | null;
             /**
-             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`. It never changes.
+             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`, `whatsapp`. It never changes.
              * @example api
              */
             readonly record_source?: components["schemas"]["CrmRecordSource"];
@@ -35964,7 +36032,7 @@ export interface components {
              */
             readonly primary_domain?: string | null;
             /**
-             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`. It never changes.
+             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`, `whatsapp`. It never changes.
              * @example api
              */
             readonly record_source?: components["schemas"]["CrmRecordSource"];
@@ -36968,7 +37036,7 @@ export interface components {
              */
             readonly primary_domain?: string | null;
             /**
-             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`. It never changes.
+             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`, `whatsapp`. It never changes.
              * @example api
              */
             readonly record_source?: components["schemas"]["CrmRecordSource"];
@@ -37199,7 +37267,7 @@ export interface components {
              */
             readonly primary_domain?: string | null;
             /**
-             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`. It never changes.
+             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`, `whatsapp`. It never changes.
              * @example api
              */
             readonly record_source?: components["schemas"]["CrmRecordSource"];
@@ -37461,7 +37529,7 @@ export interface components {
              */
             readonly primary_domain?: string | null;
             /**
-             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`. It never changes.
+             * @description How the company was created: `manual`, `api`, `automation`, `connected_mailbox`, `connected_calendar`, `integration`, `import`, `public_form`, `meeting_booking`, `whatsapp`. It never changes.
              * @example api
              */
             readonly record_source?: components["schemas"]["CrmRecordSource"];
@@ -43413,9 +43481,10 @@ export interface components {
          *     * `import` - Created by a file import
          *     * `public_form` - Created from a public form
          *     * `meeting_booking` - Created from a meeting booking
+         *     * `whatsapp` - Created by a person from a WhatsApp conversation
          * @enum {string}
          */
-        CrmRecordSource: "manual" | "api" | "automation" | "connected_mailbox" | "connected_calendar" | "integration" | "import" | "public_form" | "meeting_booking";
+        CrmRecordSource: "manual" | "api" | "automation" | "connected_mailbox" | "connected_calendar" | "integration" | "import" | "public_form" | "meeting_booking" | "whatsapp";
         /**
          * @description Task priority:
          *     * `none` - No priority set
@@ -65610,7 +65679,7 @@ export interface components {
             audiences?: number;
             /** @description Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited */
             automation_triggers?: number;
-            /** @description Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited */
+            /** @description Max active classic automations of the account: -1 (unlimited) in paid plans, 0 in Free and prepaid plans unless the account has a grant. Workflows (`list_workflows`) are not limited either: they need CRM in the plan */
             automations?: number;
             /** @description Can have AI overage (only SUBSCRIBERS_MONTHLY plans) */
             can_have_ai_overage?: boolean;
@@ -65630,7 +65699,7 @@ export interface components {
                      */
                     expires_at?: string | null;
                     /**
-                     * @description Where this part comes from: `plan`, or the origin of the grant (for example a purchase, a trial or a manual grant).
+                     * @description Where this part comes from: `plan`, the origin of the grant (for example a purchase, a trial or a manual grant), or `conversations`: what the Conversations module brings for its AI agent when the rest gives less (a minimum of AI use, and storage without CRM).
                      * @example plan
                      */
                     source?: string;
@@ -65641,7 +65710,7 @@ export interface components {
                  */
                 key?: string;
                 /**
-                 * @description How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage and company enrichments).
+                 * @description How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage, company enrichments and meeting assistant time).
                  * @example 5
                  */
                 used?: number | null;
@@ -65704,7 +65773,7 @@ export interface components {
             audiences?: number;
             /** @description Automation triggers of the plan. Informative: adding triggers is not limited. -1 for unlimited */
             automation_triggers?: number;
-            /** @description Max automations in motion (active classic automations plus running workflows; drafts and paused ones do not count) of the account (plan plus grants). -1 for unlimited */
+            /** @description Max active classic automations of the account: -1 (unlimited) in paid plans, 0 in Free and prepaid plans unless the account has a grant. Workflows (`list_workflows`) are not limited either: they need CRM in the plan */
             automations?: number;
             /** @description Can have AI overage (only SUBSCRIBERS_MONTHLY plans) */
             can_have_ai_overage?: boolean;
@@ -65724,7 +65793,7 @@ export interface components {
                      */
                     expires_at?: string | null;
                     /**
-                     * @description Where this part comes from: `plan`, or the origin of the grant (for example a purchase, a trial or a manual grant).
+                     * @description Where this part comes from: `plan`, the origin of the grant (for example a purchase, a trial or a manual grant), or `conversations`: what the Conversations module brings for its AI agent when the rest gives less (a minimum of AI use, and storage without CRM).
                      * @example plan
                      */
                     source?: string;
@@ -65735,7 +65804,7 @@ export interface components {
                  */
                 key?: string;
                 /**
-                 * @description How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage and company enrichments).
+                 * @description How much of it is in use now. `null` when this operation does not count it (features, users, CRM seats, file storage, company enrichments and meeting assistant time).
                  * @example 5
                  */
                 used?: number | null;
@@ -69780,6 +69849,12 @@ export interface components {
              */
             processed_at?: string;
             /**
+             * Format: email
+             * @description Original email captured at checkout. Supply only when importing an order or first converting a cart into an order. Omit if unknown. Never inferred from the current customer, returned or replaced on later payments.
+             * @example buyer@example.com
+             */
+            purchase_email?: string;
+            /**
              * @description Identifier you choose for the order: lowercase letters, digits, `-` and `_`. It cannot be changed later.
              * @example order-5001
              */
@@ -69839,6 +69914,11 @@ export interface components {
              * @description Date & Time order was cancelled
              */
             cancelled_at?: string;
+            /**
+             * @description Opaque revision of an open cart. Pass it as expected_cart_revision when confirming the checkout email.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            readonly cart_revision?: string;
             /**
              * Format: uri
              * @description Checkout url
@@ -69996,6 +70076,11 @@ export interface components {
              * @example 400
              */
             shipping_total?: number;
+            /**
+             * @description Use cart to edit only an open cart. Returns 409 if checkout has already occurred. Other values do not change the order status.
+             * @example cart
+             */
+            status?: components["schemas"]["OrderStatus"];
             /**
              * @description Taxes in cents.
              * @example 1130
@@ -70171,6 +70256,12 @@ export interface components {
              */
             processed_at?: string;
             /**
+             * Format: email
+             * @description Original email captured at checkout. Supply only when importing an order or first converting a cart into an order. Omit if unknown. Never inferred from the current customer, returned or replaced on later payments.
+             * @example buyer@example.com
+             */
+            purchase_email?: string;
+            /**
              * @description Identifier you choose for the order: lowercase letters, digits, `-` and `_`. It cannot be changed later.
              * @example order-5001
              */
@@ -70230,6 +70321,11 @@ export interface components {
              * @description Date & Time order was cancelled
              */
             cancelled_at?: string;
+            /**
+             * @description Opaque revision of an open cart. Pass it as expected_cart_revision when confirming the checkout email.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            readonly cart_revision?: string;
             /**
              * Format: uri
              * @description Checkout url
@@ -70387,6 +70483,11 @@ export interface components {
              * @example 400
              */
             shipping_total?: number;
+            /**
+             * @description Use cart to edit only an open cart. Returns 409 if checkout has already occurred. Other values do not change the order status.
+             * @example cart
+             */
+            status?: components["schemas"]["OrderStatus"];
             /**
              * @description Taxes in cents.
              * @example 1130
@@ -70676,11 +70777,27 @@ export interface components {
              */
             campaign_hash?: string;
             /**
+             * @description The cart_revision returned with the cart you checked. Required with purchase_email when converting a cart. On conflict, read and check the cart again.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            expected_cart_revision?: string;
+            /**
+             * @description Order number when paying a cart directly. A later payment keeps the original number.
+             * @example 5001
+             */
+            order_number?: string;
+            /**
              * Format: date-time
              * @description When the payment was made. If omitted, the current time is used.
              * @example 2026-10-30T10:21:00+01:00
              */
             paid_at?: string;
+            /**
+             * Format: email
+             * @description Original email captured at checkout. Supply only when importing an order or first converting a cart into an order. Omit if unknown. Never inferred from the current customer, returned or replaced on later payments.
+             * @example buyer@example.com
+             */
+            purchase_email?: string;
         };
         "OrderResource-order.process_order": {
             /**
@@ -70688,6 +70805,11 @@ export interface components {
              * @example ELGMiR3jr3pHxR4P5AS0sX
              */
             campaign_hash?: string;
+            /**
+             * @description The cart_revision returned with the cart you checked. Required with purchase_email when converting a cart. On conflict, read and check the cart again.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            expected_cart_revision?: string;
             /**
              * @description Order number shown to the customer.
              * @example 5001
@@ -70699,6 +70821,12 @@ export interface components {
              * @example 2026-10-30T10:20:00+01:00
              */
             processed_at?: string;
+            /**
+             * Format: email
+             * @description Original email captured at checkout. Supply only when importing an order or first converting a cart into an order. Omit if unknown. Never inferred from the current customer, returned or replaced on later payments.
+             * @example buyer@example.com
+             */
+            purchase_email?: string;
         };
         "OrderResource-order.read": {
             /**
@@ -70716,6 +70844,11 @@ export interface components {
              * @description Date & Time order was cancelled
              */
             cancelled_at?: string;
+            /**
+             * @description Opaque revision of an open cart. Pass it as expected_cart_revision when confirming the checkout email.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            readonly cart_revision?: string;
             /**
              * Format: uri
              * @description Checkout url
@@ -70835,11 +70968,27 @@ export interface components {
              */
             campaign_hash?: string;
             /**
+             * @description The cart_revision returned with the cart you checked. Required with purchase_email when converting a cart. On conflict, read and check the cart again.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            expected_cart_revision?: string;
+            /**
+             * @description Order number when paying a cart directly. A later payment keeps the original number.
+             * @example 5001
+             */
+            order_number?: string;
+            /**
              * Format: date-time
              * @description When the payment was made. If omitted, the current time is used.
              * @example 2026-10-30T10:21:00+01:00
              */
             paid_at?: string;
+            /**
+             * Format: email
+             * @description Original email captured at checkout. Supply only when importing an order or first converting a cart into an order. Omit if unknown. Never inferred from the current customer, returned or replaced on later payments.
+             * @example buyer@example.com
+             */
+            purchase_email?: string;
         };
         "OrderResource.jsonld-order.process_order": {
             /**
@@ -70847,6 +70996,11 @@ export interface components {
              * @example ELGMiR3jr3pHxR4P5AS0sX
              */
             campaign_hash?: string;
+            /**
+             * @description The cart_revision returned with the cart you checked. Required with purchase_email when converting a cart. On conflict, read and check the cart again.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            expected_cart_revision?: string;
             /**
              * @description Order number shown to the customer.
              * @example 5001
@@ -70858,6 +71012,12 @@ export interface components {
              * @example 2026-10-30T10:20:00+01:00
              */
             processed_at?: string;
+            /**
+             * Format: email
+             * @description Original email captured at checkout. Supply only when importing an order or first converting a cart into an order. Omit if unknown. Never inferred from the current customer, returned or replaced on later payments.
+             * @example buyer@example.com
+             */
+            purchase_email?: string;
         };
         "OrderResource.jsonld-order.read": {
             /**
@@ -70875,6 +71035,11 @@ export interface components {
              * @description Date & Time order was cancelled
              */
             cancelled_at?: string;
+            /**
+             * @description Opaque revision of an open cart. Pass it as expected_cart_revision when confirming the checkout email.
+             * @example a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4a1b2c3d4
+             */
+            readonly cart_revision?: string;
             /**
              * Format: uri
              * @description Checkout url
@@ -84699,7 +84864,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85048,7 +85213,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85148,7 +85313,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85366,7 +85531,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85696,7 +85861,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85775,7 +85940,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85854,7 +86019,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85886,7 +86051,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85918,7 +86083,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85944,7 +86109,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -85970,7 +86135,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86054,7 +86219,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86138,7 +86303,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86489,7 +86654,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86589,7 +86754,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -86807,7 +86972,7 @@ export interface components {
          *     {@see WorkflowValidationResource}. Each provider or processor checks its capability before the use case
          *     ({@see \App\Application\Automation\ApiWorkflowAccess}: `automations.read` to read, `automations.work` to create and save,
          *     `automations.manage` for the lifecycle, as in the internal API), because API Platform evaluates `security` after the provider; the
-         *     rules, the visibility, CRM in the plan, the plan limit of automations and the audit (origin `api`) are those of the CoreBundle use
+         *     rules, the visibility, CRM in the plan and the audit (origin `api`) are those of the CoreBundle use
          *     cases the internal API and Maia run (`Service\App\Automation\Workflows`).
          *
          *     The list gives the summary (with the execution counts); `get_workflow` the whole workflow with its draft (`definition`, the format 3
@@ -88121,6 +88286,7 @@ export interface components {
          *     * `invalid_shape` - The document is not a valid workflow document: check the JSON at the reported `field` (for example `formatVersion` must be 3) and the keys the document format allows.
          *     * `condition_structure_locked` - Do not move or delete this condition: other steps still depend on its branches. Fix those references first.
          *     * `root_subject_mismatch` - Make all triggers work with the same type of record, or set `settings.rootSubjectType` to the type the triggers provide.
+         *     * `meeting_content_requires_responsible` - Only the person responsible for this workflow can publish it from the dashboard. For API publication, remove the meeting transcript trigger, meeting notes and references to meeting summaries or next steps.
          *     * `unknown_piece` - Use a `catalogId` that exists in the piece catalog (see the `automation_workflows_guide` guide of the MCP (get_guide) or `list_workflow_pieces` for the ids), and put triggers in `triggers` and steps in `nodes`: a trigger piece cannot go in `nodes` nor a step piece in `triggers`.
          *     * `piece_unavailable` - This piece cannot be published yet in this account; replace it with an available piece.
          *     * `missing_configuration` - Fill `configuration.<field>` of this node, using the exact field named in `field`.
@@ -88157,6 +88323,10 @@ export interface components {
          *     * `exit_filter_unsupported` - Remove the "Or matches" filter of "Exit when" or use a supported one.
          *     * `webhook_without_duplicate_key` - Set the "Prevent duplicates by" key of this webhook trigger; without it a repeated request can create extra records or send twice.
          *     * `writes_listened_field` - This step writes the same field the trigger listens to; check that this is intended, or write another field to avoid loops. It does not block publishing.
+         *     * `agent_data_changes_contact` - This workflow is started by an AI agent and this step saves in the record of the customer something the customer wrote in the chat (`trigger.input.…`), which nobody has checked. Check that this is intended. It does not block publishing.
+         *     * `agent_data_leaves` - This workflow is started by an AI agent and this step sends outside something the customer wrote in the chat (`trigger.input.…`), to a webhook or to somebody who is not that customer. Check that this is intended. It does not block publishing.
+         *     * `agent_reads_crm_from_outside` - Somebody outside the team can start this workflow (a message, a form, an email…) and the agent of this step has `crm_read`: in a workflow it can read the whole CRM, not only the record of that person, and what it reads can end up in its answer. Check what the next steps do with that answer, or use an agent without `crm_read`. It does not block publishing.
+         *     * `agent_team_tools_automatic` - Somebody outside the team can start this workflow (a message, a form, an email…) and the agent of this step has tools for internal work in `auto`: they act without asking anybody. Set them to `approval` in the agent, or check that this is intended. It does not block publishing.
          *     * `instructions_too_long` - Shorten `configuration.instructions`: inserted data does not count, but your own text has a maximum.
          *     * `task_too_long` - Shorten `configuration.task`: inserted data does not count, but your own text has a maximum.
          *     * `text_too_long` - Shorten `configuration.text`: inserted data does not count, but your own text has a maximum.
@@ -88193,7 +88363,7 @@ export interface components {
          *     * `list_over_field_limit` - The list can bring more items than the field takes, so only the first ones will be used. It does not block publishing.
          * @enum {string}
          */
-        WorkflowIssueCode: "missing_trigger" | "missing_steps" | "missing_end" | "trigger_position" | "trigger_entry_mismatch" | "forward_target_required" | "branching_node_next" | "branch_target_required" | "branch_convergence_required" | "unreachable_node" | "for_each_boundary" | "for_each_forbidden_step" | "ai_agent_approval_in_for_each" | "invalid_branches" | "percentage_total" | "missing_condition" | "unexpected_body" | "invalid_shape" | "condition_structure_locked" | "root_subject_mismatch" | "unknown_piece" | "piece_unavailable" | "missing_configuration" | "invalid_configuration" | "invalid_value" | "incompatible_value" | "too_long" | "invalid_reference" | "invalid_text_token" | "data_unavailable" | "data_type_mismatch" | "transform_incompatible" | "transform_unsupported" | "reserved_field" | "duplicate_field" | "field_unsupported" | "field_not_writable" | "operation_unsupported" | "record_type_unsupported" | "condition_unsupported" | "record_field_needs_matches" | "unknown_filter_field" | "invalid_filter_operator" | "invalid_filter_value" | "invalid_filter_reference" | "invalid_contact_filter" | "filter_unsupported" | "wait_date_unsupported" | "wait_change_unsupported" | "for_each_unsupported" | "trigger_unsupported" | "exit_when_unavailable" | "exit_event_unsupported" | "exit_filter_unsupported" | "webhook_without_duplicate_key" | "writes_listened_field" | "instructions_too_long" | "task_too_long" | "text_too_long" | "title_too_long" | "agent_not_found" | "agent_not_published" | "agent_archived" | "agent_access_denied" | "mcp_connection_unavailable" | "resource_unavailable" | "mailbox_burst_in_loop" | "attachment_missing" | "sequence_unavailable" | "sequence_not_allowed" | "reminder_requires_due_and_assignee" | "task_reminder_requirements" | "header_reserved" | "secret_value_required" | "secret_header_dynamic_url" | "secret_too_long" | "audience_mismatch" | "capability_missing" | "ecommerce_resource_missing" | "marketing_resource_missing" | "ecommerce_store_missing" | "store_audience_missing" | "calendar_unavailable" | "booking_page_unavailable" | "mailbox_unavailable" | "connection_required" | "capability_required" | "work_permission_required" | "plan_required" | "list_over_field_limit";
+        WorkflowIssueCode: "missing_trigger" | "missing_steps" | "missing_end" | "trigger_position" | "trigger_entry_mismatch" | "forward_target_required" | "branching_node_next" | "branch_target_required" | "branch_convergence_required" | "unreachable_node" | "for_each_boundary" | "for_each_forbidden_step" | "ai_agent_approval_in_for_each" | "invalid_branches" | "percentage_total" | "missing_condition" | "unexpected_body" | "invalid_shape" | "condition_structure_locked" | "root_subject_mismatch" | "meeting_content_requires_responsible" | "unknown_piece" | "piece_unavailable" | "missing_configuration" | "invalid_configuration" | "invalid_value" | "incompatible_value" | "too_long" | "invalid_reference" | "invalid_text_token" | "data_unavailable" | "data_type_mismatch" | "transform_incompatible" | "transform_unsupported" | "reserved_field" | "duplicate_field" | "field_unsupported" | "field_not_writable" | "operation_unsupported" | "record_type_unsupported" | "condition_unsupported" | "record_field_needs_matches" | "unknown_filter_field" | "invalid_filter_operator" | "invalid_filter_value" | "invalid_filter_reference" | "invalid_contact_filter" | "filter_unsupported" | "wait_date_unsupported" | "wait_change_unsupported" | "for_each_unsupported" | "trigger_unsupported" | "exit_when_unavailable" | "exit_event_unsupported" | "exit_filter_unsupported" | "webhook_without_duplicate_key" | "writes_listened_field" | "agent_data_changes_contact" | "agent_data_leaves" | "agent_reads_crm_from_outside" | "agent_team_tools_automatic" | "instructions_too_long" | "task_too_long" | "text_too_long" | "title_too_long" | "agent_not_found" | "agent_not_published" | "agent_archived" | "agent_access_denied" | "mcp_connection_unavailable" | "resource_unavailable" | "mailbox_burst_in_loop" | "attachment_missing" | "sequence_unavailable" | "sequence_not_allowed" | "reminder_requires_due_and_assignee" | "task_reminder_requirements" | "header_reserved" | "secret_value_required" | "secret_header_dynamic_url" | "secret_too_long" | "audience_mismatch" | "capability_missing" | "ecommerce_resource_missing" | "marketing_resource_missing" | "ecommerce_store_missing" | "store_audience_missing" | "calendar_unavailable" | "booking_page_unavailable" | "mailbox_unavailable" | "connection_required" | "capability_required" | "work_permission_required" | "plan_required" | "list_over_field_limit";
         /**
          * @description Severity of the issue:
          *     * `incomplete` - Something is missing; it blocks publishing
@@ -89201,6 +89371,11 @@ export interface operations {
                  */
                 search?: string;
                 /**
+                 * @description Only agents for this use.
+                 * @example automation
+                 */
+                kind?: components["schemas"]["AiAgentKind"];
+                /**
                  * @description Only agents in this state. Without it, every agent but the archived ones.
                  * @example published
                  */
@@ -89372,7 +89547,7 @@ export interface operations {
             /**
              * @description The key or token does not have the `automations.manage` capability. Ask an administrator, or use a key or token that has it; the response does not say which permission is missing.
              *
-             *     `economic_entitlement_unavailable`: The account does not have CRM Pro, and AI agents are part of it. Reads keep working. Nothing was changed; an administrator has to upgrade the plan.
+             *     `economic_entitlement_unavailable`: The plan of the account does not cover it. Without the `reason` extension: the account has neither Conversations nor CRM Pro, and AI agents are part of them; reads and `archive_ai_agent` keep working. With `reason` `ai_agent_tool_needs_crm_pro`: the account has Conversations but not CRM Pro, and `draft.tools` adds a tool that needs CRM Pro; `field_path` is `draft.tools` and `violations[]` has one entry with that `propertyPath` and that `code`. Send only `read_page`, `files` and `mcp` (without `contact_field`). Nothing was changed; an administrator can upgrade the plan.
              *
              *     `ai_not_included`: The plan of the account does not include AI (`maia.access`). Nothing was changed; an administrator has to change the plan.
              *
@@ -89472,7 +89647,7 @@ export interface operations {
             /**
              * @description The key or token does not have the `automations.manage` capability. Ask an administrator, or use a key or token that has it; the response does not say which permission is missing.
              *
-             *     `economic_entitlement_unavailable`: The account does not have CRM Pro, and AI agents are part of it. Reads keep working. Nothing was changed; an administrator has to upgrade the plan.
+             *     `economic_entitlement_unavailable`: The account has neither Conversations nor CRM Pro, and AI agents are part of them. Reads and `archive_ai_agent` keep working. Nothing was changed; an administrator has to upgrade the plan.
              *
              *     `ai_not_included`: The plan of the account does not include AI (`maia.access`). Nothing was changed; an administrator has to change the plan.
              *
@@ -89685,7 +89860,7 @@ export interface operations {
             /**
              * @description The key or token does not have the `automations.manage` capability. Ask an administrator, or use a key or token that has it; the response does not say which permission is missing.
              *
-             *     `economic_entitlement_unavailable`: The account does not have CRM Pro, and AI agents are part of it. Reads keep working. Nothing was changed; an administrator has to upgrade the plan.
+             *     `economic_entitlement_unavailable`: The plan of the account does not cover it. Without the `reason` extension: the account has neither Conversations nor CRM Pro, and AI agents are part of them; reads and `archive_ai_agent` keep working. With `reason` `ai_agent_tool_needs_crm_pro`: the account has Conversations but not CRM Pro, and `draft.tools` adds a tool that needs CRM Pro; `field_path` is `draft.tools` and `violations[]` has one entry with that `propertyPath` and that `code`. Send only `read_page`, `files` and `mcp` (without `contact_field`), and the tools the draft already had. Nothing was changed; an administrator can upgrade the plan.
              *
              *     `ai_not_included`: The plan of the account does not include AI (`maia.access`). Nothing was changed; an administrator has to change the plan.
              *
@@ -89794,10 +89969,6 @@ export interface operations {
             /**
              * @description The key or token does not have the `automations.manage` capability. Ask an administrator, or use a key or token that has it; the response does not say which permission is missing.
              *
-             *     `economic_entitlement_unavailable`: The account does not have CRM Pro, and AI agents are part of it. Reads keep working. Nothing was changed; an administrator has to upgrade the plan.
-             *
-             *     `ai_not_included`: The plan of the account does not include AI (`maia.access`). Nothing was changed; an administrator has to change the plan.
-             *
              *     `tenant_account_not_migrated`: The account still uses the previous Easymailing panel. Available once it moves to the new panel; retrying does not help.
              */
             403: {
@@ -89879,7 +90050,7 @@ export interface operations {
             /**
              * @description The key or token does not have the `automations.manage` capability. Ask an administrator, or use a key or token that has it; the response does not say which permission is missing.
              *
-             *     `economic_entitlement_unavailable`: The account does not have CRM Pro, and AI agents are part of it. Reads keep working. Nothing was changed; an administrator has to upgrade the plan.
+             *     `economic_entitlement_unavailable`: The account has neither Conversations nor CRM Pro, and AI agents are part of them. Reads and `archive_ai_agent` keep working. Nothing was changed; an administrator has to upgrade the plan.
              *
              *     `ai_not_included`: The plan of the account does not include AI (`maia.access`). Nothing was changed; an administrator has to change the plan.
              *
@@ -90099,7 +90270,7 @@ export interface operations {
             header?: never;
             path: {
                 /**
-                 * @description UUID of the agent. Get it from `list_ai_agents`.
+                 * @description UUID of an automation agent. In `list_ai_agents`, choose an agent whose `kind` is `automation`.
                  * @example 6e2f0a97-4b1c-4d35-9a8e-2c7d5f1b3e40
                  */
                 uuid: string;
@@ -90146,7 +90317,7 @@ export interface operations {
             /**
              * @description The key or token does not have the `automations.read` capability, or the person is not allowed to use this agent (access `managers` needs `automations.manage`; `version: draft` too). Ask an administrator, or use a key or token that has it; the response does not say which permission is missing.
              *
-             *     `economic_entitlement_unavailable`: The account does not have CRM Pro, and AI agents are part of it. Reads keep working. Nothing was changed; an administrator has to upgrade the plan.
+             *     `economic_entitlement_unavailable`: The account does not have CRM Pro, and giving a task to an agent through the API needs it: Conversations is enough to create, edit and publish agents, not to run them here. Reads keep working. Nothing was started; an administrator has to upgrade the plan.
              *
              *     `ai_not_included`: The plan of the account does not include AI (`maia.access`). Nothing was changed; an administrator has to change the plan.
              *
@@ -90174,7 +90345,7 @@ export interface operations {
                 };
             };
             /**
-             * @description `agent_unavailable`: The agent is archived. Nothing was started. Use another agent from `list_ai_agents`.
+             * @description `agent_unavailable`: The agent is archived or belongs to the `conversation` kind. Choose an active automation agent from `list_ai_agents`.
              *
              *     `ai_agent_not_published`: `version` is `published` and the agent was never published. Publish it with `publish_ai_agent`, or ask with `version: draft`.
              *
@@ -105630,7 +105801,7 @@ export interface operations {
             /**
              * @description The credentials cannot edit automations. Use a key or user with the author role or higher, or with the automations write capability.
              *
-             *     `automation_limit_reached`: The account already has as many automations in motion as its plan allows (active classic automations plus running workflows). Nothing changed. The extension `upgrade` carries the capability (`emails_automation_workflows`), how many are used and the limit. Pause another one with `pause_automation` or `pause_workflow`, or the account owner has to upgrade.
+             *     `automation_limit_reached`: The plan of the account does not include another active automation. Paid plans have no limit; Free and prepaid plans include none. Nothing changed. The extension `upgrade` carries the capability (`emails_automation_workflows`), how many are used and the limit. The account owner has to upgrade.
              */
             403: {
                 headers: {
@@ -105649,7 +105820,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Error"];
                 };
             };
-            /** @description `activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds. */
+            /** @description `activation_busy`: Another activation of an automation of this account was in progress (they take turns), and nothing changed. Retry the same request in a few seconds. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -144250,8 +144421,6 @@ export interface operations {
              *     `automation_crm_required`: The account needs a plan with CRM for workflows of the new automation engine. Nothing changed and reads keep working; an administrator has to upgrade the plan.
              *
              *     `tenant_account_not_migrated`: The account still uses the previous Easymailing panel. Available once it moves to the new panel; retrying does not help.
-             *
-             *     `workflow_limit_reached`: A first publish puts one more automation in motion and the account already has as many as its plan allows (active classic automations plus published workflows that are not paused). Nothing was published. `upgrade` gives `capability`, `used` and `limit`. Pause another one (`pause_workflow`, or `pause_automation` for a classic automation) or upgrade the plan, then publish again.
              */
             403: {
                 headers: {
@@ -144272,8 +144441,6 @@ export interface operations {
             };
             /**
              * @description `draft_version_conflict`: Someone changed the workflow after you read it, and nothing was published. Read it again with `get_workflow`, check its `definition` and publish it with its current `draft_version` as `expected_draft_version`.
-             *
-             *     `activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds.
              *
              *     `responsible_unavailable`: The member responsible for the workflow cannot act anymore (removed from the account, deactivated or without access), so the draft cannot be published; nothing was published. Someone has to take over as its responsible in Easymailing › Automations (this API does not change the responsible); then publish again.
              *
@@ -144371,8 +144538,6 @@ export interface operations {
              *     `automation_crm_required`: The account needs a plan with CRM for workflows of the new automation engine. Nothing changed and reads keep working; an administrator has to upgrade the plan.
              *
              *     `tenant_account_not_migrated`: The account still uses the previous Easymailing panel. Available once it moves to the new panel; retrying does not help.
-             *
-             *     `workflow_limit_reached`: Resuming puts one more automation in motion and the account already has as many as its plan allows. Nothing changed: it stays paused. `upgrade` gives `capability`, `used` and `limit`. Pause another one (`pause_workflow`, or `pause_automation` for a classic automation) or upgrade the plan, then resume it again.
              */
             403: {
                 headers: {
@@ -144393,8 +144558,6 @@ export interface operations {
             };
             /**
              * @description `workflow_state_conflict`: The workflow cannot be resumed now, and nothing changed: it was never published (publish it first with `publish_workflow`), or its pause cannot be lifted in its current state. Read it with `get_workflow`.
-             *
-             *     `activation_busy`: Another activation of an automation of this account was in progress (they take turns to respect the plan limit), and nothing changed. Retry the same request in a few seconds.
              *
              *     `responsible_unavailable`: The member responsible for the workflow cannot act anymore (removed from the account, deactivated or without access), so it cannot be resumed; it stays paused. Someone has to take over as its responsible in Easymailing › Automations (this API does not change the responsible); then resume it again.
              *

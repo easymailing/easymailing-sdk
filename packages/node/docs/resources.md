@@ -186,7 +186,7 @@ Deprecated OpenAPI operations are intentionally omitted from the SDK.
 
 | Method | Call | HTTP | Path | Query Params | Body | Returns | Operation ID |
 |---|---|---|---|---|---|---|---|
-| `list` | `em.aiAgents.list(query)` | `GET` | `/ai_agents` | search?: string, status?: string, page?: int, itemsPerPage?: int | - | `Page<AiAgent-ai_agent.list>` | `list_ai_agents` |
+| `list` | `em.aiAgents.list(query)` | `GET` | `/ai_agents` | search?: string, kind?: string, status?: string, page?: int, itemsPerPage?: int | - | `Page<AiAgent-ai_agent.list>` | `list_ai_agents` |
 | `create` | `em.aiAgents.create(body)` | `POST` | `/ai_agents` | - | `AiAgent.AiAgentCreateInput` | `AiAgent-ai_agent.read` | `create_ai_agent` |
 | `get` | `em.aiAgents.get("uuid")` | `GET` | `/ai_agents/{uuid}` | - | - | `AiAgent-ai_agent.read` | `get_ai_agent` |
 | `update` | `em.aiAgents.update("uuid", body)` | `PUT` | `/ai_agents/{uuid}` | - | `AiAgent.AiAgentUpdateInput` | `AiAgent-ai_agent.read` | `update_ai_agent` |

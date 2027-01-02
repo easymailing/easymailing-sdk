@@ -11,6 +11,7 @@ final class AiAgentProposal_AiAgentProposeInput_jsonld
 {
     public function __construct(
         public readonly string $description,
+        public readonly ?\Easymailing\Sdk\Generated\Enum\AiAgentKind $kind,
     ) {
     }
 
@@ -19,6 +20,7 @@ final class AiAgentProposal_AiAgentProposeInput_jsonld
     {
         return new self(
             description: $data['description'],
+            kind: isset($data['kind']) ? \Easymailing\Sdk\Generated\Enum\AiAgentKind::from($data['kind']) : null,
         );
     }
 
@@ -27,6 +29,7 @@ final class AiAgentProposal_AiAgentProposeInput_jsonld
     {
         return [
             'description' => $this->description,
+            'kind' => $this->kind?->value,
         ];
     }
 
@@ -34,6 +37,7 @@ final class AiAgentProposal_AiAgentProposeInput_jsonld
     {
         return new self(
             description: array_key_exists('description', $fields) ? $fields['description'] : $this->description,
+            kind: array_key_exists('kind', $fields) ? $fields['kind'] : $this->kind,
         );
     }
 }

@@ -18,4 +18,5 @@ enum CrmRecordSource: string
     case Import = 'import';
     case PublicForm = 'public_form';
     case MeetingBooking = 'meeting_booking';
+    case Whatsapp = 'whatsapp';
 }
